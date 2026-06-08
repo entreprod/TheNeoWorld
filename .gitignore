@@ -1,0 +1,20 @@
+# Artefacts d'agent / outillage local (jamais sur GitHub)
+.claude/
+CLAUDE.md
+.graphifyignore
+graphify-out/
+
+# Dépendances
+node_modules/
+
+# Python (cache régénérable)
+__pycache__/
+*.pyc
+
+# OS / éditeurs
+desktop.ini
+Thumbs.db
+.DS_Store
+*.swp
+.idea/
+.vscode/

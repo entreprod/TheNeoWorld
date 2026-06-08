@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheNeoWorld — Choisir l'expérience</title>
+<meta name="description" content="TheNeoWorld — point d'entrée : sélecteur de thème live ou galerie des 4 thèmes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Syncopate:wght@400;700&family=Space+Mono:wght@400;700&family=Poiret+One&family=Didact+Gothic&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080a0f; --bg-card:#111520; --accent:#c9a84c; --accent-light:#e8c96a;
+    --accent-dim:rgba(201,168,76,0.12); --text:#e8e4d9; --muted:#7a7870; --dim:#4a4840;
+    --border:rgba(201,168,76,0.16); --border-bright:rgba(201,168,76,0.4);
+    --font-display:'Playfair Display',serif; --font-body:'DM Sans',sans-serif; --font-mono:'DM Mono',monospace;
+  }
+  /* ───── thèmes (alignés sur index.html) ───── */
+  body[data-theme="slate"]{
+    --bg:#F8FAFC; --bg-card:#FFFFFF; --accent:#0369A1; --accent-light:#0EA5E9; --accent-dim:rgba(3,105,161,.10);
+    --text:#020617; --muted:#475569; --dim:#94A3B8; --border:#E2E8F0; --border-bright:#CBD5E1;
+    --font-display:'Syncopate',sans-serif; --font-body:'Space Mono',monospace; --font-mono:'Space Mono',monospace;}
+  body[data-theme="deco"]{
+    --bg:#FAFAFA; --bg-card:#FFFFFF; --accent:#EC4899; --accent-light:#F472B6; --accent-dim:rgba(236,72,153,.10);
+    --text:#09090B; --muted:#52525B; --dim:#A1A1AA; --border:#E4E4E7; --border-bright:#D4D4D8;
+    --font-display:'Poiret One',cursive; --font-body:'Didact Gothic',sans-serif; --font-mono:'Space Mono',monospace;}
+  body[data-theme="terminal"]{
+    --bg:#060A06; --bg-card:#0C140C; --accent:#22C55E; --accent-light:#4ADE80; --accent-dim:rgba(34,197,94,.12);
+    --text:#C8F7C5; --muted:#6CA86C; --dim:#3A5A3A; --border:rgba(34,197,94,.16); --border-bright:rgba(34,197,94,.38);
+    --font-display:'Space Mono',monospace; --font-body:'Space Mono',monospace; --font-mono:'Space Mono',monospace;}
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  /* transition de couleur au changement de thème (classe posée uniquement
+     pendant ~0,65s après un changement → pas d'effet au survol ni au chargement) */
+  @media (prefers-reduced-motion:no-preference){
+    html{transition:background-color .5s ease}
+    body.nw-anim, body.nw-anim *, body.nw-anim *::before, body.nw-anim *::after{
+      transition:background-color .5s ease,color .5s ease,border-color .5s ease,box-shadow .5s ease,fill .5s ease!important}
+  }
+  body{
+    background-color:var(--bg); color:var(--text); font-family:var(--font-body); font-weight:300;
+    height:100vh; height:100dvh; overflow:hidden; position:relative;
+    display:flex; flex-direction:column; padding:clamp(0.8rem,2.6vw,1.4rem); padding-bottom:clamp(1.3rem,3.4vh,2.1rem);
+  }
+  .bg{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(ellipse 70% 50% at 50% 22%, var(--accent-dim) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 12% 92%, var(--accent-dim) 0%, transparent 60%);}
+  .grid{position:fixed;inset:0;z-index:-1;
+    background-image:linear-gradient(color-mix(in srgb,var(--accent) 14%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 14%,transparent) 1px,transparent 1px);
+    background-size:62px 62px;
+    -webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 42%,#000 28%,transparent 100%);
+    mask-image:radial-gradient(ellipse 75% 75% at 50% 42%,#000 28%,transparent 100%);}
+
+  /* ───── barre du haut : marque + sélecteur de thème ───── */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-shrink:0;position:relative;z-index:30;padding:0 clamp(0.5rem,3vw,1.6rem)}
+  .brand{font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--accent);opacity:0;animation:up .8s .05s forwards}
+
+  .theme-switch{position:relative;opacity:0;animation:up .8s .1s forwards}
+  .theme-btn{display:inline-flex;align-items:center;gap:0.5rem;background:var(--bg-card);border:1px solid var(--border-bright);
+    color:var(--text);font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;
+    padding:0.5rem 0.8rem;border-radius:100px;cursor:pointer;transition:border-color .2s,box-shadow .2s,color .2s}
+  .theme-btn:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 18px -4px var(--accent)}
+  .theme-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  .theme-caret{font-size:0.6rem;opacity:0.7}
+  .theme-menu{position:absolute;top:calc(100% + 0.5rem);right:0;min-width:210px;background:var(--bg-card);
+    border:1px solid var(--border-bright);border-radius:12px;padding:0.4rem;z-index:100;
+    box-shadow:0 24px 50px -20px rgba(0,0,0,.6),0 0 28px -10px var(--accent);
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s,transform .22s,visibility .22s}
+  .theme-switch.open .theme-menu{opacity:1;visibility:visible;transform:translateY(0)}
+  .theme-opt{display:flex;align-items:center;gap:0.6rem;width:100%;background:none;border:0;cursor:pointer;
+    color:var(--text);text-align:left;padding:0.5rem 0.6rem;border-radius:8px;font-family:var(--font-body);transition:background .15s}
+  .theme-opt:hover{background:var(--accent-dim)}
+  .theme-opt.active{background:var(--accent-dim)}
+  .theme-opt .sw{width:26px;height:18px;border-radius:5px;flex-shrink:0;border:1px solid var(--border-bright);position:relative;overflow:hidden}
+  .theme-opt .nm{display:flex;flex-direction:column;gap:1px;font-size:0.8rem}
+  .theme-opt .nm small{color:var(--dim);font-size:0.56rem;text-transform:uppercase;letter-spacing:0.1em}
+  .theme-opt .chk{margin-left:auto;color:var(--accent);opacity:0}
+  .theme-opt.active .chk{opacity:1}
+
+  /* ───── centre ───── */
+  main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(0.9rem,2.3vh,1.6rem);text-align:center;position:relative;z-index:1}
+  .eyebrow{font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent);opacity:0;animation:up .8s .15s forwards}
+  h1{font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,7vw,4.4rem);line-height:1.04;letter-spacing:-0.02em;opacity:0;animation:up .9s .25s forwards}
+  h1 em{font-style:italic;color:var(--accent);text-shadow:0 0 32px var(--accent),0 0 64px var(--accent-dim)}
+  .sub{color:var(--muted);font-size:clamp(0.82rem,2.4vw,1rem);line-height:1.6;max-width:540px;text-wrap:balance;opacity:0;animation:up .9s .4s forwards}
+
+  .cards{display:flex;flex-direction:column;gap:clamp(0.9rem,2.3vh,1.6rem);width:100%;max-width:820px;opacity:0;animation:up .9s .55s forwards}
+  a.card{
+    display:flex;align-items:center;gap:1rem;text-decoration:none;color:inherit;position:relative;overflow:hidden;
+    background:var(--bg-card);border:1px solid var(--border-bright);border-radius:14px;padding:1.1rem 1.2rem;
+    box-shadow:0 16px 36px -24px rgba(0,0,0,.55);
+    transition:transform .3s ease,border-color .3s ease,box-shadow .35s ease;
+  }
+  a.card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 26px 50px -26px var(--accent),0 0 34px -14px var(--accent)}
+  .card .ico{width:44px;height:44px;border-radius:11px;border:1px solid var(--border-bright);display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;box-shadow:inset 0 0 14px -6px var(--accent),0 0 14px -6px var(--accent)}
+  .card .ico svg{width:22px;height:22px}
+  .card .body{display:flex;flex-direction:column;gap:0.5rem;min-width:0;flex:1}
+  .card h2{font-family:var(--font-display);font-size:clamp(1.15rem,3.6vw,1.5rem);font-weight:700;line-height:1.1}
+  .card p{color:var(--muted);font-size:0.82rem;line-height:1.5;text-wrap:balance}
+  .card .go{align-self:flex-end;font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:0.45rem;text-shadow:0 0 14px var(--accent-dim)}
+  .card .go span{transition:transform .25s}
+  a.card:hover .go span{transform:translateX(5px)}
+
+  footer{flex-shrink:0;text-align:center;font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.15em;color:var(--dim);text-transform:uppercase;padding-top:0.6rem;opacity:0;animation:up .9s .7s forwards}
+
+  @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ≥ 681px : cartes verticales côte à côte, plus aérées */
+  @media (min-width:681px){
+    main{gap:clamp(1.4rem,3vh,2.4rem)}
+    .cards{flex-direction:row}
+    a.card{flex-direction:column;align-items:flex-start;gap:0.7rem;padding:1.8rem 1.7rem}
+    .card .ico{width:48px;height:48px}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grid"></div>
+
+<div class="topbar">
+  <div class="brand">TheNeoWorld</div>
+  <div class="theme-switch" id="themeSwitch">
+    <button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" title="Changer de thème">
+      <span class="theme-dot"></span><span id="themeLabel">Or</span><span class="theme-caret">▾</span>
+    </button>
+    <div class="theme-menu" id="themeMenu" role="menu"></div>
+  </div>
+</div>
+
+<main>
+  <div class="eyebrow">Intelligence Artificielle</div>
+  <h1>Choisis ton<br><em>expérience</em></h1>
+  <p class="sub">Le même panorama de l'IA, deux façons de l'explorer : un site qui change de peau, ou une galerie complète.</p>
+
+  <div class="cards">
+    <a class="card" href="index.html">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg></div>
+      <div class="body">
+        <h2>Découvrir le site</h2>
+        <p>Entre directement dans le site et explore tout le panorama de l'IA.</p>
+        <div class="go">Entrer <span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="theme/gallery.html">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.2-1.4 0-.8.7-1.4 1.5-1.4H17a4 4 0 0 0 4-4 9 9 0 0 0-9-9Z"/><circle cx="7.6" cy="11.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.4" cy="7.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.6" cy="11.2" r="1.1" fill="currentColor" stroke="none"/></svg></div>
+      <div class="body">
+        <h2>Visualiser les thèmes</h2>
+        <p>Aperçu live des 4 thèmes côte à côte : Or, Slate, Pink, Terminal.</p>
+        <div class="go">Explorer <span>→</span></div>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer>TheNeoWorld © 2026</footer>
+
+<script>
+const THEMES = [
+  { id:"or",       name:"Or",        sub:"Sombre · chic", c1:"#080a0f", c2:"#c9a84c" },
+  { id:"slate",    name:"Slate",     sub:"Clair · pro",   c1:"#F8FAFC", c2:"#0369A1" },
+  { id:"deco",     name:"Pink",      sub:"Clair · pop",   c1:"#FAFAFA", c2:"#EC4899" },
+  { id:"terminal", name:"Terminal",  sub:"Sombre · tech", c1:"#060A06", c2:"#22C55E" },
+];
+
+let _animTimer;
+function startThemeAnim(){
+  document.body.classList.add("nw-anim");
+  clearTimeout(_animTimer);
+  _animTimer = setTimeout(() => document.body.classList.remove("nw-anim"), 650);
+}
+
+function applyTheme(id, persist = true){
+  const t = THEMES.find(x => x.id === id) || THEMES[0];
+  if (persist) startThemeAnim(); // anime la transition de couleur (pas au 1er chargement)
+  if (t.id === "or") document.body.removeAttribute("data-theme");
+  else document.body.dataset.theme = t.id;
+  if (persist) { try { localStorage.setItem("nw-theme", t.id); } catch(e){} }
+  const label = document.getElementById("themeLabel");
+  if (label) label.textContent = t.name;
+  document.querySelectorAll(".theme-opt").forEach(o => o.classList.toggle("active", o.dataset.id === t.id));
+  paintBg();
+}
+
+/* iOS/Safari : le fond solide du <body> est mis en cache dans sa couche de
+   compositing (déclenchée par overflow:hidden + height:100dvh) et ne se repeint
+   PAS quand --bg change via l'attribut data-theme — d'où des couleurs de fond
+   « collées » sur l'ancien thème. On lit la couleur --bg résolue et on l'écrit
+   en inline (valeur concrète) sur <html> ET <body> : une écriture directe
+   invalide le paint de façon fiable. Robuste mobile / tablette / desktop. */
+function paintBg(){
+  const bg = getComputedStyle(document.body).getPropertyValue("--bg").trim();
+  if (!bg) return;
+  document.documentElement.style.backgroundColor = bg;
+  document.body.style.backgroundColor = bg;
+  void document.body.offsetHeight; // flush synchrone du repaint
+}
+
+(function initTheme(){
+  const sw = document.getElementById("themeSwitch");
+  const btn = document.getElementById("themeBtn");
+  const menu = document.getElementById("themeMenu");
+
+  menu.innerHTML = THEMES.map(t => `
+    <button class="theme-opt" data-id="${t.id}" role="menuitem">
+      <span class="sw" style="background:${t.c1}"><span style="position:absolute;right:0;top:0;bottom:0;width:42%;background:${t.c2}"></span></span>
+      <span class="nm">${t.name}<small>${t.sub}</small></span>
+      <span class="chk">✓</span>
+    </button>`).join("");
+
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = sw.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", () => { sw.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+  menu.querySelectorAll(".theme-opt").forEach(o =>
+    o.addEventListener("click", e => { e.stopPropagation(); applyTheme(o.dataset.id); sw.classList.remove("open"); })
+  );
+
+  // thème initial : ?theme= > localStorage (partagé avec le site) > défaut
+  const params = new URLSearchParams(location.search);
+  let initial = params.get("theme");
+  if (!initial) { try { initial = localStorage.getItem("nw-theme"); } catch(e){} }
+  applyTheme(initial || "or", false);
+})();
+</script>
+</body>
+</html>

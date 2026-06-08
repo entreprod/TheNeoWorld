@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheNeoWorld — Galerie des thèmes</title>
+<meta name="description" content="Les 4 thèmes de TheNeoWorld en aperçu live : Or, Slate, Pink, Terminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Syncopate:wght@400;700&family=Space+Mono:wght@400;700&family=Poiret+One&family=Didact+Gothic&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080a0f; --bg-2:#0d1018; --bg-card:#111520; --gold:#c9a84c; --gold-light:#e8c96a;
+    --gold-dim:rgba(201,168,76,0.12); --text:#e8e4d9; --muted:#7a7870; --dim:#4a4840;
+    --border:rgba(201,168,76,0.14); --border-bright:rgba(201,168,76,0.35);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;position:relative}
+
+  /* ambiance de fond */
+  .scene{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(201,168,76,0.07), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 88% 100%, rgba(79,142,247,0.05), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 10% 85%, rgba(168,85,247,0.05), transparent 60%);}
+  .scene-grid{position:fixed;inset:0;z-index:-1;
+    background-image:linear-gradient(rgba(201,168,76,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.035) 1px,transparent 1px);
+    background-size:62px 62px;
+    -webkit-mask-image:radial-gradient(ellipse 85% 70% at 50% 25%,#000 30%,transparent 100%);
+    mask-image:radial-gradient(ellipse 85% 70% at 50% 25%,#000 30%,transparent 100%);}
+
+  .topbar{display:flex;align-items:center;justify-content:flex-start;gap:1rem;padding:clamp(1rem,3.2vw,1.7rem) clamp(1.2rem,4vw,2.2rem) 0;position:relative;z-index:30}
+  .nav-btn{display:inline-flex;align-items:center;gap:0.5rem;background:var(--bg-card);border:1px solid var(--border-bright);
+    color:var(--text);font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;
+    padding:0.5rem 0.85rem;border-radius:100px;transition:border-color .2s,box-shadow .2s,color .2s}
+  .nav-btn:hover{border-color:var(--gold);color:var(--gold);box-shadow:0 0 18px -4px var(--gold)}
+  .nav-btn .ar{color:var(--gold);transition:transform .25s}
+  .nav-btn:hover .ar{transform:translateX(-3px)}
+  header{padding:2.8rem 2rem 1.4rem;text-align:center;position:relative}
+  .eyebrow{font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;opacity:0;animation:up .8s .05s forwards}
+  h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.2rem,6vw,4rem);line-height:0.95;letter-spacing:-0.02em;opacity:0;animation:up .9s .15s forwards}
+  h1 em{font-style:italic;color:var(--gold);text-shadow:0 0 30px rgba(201,168,76,0.35)}
+  .lead{margin:1.2rem auto 0;color:var(--muted);max-width:340px;font-size:0.95rem;line-height:1.7;text-wrap:balance;opacity:0;animation:up .9s .28s forwards}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.8rem;max-width:1200px;margin:2.2rem auto 3rem;padding:0 2rem 4rem}
+
+  /* ── carte : couleur portée par --c / --cg / --cf (police), injectées en inline ── */
+  .card{
+    --c:#c9a84c; --cg:#e8c96a; --cf:'Playfair Display',serif; --c-b:rgba(201,168,76,.38); --c-bg:rgba(201,168,76,.12);
+    position:relative;background:var(--bg-card);border:1px solid var(--c-b);border-radius:16px;
+    overflow:hidden;display:flex;flex-direction:column;
+    opacity:0;transform:translateY(30px) scale(.985);
+    transition:opacity .6s ease, transform .6s cubic-bezier(.2,.75,.2,1), box-shadow .45s ease, border-color .3s ease;
+  }
+  .card.show{opacity:1;transform:none}
+  .card.show:hover{transform:translateY(-8px);border-color:var(--c);
+    box-shadow:0 28px 60px -24px var(--c), 0 0 38px -14px var(--c)}
+
+  /* (barre néon ::after sous la carte retirée — on ne garde que le contour) */
+
+  .preview{position:relative;width:100%;height:0;padding-bottom:62.5%;overflow:hidden;background:#000;border-bottom:1px solid var(--c-b)}
+  /* aperçu = capture statique du site (préenregistrée), affichée en fondu — léger, pas d'iframe live */
+  .preview .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;
+    opacity:0;transition:opacity .6s ease}
+  .preview .shot.loaded{opacity:1}
+  .preview::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.22));opacity:.7;transition:opacity .4s}
+  .card.show:hover .preview::after{opacity:.25}
+  .preview .cover{position:absolute;inset:0;cursor:pointer;z-index:3}
+  .badge{position:absolute;top:11px;right:11px;z-index:5;display:inline-flex;align-items:center;gap:.45rem;
+    font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;
+    padding:0.3rem 0.6rem;border-radius:100px;background:rgba(0,0,0,0.6);color:#fff;
+    border:1px solid var(--c-b);backdrop-filter:blur(4px)}
+  .badge i{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);animation:pulse 1.7s ease-in-out infinite}
+
+  .meta{padding:0.8rem 1.2rem;display:flex;align-items:center;gap:0.8rem}
+  .sw{width:30px;height:30px;border-radius:50%;flex-shrink:0;border:1px solid var(--c-b);position:relative;overflow:hidden;box-shadow:0 0 16px -5px var(--c)}
+  .sw i{position:absolute;right:0;top:0;bottom:0;width:46%;background:var(--c)}
+  .nm{display:flex;flex-direction:column;gap:3px;min-width:0}
+  /* nom : police DU thème + sa couleur, avec halo néon */
+  .nm b{font-family:var(--cf);font-size:var(--cfs,1.22rem);font-weight:700;line-height:1.05;color:var(--cg);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nm small{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .open{margin-left:auto;flex-shrink:0;font-family:'DM Mono',monospace;font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--cg);text-decoration:none;border:1px solid var(--c-b);padding:0.5rem 0.85rem;border-radius:100px;
+    display:inline-flex;align-items:center;gap:.45rem;background:transparent;
+    transition:background .25s,box-shadow .25s,color .2s,transform .2s}
+  .open:hover{background:var(--c-bg);box-shadow:0 0 0 1px var(--c),0 0 20px -2px var(--c);transform:translateY(-2px)}
+  .open .ar{transition:transform .25s}
+  .open:hover .ar{transform:translateX(4px)}
+
+  footer{padding:2.5rem;text-align:center;font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;color:var(--dim);text-transform:uppercase;border-top:1px solid var(--border)}
+
+  @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+  @media (max-width:520px){.grid{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .card{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="scene"></div>
+<div class="scene-grid"></div>
+
+<div class="topbar">
+  <a class="nav-btn" href="../launch.html"><span class="ar">←</span> Retour</a>
+</div>
+
+<header>
+  <div class="eyebrow">TheNeoWorld</div>
+  <h1>Les 4 <em>thèmes</em></h1>
+  <p class="lead">Aperçus en direct. Chaque vignette est le site complet rendu dans son thème — clique pour l'ouvrir en plein écran.</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<footer>TheNeoWorld © 2026</footer>
+
+<script>
+/* couleur d'accent + police d'affichage de CHAQUE thème (alignées sur index.html) */
+const THEMES = [
+  { id:"or",       name:"Or",        sub:"Sombre · chic", bg:"#080a0f", accent:"#c9a84c", glow:"#e8c96a", font:"'Playfair Display', serif", cfs:"1.2rem" },
+  { id:"slate",    name:"Slate",     sub:"Clair · pro",   bg:"#F8FAFC", accent:"#0369A1", glow:"#0EA5E9", font:"'Syncopate', sans-serif", cfs:"0.92rem" },
+  { id:"deco",     name:"Pink",      sub:"Clair · pop",   bg:"#FAFAFA", accent:"#EC4899", glow:"#F472B6", font:"'Poiret One', cursive", cfs:"1.34rem" },
+  { id:"terminal", name:"Terminal",  sub:"Sombre · tech", bg:"#060A06", accent:"#22C55E", glow:"#4ADE80", font:"'Space Mono', monospace", cfs:"1.02rem" },
+];
+
+/* hex -> rgba (pour bordures/fonds teintés, compatible partout) */
+function rgba(hex, a){
+  const h = hex.replace('#','');
+  const n = h.length === 3 ? h.split('').map(x=>x+x).join('') : h;
+  const r = parseInt(n.slice(0,2),16), g = parseInt(n.slice(2,4),16), b = parseInt(n.slice(4,6),16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+const grid = document.getElementById("grid");
+grid.innerHTML = THEMES.map((t, i) => `
+  <div class="card" style="--c:${t.accent};--cg:${t.glow};--cf:${t.font};--cfs:${t.cfs};--c-b:${rgba(t.accent,.38)};--c-bg:${rgba(t.accent,.12)};transition-delay:${i*80}ms">
+    <div class="preview">
+      <span class="badge"><i></i>Aperçu live</span>
+      <img class="shot" loading="lazy" decoding="async" width="1280" height="800" alt="Aperçu du thème ${t.name}" src="previews/${t.id}.jpg" onload="this.classList.add('loaded')">
+      <a class="cover" href="../index.html?theme=${t.id}" aria-label="Ouvrir le thème ${t.name}"></a>
+    </div>
+    <div class="meta">
+      <span class="sw" style="background:${t.bg}"><i></i></span>
+      <span class="nm"><b>${t.name}</b><small>${t.sub}</small></span>
+      <a class="open" href="../index.html?theme=${t.id}">Ouvrir <span class="ar">→</span></a>
+    </div>
+  </div>`).join("");
+
+/* entrée en cascade puis on neutralise le délai pour un survol réactif */
+const cards = [...grid.querySelectorAll(".card")];
+requestAnimationFrame(() => requestAnimationFrame(() => cards.forEach(c => c.classList.add("show"))));
+setTimeout(() => cards.forEach(c => c.style.transitionDelay = "0s"), cards.length * 80 + 750);
+
+/* fondu d'apparition des aperçus — même si l'image est déjà en cache */
+[...grid.querySelectorAll(".shot")].forEach(img => { if (img.complete) img.classList.add("loaded"); });
+</script>
+</body>
+</html>
