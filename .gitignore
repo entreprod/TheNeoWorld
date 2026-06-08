@@ -1,6 +1,7 @@
-# Artefacts d'agent / outillage local (jamais sur GitHub)
-.claude/
-CLAUDE.md
+# Kit Lodekit : on VERSIONNE le kit (skills, hooks, settings, CLAUDE.md) ;
+# seuls les fichiers LOCAUX restent hors dépôt.
+.claude/kit.config
+.claude/settings.local.json
 .graphifyignore
 graphify-out/
 
