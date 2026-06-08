@@ -10,6 +10,11 @@ la **plus récente en haut**.
 > dans le skill / le template concerné et la **retirer d'ici** (garder court).
 
 ## Leçons
+- 2026-06-08 — [vérif] Vérifier le **lien public** (200, pas 401/403) : en session
+  cloud `curl` est bloqué (allowlist) → utiliser le **MCP Vercel
+  `web_fetch_vercel_url`**. ⚠️ Ce MCP peut **contourner** la Deployment Protection
+  (accès du compte) : un 200 prouve que ça **sert**, mais pour l'accès **anonyme**
+  réel, confirmer en **onglet privé**. (→ skills/deploy, skills/setup étape 5)
 - 2026-06-08 — [auto-MAJ] Chaque repo se met à jour tout seul via le hook
   **SessionStart** `auto-update.sh`. Lodekit est **privé** → le hook a besoin d'un
   token en **variable d'env** (`LODEKIT_TOKEN`, sinon `GH_TOKEN`/`GITHUB_TOKEN`) ;

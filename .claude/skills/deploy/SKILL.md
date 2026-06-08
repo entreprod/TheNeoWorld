@@ -57,6 +57,12 @@ repo**. Réponds en **français**.
   `experimentalServices` (chaque service déclare `framework` ou `entrypoint`,
   `routePrefix` retiré). Détails : `skills/setup/references/vercel-services.md`.
 - 🌐 **Live public (à régler vite)** : après déploiement, vérifier que le lien
-  renvoie **200** à un visiteur non connecté (`curl -I <DEPLOY_URL>`), pas `401/403`.
-  Si protégé → désactiver la **Deployment Protection / Vercel Authentication**
-  (Settings → Deployment Protection), sinon le lien partagé est inutilisable.
+  renvoie **200** à un visiteur non connecté, pas `401/403`.
+  - **Session locale** : `curl -I <DEPLOY_URL>`.
+  - **Session cloud** : `curl` est bloqué (allowlist) → utiliser le **MCP Vercel
+    `web_fetch_vercel_url`** sur l'URL live. ⚠️ Ce MCP peut **contourner** la
+    Deployment Protection (il a l'accès du compte) : un 200 prouve que le site
+    **sert**, mais pour confirmer l'accès **anonyme**, ouvrir le live dans un
+    **onglet privé / navigateur déconnecté**.
+  - Si protégé → désactiver la **Deployment Protection / Vercel Authentication**
+    (Settings → Deployment Protection), sinon le lien partagé est inutilisable.
