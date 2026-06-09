@@ -56,6 +56,18 @@ repo**. Réponds en **français**.
 - **Monorepo / multi-service** (front+back déployés ensemble) → config Vercel
   `experimentalServices` (chaque service déclare `framework` ou `entrypoint`,
   `routePrefix` retiré). Détails : `skills/setup/references/vercel-services.md`.
+- ⚠️ **Prod non promue (piège du même-SHA)** : en session cloud le commit est
+  d'abord poussé sur la branche dédiée (`claude/...`) → Vercel la build en
+  **preview**. Si la branche de prod (`main`) reçoit ensuite **exactement la même
+  SHA**, Vercel **déduplique** et ne crée **PAS** de déploiement
+  `target=production` → le **live garde l'ancienne version** alors que `main` est
+  pourtant à jour (`git ls-remote origin main` correct mais HTML servi = ancien).
+  - **Toujours vérifier après push** via le MCP Vercel **`list_deployments`** :
+    il doit exister un déploiement **`target=production` READY sur la NOUVELLE SHA**.
+  - Sinon → **forcer une SHA neuve sur `main` uniquement** :
+    `git commit --allow-empty -m "chore(deploy): force prod"` puis
+    `git push origin HEAD:main` (ne PAS la repousser aussi sur la branche dédiée,
+    sinon re-déduplication).
 - 🌐 **Live public (à régler vite)** : après déploiement, vérifier que le lien
   renvoie **200** à un visiteur non connecté, pas `401/403`.
   - **Session locale** : `curl -I <DEPLOY_URL>`.

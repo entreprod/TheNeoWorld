@@ -10,6 +10,14 @@ la **plus récente en haut**.
 > dans le skill / le template concerné et la **retirer d'ici** (garder court).
 
 ## Leçons
+- 2026-06-09 — [déploiement] **Piège du même-SHA Vercel** : en cloud le commit est
+  poussé d'abord sur la branche dédiée (`claude/...`) → build **preview**. Si `main`
+  reçoit ensuite la **même SHA**, Vercel **déduplique** et ne crée **pas** de
+  déploiement `target=production` → le live reste sur l'**ancienne** version (alors
+  que `git ls-remote origin main` est bon). Fix : vérifier après push via MCP
+  `list_deployments` qu'un `target=production` READY pointe sur la **nouvelle SHA**,
+  sinon **forcer une SHA neuve sur `main` seul** (`git commit --allow-empty`).
+  (→ skills/deploy, Règles)
 - 2026-06-08 — [vérif] Vérifier le **lien public** (200, pas 401/403) : en session
   cloud `curl` est bloqué (allowlist) → utiliser le **MCP Vercel
   `web_fetch_vercel_url`**. ⚠️ Ce MCP peut **contourner** la Deployment Protection
