@@ -80,11 +80,13 @@ fi
 [ -z "$TARGET_BRANCH" ] && TARGET_BRANCH="$(git branch --show-current 2>/dev/null)"
 [ -z "$TARGET_BRANCH" ] && TARGET_BRANCH="main"
 
-# --- 1) Commit propre des modifications restantes ---------------------------
-if [ -n "$(git status --porcelain)" ]; then
-  git config user.name  "$GIT_NAME"  2>/dev/null || true
-  git config user.email "$GIT_EMAIL" 2>/dev/null || true
-  git add -A || emit "auto-sync : échec de 'git add', aucun push.${LINK_MSG}"
+# --- 1) Commit propre des modifs restantes (JAMAIS le kit .claude/) ---------
+git config user.name  "$GIT_NAME"  2>/dev/null || true
+git config user.email "$GIT_EMAIL" 2>/dev/null || true
+# On ne sauvegarde QUE le code applicatif : .claude/ (kit, skills, hooks,
+# MEMOIRE) n'est JAMAIS commité ni poussé sur la branche de prod.
+git add -A -- ':(exclude).claude' 2>/dev/null || true
+if ! git diff --cached --quiet 2>/dev/null; then
   STAMP="$(date '+%Y-%m-%d %H:%M:%S')"
   if ! git commit -m "chore(auto-sync): sauvegarde automatique ($STAMP)" >/dev/null 2>&1; then
     emit "auto-sync : échec du commit, aucun push.${LINK_MSG}"

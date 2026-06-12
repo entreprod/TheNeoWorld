@@ -100,6 +100,9 @@ choisie, et aller à l'**étape 3**.
   du remote — **même en session cloud** où l'URL passe par un proxy
   (`.../git/owner/repo`) : prendre les **deux derniers segments** du chemin.
   Ex. : `git remote get-url origin | sed -E 's#\.git$##; s#^.*[/:]([^/]+/[^/]+)$#\1#'`.
+  🔡 **Forcer en minuscules** le lien de fin (ajouter `| tr A-Z a-z`) : aucun lien
+  de fin de réponse ne doit contenir de majuscule (`.../Logenda` → `.../logenda`).
+  Les URLs GitHub sont insensibles à la casse, donc la minuscule marche toujours.
 - **`{{VERCEL_PROJECT_URL}}`** = `https://vercel.com/<team>/<projet>` (tableau de
   bord Vercel). Confirmer le `<team>` (souvent `loangm`) et le nom du projet Vercel.
   🔤 **Nom de projet Vercel SANS TIRET** : nom du repo en minuscules, sans tiret ni
@@ -173,6 +176,25 @@ EOF
     dans `vercel.json`, **chaque service déclare `framework` OU `entrypoint`**, et le
     `routePrefix` est **retiré** avant d'atteindre le service. Détails + exemple
     complet : [`references/vercel-services.md`](references/vercel-services.md).
+
+## Étape 5bis — Favicon NET (tuile Vercel + onglet)
+Pour que l'**icône du projet dans le dashboard Vercel** ET le **favicon d'onglet**
+soient nets (pas flous/pixelisés), déclarer une **icône PNG haute résolution dans
+le `<head>`** de `index.html` — **pas seulement** dans `manifest.json` :
+```html
+<link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/logo192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="%PUBLIC_URL%/logo512.png" />
+```
+- **Pourquoi** : Vercel (et les navigateurs) choisissent cette balise PNG haute
+  résolution. Sans elle, ils retombent sur le `favicon-32.png` (32px) ou rasterisent
+  le `favicon.svg` en petit → **icône agrandie = floue** sur la tuile Retina.
+- ⚠️ Le **`favicon.ico` n'est PAS décisif** : un `.ico` minuscule (16/32px) donne
+  quand même une tuile nette **si** le `<link rel=icon>` 192px est présent. Inutile
+  de gonfler le `.ico` en multi-résolution pour régler un flou de tuile.
+- **Diagnostic** (projet net vs flou) : comparer les balises `<link rel=icon>` via
+  `curl -s https://<projet>.vercel.app/ | grep -i 'rel="[^"]*icon'`.
+- **Tuile encore floue après le fix** : cache côté Vercel — ajouter un cache-buster
+  `?v=2` sur les `href` force une re-capture au prochain déploiement.
 
 ## Étape 6 — Récap
 Présenter en français : stack retenue, branche de prod, URL, fichiers clés,
