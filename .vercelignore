@@ -1,0 +1,5 @@
+# Ne rien servir du kit Lodekit ni de la doc en production.
+# (Site statique sans build : ces fichiers n'ont aucune raison d'être servis.)
+.claude/
+CLAUDE.md
+README.md
