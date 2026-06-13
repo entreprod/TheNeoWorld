@@ -158,10 +158,135 @@ function initReveal() {
 window.ClassAI = window.ClassAI || {};
 window.ClassAI.initReveal = initReveal;
 
+/* ════════ RECHERCHE GLOBALE ════════ */
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function initSearch() {
+  const btn = document.getElementById("searchBtn");
+
+  // overlay injecté une fois, présent sur toutes les pages
+  const overlay = document.createElement("div");
+  overlay.className = "search-overlay";
+  overlay.innerHTML = `
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Recherche">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="search-input" id="globalSearchInput" type="text" placeholder="Chercher un outil, un modèle, un terme…" autocomplete="off" spellcheck="false">
+        <span class="search-esc">Échap</span>
+      </div>
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  const input = overlay.querySelector("#globalSearchInput");
+  const results = overlay.querySelector("#globalSearchResults");
+  const panel = overlay.querySelector(".search-panel");
+
+  let data = null, loading = false, hits = [], active = -1;
+  const placeholder = `<div class="search-empty">Cherchez dans les outils, les modèles et le lexique…</div>`;
+
+  async function ensureData() {
+    if (data || loading) return;
+    loading = true;
+    try {
+      const [outils, modeles, lexique] = await Promise.all([
+        fetch("data/outils.json").then(r => r.json()),
+        fetch("data/modeles.json").then(r => r.json()),
+        fetch("data/lexique.json").then(r => r.json()),
+      ]);
+      data = { outils, modeles, lexique };
+    } catch (e) { data = { outils: [], modeles: [], lexique: [] }; }
+    loading = false;
+    if (input.value.trim()) renderResults(input.value);
+  }
+
+  function renderResults(raw) {
+    const q = raw.trim().toLowerCase();
+    active = -1;
+    if (!q) { results.innerHTML = placeholder; hits = []; return; }
+    if (!data) { results.innerHTML = `<div class="search-empty">Chargement…</div>`; return; }
+
+    const outils = data.outils.filter(t =>
+      [t.name, t.desc, t.cat, t.parent, t.model].some(v => (v || "").toLowerCase().includes(q))
+    ).slice(0, 6).map(t => ({ kind: "Outil", name: t.name, desc: t.desc, href: `outils.html?q=${encodeURIComponent(t.name)}` }));
+
+    const modeles = data.modeles.filter(m =>
+      [m.name, m.maker, m.desc, m.badge].some(v => (v || "").toLowerCase().includes(q))
+    ).slice(0, 6).map(m => ({ kind: "Modèle", name: m.name, desc: m.desc, href: "modeles.html" }));
+
+    const lexique = data.lexique.filter(l =>
+      [l.term, l.def, l.cat].some(v => (v || "").toLowerCase().includes(q))
+    ).slice(0, 8).map(l => ({ kind: "Lexique", name: l.term, desc: l.def, href: `lexique.html?term=${encodeURIComponent(l.term)}` }));
+
+    const groups = [["Outils", outils], ["Modèles", modeles], ["Lexique", lexique]].filter(g => g[1].length);
+    hits = groups.flatMap(g => g[1]);
+
+    if (!hits.length) { results.innerHTML = `<div class="search-empty">Aucun résultat pour «&nbsp;${escHtml(raw)}&nbsp;».</div>`; return; }
+
+    let i = 0;
+    results.innerHTML = groups.map(([title, arr]) => `
+      <div class="search-group-title">${title}</div>
+      ${arr.map(h => `
+        <a class="search-hit" href="${h.href}" data-i="${i++}">
+          <span class="hit-name">${escHtml(h.name)}</span>
+          <span class="hit-desc">${escHtml(h.desc)}</span>
+          <span class="hit-kind">${h.kind}</span>
+        </a>`).join("")}`).join("");
+  }
+
+  function setActive(n) {
+    const nodes = results.querySelectorAll(".search-hit");
+    if (!nodes.length) return;
+    active = (n + nodes.length) % nodes.length;
+    nodes.forEach((el, idx) => el.classList.toggle("active", idx === active));
+    nodes[active].scrollIntoView({ block: "nearest" });
+  }
+
+  function open() {
+    overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+    if (!input.value) results.innerHTML = placeholder;
+    ensureData();
+    setTimeout(() => input.focus(), 50);
+  }
+  function close() {
+    overlay.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  if (btn) btn.addEventListener("click", open);
+  input.addEventListener("input", () => renderResults(input.value));
+  overlay.addEventListener("click", e => { if (!panel.contains(e.target)) close(); });
+
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === "Enter") {
+      const nodes = results.querySelectorAll(".search-hit");
+      if (active >= 0 && nodes[active]) nodes[active].click();
+      else if (nodes[0]) nodes[0].click();
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && overlay.classList.contains("open")) { close(); return; }
+    if (overlay.classList.contains("open")) return;
+    const tag = (e.target.tagName || "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea" || e.target.isContentEditable;
+    if (!typing && (e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"))) {
+      e.preventDefault();
+      open();
+    }
+  });
+}
+
 /* ════════ INIT UI ════════ */
 function initSite() {
   initTheme();
   initNav();
+  initSearch();
   initCursor();
   initReveal();
 }

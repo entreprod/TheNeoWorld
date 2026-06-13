@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos — ClassAI</title>
+<meta name="description" content="ClassAI : un annuaire clair, à jour et sans dépendance de l'écosystème IA. Méthode, sources, thèmes et conception technique.">
+<link rel="canonical" href="https://theneoworld.vercel.app/apropos.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClassAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="À propos — ClassAI">
+<meta property="og:description" content="ClassAI : un annuaire clair, à jour et sans dépendance de l'écosystème IA. Méthode, sources, thèmes et conception technique.">
+<meta property="og:url" content="https://theneoworld.vercel.app/apropos.html">
+<meta property="og:image" content="https://theneoworld.vercel.app/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="À propos — ClassAI">
+<meta name="twitter:description" content="ClassAI : un annuaire clair, à jour et sans dépendance de l'écosystème IA. Méthode, sources, thèmes et conception technique.">
+<meta name="twitter:image" content="https://theneoworld.vercel.app/assets/og.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Syncopate:wght@400;700&family=Space+Mono:wght@400;700&family=Poiret+One&family=Didact+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">ClassAI</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="modeles.html">Modèles</a></li>
+    <li><a href="outils.html">Outils</a></li>
+    <li><a href="actualites.html">Actualités</a></li>
+    <li><a href="lexique.html">Lexique</a></li>
+    <li><a href="apropos.html" class="active">À propos</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-search-btn" id="searchBtn" aria-label="Rechercher" title="Rechercher  ( / )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <div class="theme-switch" id="themeSwitch">
+      <button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" title="Changer de thème">
+        <span class="theme-dot"></span><span id="themeLabel">Thème</span><span class="theme-caret">▾</span>
+      </button>
+      <div class="theme-menu" id="themeMenu" role="menu"></div>
+    </div>
+    <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="lexique page-header">
+  <div class="section-tag">À propos</div>
+  <h2 class="section-title reveal">Qu'est-ce que<br><em>ClassAI</em> ?</h2>
+  <p class="page-intro reveal" style="margin-top:1rem;">ClassAI classe l'intelligence artificielle au même endroit : les grands modèles, les outils, les actualités et le vocabulaire. Un panorama lisible, à jour, et volontairement sans fioritures.</p>
+
+  <div class="vs-container reveal" style="grid-template-columns:1fr 1fr;margin-top:3rem;">
+    <div class="vs-col">
+      <div class="vs-type">Méthode</div>
+      <h3 class="vs-heading" style="font-size:1.5rem;">Ce qu'on classe</h3>
+      <ul class="vs-traits">
+        <li><strong>5 grands modèles</strong> — avec l'historique de leurs versions</li>
+        <li><strong>71 outils</strong> comparés sur 12 critères (modèle, prix, export, backend, hébergement…)</li>
+        <li><strong>15 actualités</strong> marquantes de l'écosystème</li>
+        <li><strong>35 termes</strong> de vocabulaire expliqués simplement</li>
+      </ul>
+    </div>
+    <div class="vs-col agent">
+      <div class="vs-type">Conception</div>
+      <h3 class="vs-heading" style="font-size:1.5rem;">Comment c'est fait</h3>
+      <ul class="vs-traits">
+        <li><strong>100 % statique</strong> — HTML/CSS/JS, aucun build, aucune dépendance</li>
+        <li><strong>Données en JSON</strong> — tout le contenu vit dans <code>data/*.json</code></li>
+        <li><strong>4 thèmes</strong> — Or, Slate, Pink, Terminal, au choix dans la barre</li>
+        <li><strong>Recherche globale</strong> — la loupe (ou la touche <code>/</code>) cherche partout</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="page-intro reveal" style="margin-top:3rem;">
+    <strong>Sources</strong> — Anthropic, OpenAI, Google DeepMind, Microsoft, Meta, ByteDance, Higgsfield, Gartner, IDC France, et les pages officielles des outils référencés.<br>
+    <strong>Mise à jour</strong> — Juin 2026. Les données sont relues régulièrement ; un outil ou un modèle manquant ? Le contenu est éditable en un fichier.
+  </p>
+</section>
+
+<footer>
+  <a class="footer-logo" href="index.html">ClassAI</a>
+  <div class="footer-note">
+    L'annuaire de l'intelligence artificielle — modèles, outils, actualités, lexique<br>
+    Données à jour — Juin 2026
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

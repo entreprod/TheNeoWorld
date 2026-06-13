@@ -94,22 +94,29 @@ async function initOutils() {
   function render(data) {
     tbody.innerHTML = data.map(t => `
       <tr>
-        <td><a class="tool-name" href="${t.link}" target="_blank" rel="noopener noreferrer">${esc(t.name)} <span class="ext">↗</span></a></td>
-        <td><span class="cat-badge ${CAT_COLORS[t.cat] || ""}">${esc(t.cat)}</span></td>
-        <td><span class="parent-tag ${t.parent === "—" ? "none" : ""}">${esc(t.parent)}</span></td>
-        <td><span class="model-tag">${esc(t.model)}</span></td>
-        <td><span class="level-badge">${esc(t.usage)}</span></td>
-        <td><span class="level-badge">${esc(t.level)}</span></td>
-        <td><span class="pill ${pillClass(t.free)}">${esc(pillText(t.free))}</span></td>
-        <td><span class="price-tag">${esc(t.price)}</span></td>
-        <td><span class="pill ${pillClass(t.export)}">${esc(pillText(t.export))}</span></td>
-        <td><span class="pill ${pillClass(t.backend)}">${esc(pillText(t.backend))}</span></td>
-        <td><span class="pill ${pillClass(t.hosting)}">${esc(pillText(t.hosting))}</span></td>
-        <td><div class="desc-cell">${esc(t.desc)}</div></td>
+        <td data-label="Outil"><a class="tool-name" href="${t.link}" target="_blank" rel="noopener noreferrer">${esc(t.name)} <span class="ext">↗</span></a></td>
+        <td data-label="Catégorie"><span class="cat-badge ${CAT_COLORS[t.cat] || ""}">${esc(t.cat)}</span></td>
+        <td data-label="Entreprise mère"><span class="parent-tag ${t.parent === "—" ? "none" : ""}">${esc(t.parent)}</span></td>
+        <td data-label="Modèle IA"><span class="model-tag">${esc(t.model)}</span></td>
+        <td data-label="Usage"><span class="level-badge">${esc(t.usage)}</span></td>
+        <td data-label="Niveau"><span class="level-badge">${esc(t.level)}</span></td>
+        <td data-label="Gratuit"><span class="pill ${pillClass(t.free)}">${esc(pillText(t.free))}</span></td>
+        <td data-label="Prix payant"><span class="price-tag">${esc(t.price)}</span></td>
+        <td data-label="Export code"><span class="pill ${pillClass(t.export)}">${esc(pillText(t.export))}</span></td>
+        <td data-label="Backend"><span class="pill ${pillClass(t.backend)}">${esc(pillText(t.backend))}</span></td>
+        <td data-label="Hébergement"><span class="pill ${pillClass(t.hosting)}">${esc(pillText(t.hosting))}</span></td>
+        <td data-label="À quoi ça sert"><div class="desc-cell">${esc(t.desc)}</div></td>
       </tr>`).join("");
     if (countEl) countEl.textContent = data.length;
     if (noRes) noRes.style.display = data.length === 0 ? "block" : "none";
   }
+
+  // compteur par catégorie sur chaque bouton de filtre
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    const cat = btn.dataset.cat;
+    const n = cat === "all" ? tools.length : tools.filter(t => t.cat === cat).length;
+    btn.insertAdjacentHTML("beforeend", ` <span class="filter-count">${n}</span>`);
+  });
 
   function applyFilters() {
     let filtered = tools;
@@ -158,7 +165,15 @@ async function initOutils() {
   const searchEl = document.getElementById("search");
   if (searchEl) searchEl.addEventListener("input", e => { searchVal = e.target.value.toLowerCase(); applyFilters(); });
 
-  render(tools);
+  // préremplissage depuis la recherche globale (outils.html?q=…)
+  const q0 = new URLSearchParams(location.search).get("q");
+  if (q0) {
+    searchVal = q0.toLowerCase();
+    if (searchEl) searchEl.value = q0;
+    applyFilters();
+  } else {
+    render(tools);
+  }
 }
 
 /* ════════ ACTUALITÉS (carrousel) ════════ */
@@ -244,7 +259,7 @@ async function initLexique() {
   catch (e) { grid.innerHTML = `<p class="page-intro" style="padding:2rem">Données indisponibles (${esc(e.message)}).</p>`; return; }
 
   grid.innerHTML = data.map(l => `
-    <div class="lex-item">
+    <div class="lex-item" data-term="${esc(l.term.toLowerCase())}">
       <div class="lex-cat">${esc(l.cat)}</div>
       <div class="lex-term">${esc(l.term)}</div>
       <p class="lex-def">${esc(l.def)}</p>
@@ -252,6 +267,19 @@ async function initLexique() {
 
   const countEl = document.getElementById("lexCount");
   if (countEl) countEl.textContent = data.length;
+
+  // ancrage depuis la recherche globale (lexique.html?term=…)
+  const term = new URLSearchParams(location.search).get("term");
+  if (term) {
+    const target = grid.querySelector(`.lex-item[data-term="${CSS.escape(term.toLowerCase())}"]`);
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.add("flash");
+        setTimeout(() => target.classList.remove("flash"), 1800);
+      }, 120);
+    }
+  }
 }
 
 /* ════════ INIT ════════ */
