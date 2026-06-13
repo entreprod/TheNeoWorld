@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actualités de l'IA — ClassAI</title>
+<meta name="description" content="Ce qui change dans l'IA en 2026 : modèles, agents, sorties majeures. 15 brèves à jour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Syncopate:wght@400;700&family=Space+Mono:wght@400;700&family=Poiret+One&family=Didact+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">ClassAI</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="modeles.html">Modèles</a></li>
+    <li><a href="outils.html">Outils</a></li>
+    <li><a href="actualites.html" class="active">Actualités</a></li>
+    <li><a href="lexique.html">Lexique</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-switch" id="themeSwitch">
+      <button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" title="Changer de thème">
+        <span class="theme-dot"></span><span id="themeLabel">Thème</span><span class="theme-caret">▾</span>
+      </button>
+      <div class="theme-menu" id="themeMenu" role="menu"></div>
+    </div>
+    <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="news page-header">
+  <div class="section-tag">Actualités</div>
+  <div class="news-intro reveal">
+    <div>
+      <h2 class="section-title">Ce qui change<br><em>maintenant</em></h2>
+    </div>
+    <div>
+      <p class="news-desc">Le marché de l'IA évolue chaque semaine. En 2026, la tendance majeure est le passage des LLMs passifs aux agents autonomes capables d'exécuter des tâches complexes de bout en bout — du vibe coding au déploiement automatisé.</p>
+      <p class="news-date-badge">Mis à jour — Juin 2026</p>
+    </div>
+  </div>
+
+  <div class="carousel reveal">
+    <div class="carousel-track" id="carouselTrack"></div>
+
+    <div class="carousel-ctrl">
+      <button class="carousel-btn" id="carPrev" aria-label="Précédent">‹</button>
+      <button class="carousel-btn" id="carNext" aria-label="Suivant">›</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="footer-logo" href="index.html">ClassAI</a>
+  <div class="footer-note">
+    L'annuaire de l'intelligence artificielle — modèles, outils, actualités, lexique<br>
+    Données à jour — Juin 2026
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/annuaire.js"></script>
+</body>
+</html>

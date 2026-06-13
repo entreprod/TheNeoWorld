@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'annuaire des outils IA — ClassAI</title>
+<meta name="description" content="71 outils IA comparés : catégorie, entreprise, modèle, prix, export, backend, hébergement. Recherche, filtres et tri interactifs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Syncopate:wght@400;700&family=Space+Mono:wght@400;700&family=Poiret+One&family=Didact+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">ClassAI</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="modeles.html">Modèles</a></li>
+    <li><a href="outils.html" class="active">Outils</a></li>
+    <li><a href="actualites.html">Actualités</a></li>
+    <li><a href="lexique.html">Lexique</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-switch" id="themeSwitch">
+      <button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" title="Changer de thème">
+        <span class="theme-dot"></span><span id="themeLabel">Thème</span><span class="theme-caret">▾</span>
+      </button>
+      <div class="theme-menu" id="themeMenu" role="menu"></div>
+    </div>
+    <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="tools-section page-header">
+  <div class="section-tag">Écosystème</div>
+  <h2 class="section-title reveal">L'annuaire des<br>outils <em>IA</em></h2>
+  <p class="page-intro reveal" style="margin-top:1rem;">71 outils, du vibe coding à l'infrastructure. Filtre par catégorie, recherche libre, tri sur chaque colonne.</p>
+
+  <div class="tools-controls reveal">
+    <input class="search-box" type="text" id="search" placeholder="Rechercher un outil…">
+    <button class="filter-btn active" data-cat="all">Tous</button>
+    <button class="filter-btn" data-cat="Vibe Coding">Vibe Coding</button>
+    <button class="filter-btn" data-cat="Chat IA">Chat IA</button>
+    <button class="filter-btn" data-cat="Coding IA">Coding IA</button>
+    <button class="filter-btn" data-cat="Média / Créa">Média</button>
+    <button class="filter-btn" data-cat="Productivité">Productivité</button>
+    <button class="filter-btn" data-cat="Automatisation">Automatisation</button>
+    <button class="filter-btn" data-cat="Déploiement">Déploiement</button>
+    <button class="filter-btn" data-cat="No-Code">No-Code</button>
+    <button class="filter-btn" data-cat="RAG / Recherche">RAG</button>
+    <button class="filter-btn" data-cat="Infrastructure">Infra</button>
+    <div class="tools-count">Affichés : <span id="count">71</span></div>
+  </div>
+
+  <div class="tools-table-wrap reveal">
+    <table id="main-table">
+      <thead>
+        <tr>
+          <th data-key="name">Outil <span class="sort-icon">↕</span></th>
+          <th data-key="cat">Catégorie <span class="sort-icon">↕</span></th>
+          <th data-key="parent">Entreprise mère <span class="sort-icon">↕</span></th>
+          <th data-key="model">Modèle IA <span class="sort-icon">↕</span></th>
+          <th data-key="usage">Usage <span class="sort-icon">↕</span></th>
+          <th data-key="level">Niveau <span class="sort-icon">↕</span></th>
+          <th data-key="free">Gratuit <span class="sort-icon">↕</span></th>
+          <th data-key="price">Prix payant <span class="sort-icon">↕</span></th>
+          <th data-key="export">Export code <span class="sort-icon">↕</span></th>
+          <th data-key="backend">Backend <span class="sort-icon">↕</span></th>
+          <th data-key="hosting">Hébergement <span class="sort-icon">↕</span></th>
+          <th data-key="desc">À quoi ça sert <span class="sort-icon">↕</span></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="no-results" id="no-results">Aucun outil trouvé</div>
+  </div>
+</section>
+
+<footer>
+  <a class="footer-logo" href="index.html">ClassAI</a>
+  <div class="footer-note">
+    L'annuaire de l'intelligence artificielle — modèles, outils, actualités, lexique<br>
+    Données à jour — Juin 2026
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/annuaire.js"></script>
+</body>
+</html>

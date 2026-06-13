@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les grands modèles d'IA — ClassAI</title>
+<meta name="description" content="Les grandes IA de 2026 : ChatGPT, Claude, Gemini, Grok, Perplexity. Historique des versions et différence entre IA et agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Syncopate:wght@400;700&family=Space+Mono:wght@400;700&family=Poiret+One&family=Didact+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">ClassAI</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="modeles.html" class="active">Modèles</a></li>
+    <li><a href="outils.html">Outils</a></li>
+    <li><a href="actualites.html">Actualités</a></li>
+    <li><a href="lexique.html">Lexique</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-switch" id="themeSwitch">
+      <button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" title="Changer de thème">
+        <span class="theme-dot"></span><span id="themeLabel">Thème</span><span class="theme-caret">▾</span>
+      </button>
+      <div class="theme-menu" id="themeMenu" role="menu"></div>
+    </div>
+    <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="ia-grid-section page-header">
+  <div class="section-tag">Principaux modèles</div>
+  <h2 class="section-title reveal">Les grandes<br><em>IA</em> du moment</h2>
+  <p class="page-intro reveal" style="margin-top:1rem;">Touchez «&nbsp;Voir les modèles&nbsp;» pour dérouler l'historique des versions et leur année de sortie. La bordure de chaque carte reprend la couleur de la marque.</p>
+
+  <div class="ia-cards reveal" id="iaCards"></div>
+</section>
+
+<section class="vs-section" id="ia-vs-agent">
+  <div class="section-tag">Concepts fondamentaux</div>
+  <h2 class="section-title reveal">Intelligence Artificielle<br><em>vs</em> Agent IA</h2>
+
+  <div class="vs-container reveal">
+    <div class="vs-col ia">
+      <div class="vs-type">Modèle</div>
+      <h3 class="vs-heading">Intelligence Artificielle</h3>
+      <p class="vs-definition">
+        Système capable d'apprendre, de raisonner et de générer des réponses à partir d'une entrée. Il réagit, produit une sortie, puis s'arrête. Passif par nature, sans continuité entre les appels.
+      </p>
+      <ul class="vs-traits">
+        <li>Répond à une question précise</li>
+        <li>Pas de mémoire persistante entre les sessions</li>
+        <li>N'initie aucune action autonome</li>
+        <li>Contexte limité à la fenêtre de conversation</li>
+        <li>Exemple : Claude, GPT-5.5 en mode chat basique</li>
+      </ul>
+    </div>
+
+    <div class="vs-divider">
+      <span class="vs-badge">VS</span>
+    </div>
+
+    <div class="vs-col agent">
+      <div class="vs-type">Agent</div>
+      <h3 class="vs-heading">Agent IA</h3>
+      <p class="vs-definition">
+        Une IA augmentée d'autonomie, d'outils et d'une boucle de raisonnement. L'agent planifie, exécute, observe les résultats, se corrige — et recommence jusqu'à atteindre l'objectif.
+      </p>
+      <ul class="vs-traits">
+        <li><strong>Autonomie</strong> — décide des étapes sans guidance humaine</li>
+        <li><strong>Outils</strong> — accède au web, aux fichiers, aux APIs</li>
+        <li><strong>Mémoire</strong> — conserve le contexte entre les étapes</li>
+        <li><strong>Boucle de raisonnement</strong> — plan → action → observation → correction</li>
+        <li>Exemple : Claude Code, Codex, Agent 365, DeerFlow</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="footer-logo" href="index.html">ClassAI</a>
+  <div class="footer-note">
+    L'annuaire de l'intelligence artificielle — modèles, outils, actualités, lexique<br>
+    Données à jour — Juin 2026
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/annuaire.js"></script>
+</body>
+</html>
