@@ -1,0 +1,158 @@
+[
+  {
+    "name": "ChatGPT",
+    "maker": "OpenAI",
+    "logo": "G",
+    "cls": "logo-chatgpt",
+    "color": "#10b981",
+    "desc": "Assistant universel. Modèle GPT-5.5 Instant. Leader grand public : rédaction, code, analyse.",
+    "badge": "GPT-5.5",
+    "models": [
+      {
+        "name": "GPT-3.5",
+        "year": "2022"
+      },
+      {
+        "name": "GPT-4",
+        "year": "2023"
+      },
+      {
+        "name": "GPT-4o",
+        "year": "2024"
+      },
+      {
+        "name": "GPT-5",
+        "year": "2025"
+      },
+      {
+        "name": "GPT-5.5 Instant",
+        "year": "2026",
+        "current": true
+      }
+    ]
+  },
+  {
+    "name": "Claude",
+    "maker": "Anthropic",
+    "logo": "C",
+    "cls": "logo-claude",
+    "color": "#f59e0b",
+    "desc": "Axé sécurité et contexte long. #1 en code avec Claude Opus 4.7. Excellent en français.",
+    "badge": "Opus 4.7",
+    "models": [
+      {
+        "name": "Claude 3",
+        "year": "2024"
+      },
+      {
+        "name": "Claude 3.5 Sonnet",
+        "year": "2024"
+      },
+      {
+        "name": "Claude 3.7 Sonnet",
+        "year": "2025"
+      },
+      {
+        "name": "Claude Opus 4.1",
+        "year": "2025"
+      },
+      {
+        "name": "Claude Opus 4.5",
+        "year": "2025"
+      },
+      {
+        "name": "Claude Opus 4.7",
+        "year": "2026",
+        "current": true
+      }
+    ]
+  },
+  {
+    "name": "Grok",
+    "maker": "xAI (Elon Musk)",
+    "logo": "X",
+    "cls": "logo-grok",
+    "color": "#4f8ef7",
+    "desc": "Accès temps réel à X. Architecture multi-agents collaboratifs, très large fenêtre de contexte.",
+    "badge": "Grok 4",
+    "models": [
+      {
+        "name": "Grok-1",
+        "year": "2023"
+      },
+      {
+        "name": "Grok-2",
+        "year": "2024"
+      },
+      {
+        "name": "Grok-3",
+        "year": "2025"
+      },
+      {
+        "name": "Grok 4",
+        "year": "2025",
+        "current": true
+      }
+    ]
+  },
+  {
+    "name": "Gemini",
+    "maker": "Google DeepMind",
+    "logo": "G",
+    "cls": "logo-gemini",
+    "color": "#8b5cf6",
+    "desc": "Intégré à Workspace (Docs, Gmail, Sheets). Multimodal natif, image via Nano Banana.",
+    "badge": "Gemini 3",
+    "models": [
+      {
+        "name": "Gemini 1.0",
+        "year": "2023"
+      },
+      {
+        "name": "Gemini 1.5",
+        "year": "2024"
+      },
+      {
+        "name": "Gemini 2.0",
+        "year": "2024"
+      },
+      {
+        "name": "Gemini 2.5",
+        "year": "2025"
+      },
+      {
+        "name": "Gemini 3",
+        "year": "2026",
+        "current": true
+      }
+    ]
+  },
+  {
+    "name": "Perplexity",
+    "maker": "Perplexity AI",
+    "logo": "P",
+    "cls": "logo-perplexity",
+    "color": "#06b6d4",
+    "desc": "Moteur de recherche IA. Réponses sourcées et vérifiables en temps réel. Idéal pour la veille.",
+    "badge": "Sonar Pro",
+    "models": [
+      {
+        "name": "Sonar",
+        "year": "2024"
+      },
+      {
+        "name": "Sonar Pro",
+        "year": "2025",
+        "current": true
+      },
+      {
+        "name": "Sonar Reasoning",
+        "year": "2025"
+      },
+      {
+        "name": "+ Claude / GPT / Gemini",
+        "year": "multi"
+      }
+    ]
+  }
+]

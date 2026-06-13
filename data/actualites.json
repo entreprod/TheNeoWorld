@@ -1,0 +1,122 @@
+[
+  {
+    "featured": true,
+    "company": "OpenAI",
+    "date": "05 mai 2026",
+    "headline": "GPT-5.5 : l'IA devient un agent proactif",
+    "body": "GPT-5.5 Instant devient le modèle par défaut de ChatGPT. Plus qu'un générateur de texte, il exécute des tâches complexes avec un minimum d'instructions — ce qu'OpenAI appelle une « compute-powered economy ». Avec plus de 4 millions d'utilisateurs hebdomadaires sur Codex, OpenAI se positionne en leader du développement logiciel agentique.",
+    "tag": "Agent · Code · LLM"
+  },
+  {
+    "featured": false,
+    "company": "Microsoft",
+    "date": "01 mai 2026",
+    "headline": "Agent 365 en production",
+    "body": "Disponible pour tous les clients enterprise. Gestion centralisée de tous les agents, locaux ou cloud, avec gouvernance et sécurité unifiées.",
+    "tag": "Enterprise"
+  },
+  {
+    "featured": false,
+    "company": "Anthropic",
+    "date": "22 avr. 2026",
+    "headline": "Claude Opus 4.7 — Standard coding",
+    "body": "Le modèle de référence du développement logiciel avec un Elo code Arena de 1 561 — premier à franchir les 1 500 pts.",
+    "tag": "Code · Agents"
+  },
+  {
+    "featured": false,
+    "company": "Google DeepMind",
+    "date": "15 avr. 2026",
+    "headline": "Nano Banana Pro débarque sur Gemini 3",
+    "body": "Le modèle d'image natif de Gemini, basé sur Gemini 3 Pro, ajoute raisonnement visuel et connaissance du monde réel pour générer et éditer des images en conversation.",
+    "tag": "Image · Multimodal"
+  },
+  {
+    "featured": false,
+    "company": "Meta",
+    "date": "10 avr. 2026",
+    "headline": "Muse Spark — HealthBench #1",
+    "body": "Premier modèle propriétaire (non open-weight) de Meta. Score de 42,8 % sur HealthBench, classé #1 mondial en santé.",
+    "tag": "Santé · Vision"
+  },
+  {
+    "featured": false,
+    "company": "ByteDance",
+    "date": "28 mars 2026",
+    "headline": "DeerFlow 2.0 — SuperAgent open source",
+    "body": "Le framework multi-agents passe en harness « long-horizon » : recherche, code et création sur des tâches de plusieurs heures, sandboxes et mémoire inclus. Licence MIT, basé sur LangGraph.",
+    "tag": "Open Source · Agents"
+  },
+  {
+    "featured": false,
+    "company": "Z.ai",
+    "date": "12 mars 2026",
+    "headline": "GLM-5.1 — Open source sans Nvidia",
+    "body": "744 milliards de paramètres entraînés sur puces Huawei Ascend. Meilleur Elo open source jamais enregistré (1471). Licence MIT.",
+    "tag": "Open Source"
+  },
+  {
+    "featured": false,
+    "company": "Higgsfield",
+    "date": "04 mars 2026",
+    "headline": "Higgsfield agrège Sora 2 & Veo 3.1",
+    "body": "La plateforme réunit 15+ modèles vidéo (Sora 2, Veo 3.1, Kling 3.0…) sous un seul abonnement à crédits, démocratisant la génération vidéo IA pour les créateurs.",
+    "tag": "Vidéo · Créa"
+  },
+  {
+    "featured": false,
+    "company": "OpenAI",
+    "date": "27 avr. 2026",
+    "headline": "Symphony, l'open source multi-agents",
+    "body": "Framework open source d'orchestration multi-agents, disponible sur AWS pour déployer des flottes d'agents collaboratifs.",
+    "tag": "Orchestration"
+  },
+  {
+    "featured": false,
+    "company": "Anthropic",
+    "date": "18 févr. 2026",
+    "headline": "Claude Cowork automatise le desktop",
+    "body": "Un outil desktop qui laisse Claude manipuler fichiers et tâches locales en autonomie — l'agentique sort du terminal pour le grand public.",
+    "tag": "Agent · Desktop"
+  },
+  {
+    "featured": false,
+    "company": "Google",
+    "date": "19 mai 2026",
+    "headline": "Antigravity 2.0 dévoilé à Google I/O",
+    "body": "Google lance la 2ᵉ version de son IDE agentique avec app desktop, outil CLI et SDK. Orchestration de plusieurs agents en parallèle, contrôle navigateur et MCP, le tout propulsé par Gemini 3 Pro.",
+    "tag": "Code · Agents"
+  },
+  {
+    "featured": false,
+    "company": "Moonshot AI",
+    "date": "20 avr. 2026",
+    "headline": "Kimi K2.6 bat les modèles fermés",
+    "body": "Premier modèle open-weight à dépasser GPT sur SWE-Bench Pro. La Chine confirme son avance sur l'open source, aux côtés de DeepSeek V4, Qwen 3.5 et GLM-5.1.",
+    "tag": "Open Source · Code"
+  },
+  {
+    "featured": false,
+    "company": "ElevenLabs",
+    "date": "14 avr. 2026",
+    "headline": "Eleven Music — musique IA « clean »",
+    "body": "Lancement d'une app de musique entraînée sur des données licenciées, avec droits commerciaux clairs et une marketplace pour monétiser les morceaux générés.",
+    "tag": "Audio · Créa"
+  },
+  {
+    "featured": false,
+    "company": "Cognition",
+    "date": "08 avr. 2026",
+    "headline": "Devin passe à 20 $/mois",
+    "body": "L'ingénieur logiciel autonome ouvre des forfaits self-serve (Free, Pro à 20 $, Max à 200 $), une chute spectaculaire depuis le ticket d'entrée initial de 500 $/mois.",
+    "tag": "Agent · Code"
+  },
+  {
+    "featured": false,
+    "company": "Perplexity",
+    "date": "02 avr. 2026",
+    "headline": "Comet : le navigateur devient agent",
+    "body": "Perplexity généralise Comet : la barre d'URL est remplacée par une invite qui navigue, synthétise et agit à votre place. La bataille des navigateurs IA est lancée (Dia, Atlas…).",
+    "tag": "Navigateur · Agent"
+  }
+]
