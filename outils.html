@@ -2,22 +2,24 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>L'annuaire des outils IA — ClassAI</title>
-<meta name="description" content="71 outils IA comparés : catégorie, entreprise, modèle, prix, export, backend, hébergement. Recherche, filtres et tri interactifs.">
+<meta name="description" content="79 outils IA comparés : catégorie, entreprise, modèle, prix, export, backend, hébergement. Recherche, filtres et tri interactifs.">
 <link rel="canonical" href="https://theneoworld.vercel.app/outils.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ClassAI">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="L'annuaire des outils IA — ClassAI">
-<meta property="og:description" content="71 outils IA comparés : catégorie, entreprise, modèle, prix, export, backend, hébergement. Recherche, filtres et tri interactifs.">
+<meta property="og:description" content="79 outils IA comparés : catégorie, entreprise, modèle, prix, export, backend, hébergement. Recherche, filtres et tri interactifs.">
 <meta property="og:url" content="https://theneoworld.vercel.app/outils.html">
-<meta property="og:image" content="https://theneoworld.vercel.app/assets/og.svg">
+<meta property="og:image" content="https://theneoworld.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="L'annuaire des outils IA — ClassAI">
-<meta name="twitter:description" content="71 outils IA comparés : catégorie, entreprise, modèle, prix, export, backend, hébergement. Recherche, filtres et tri interactifs.">
-<meta name="twitter:image" content="https://theneoworld.vercel.app/assets/og.svg">
+<meta name="twitter:description" content="79 outils IA comparés : catégorie, entreprise, modèle, prix, export, backend, hébergement. Recherche, filtres et tri interactifs.">
+<meta name="twitter:image" content="https://theneoworld.vercel.app/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Syncopate:wght@400;700&family=Space+Mono:wght@400;700&family=Poiret+One&family=Didact+Gothic&display=swap" rel="stylesheet">
@@ -34,6 +36,7 @@
     <li><a href="index.html">Accueil</a></li>
     <li><a href="modeles.html">Modèles</a></li>
     <li><a href="outils.html" class="active">Outils</a></li>
+    <li><a href="comparateur.html">Comparer</a></li>
     <li><a href="actualites.html">Actualités</a></li>
     <li><a href="lexique.html">Lexique</a></li>
     <li><a href="apropos.html">À propos</a></li>
@@ -55,11 +58,12 @@
 <section class="tools-section page-header">
   <div class="section-tag">Écosystème</div>
   <h2 class="section-title reveal">L'annuaire des<br>outils <em>IA</em></h2>
-  <p class="page-intro reveal" style="margin-top:1rem;">71 outils, du vibe coding à l'infrastructure. Filtre par catégorie, recherche libre, tri sur chaque colonne.</p>
+  <p class="page-intro reveal" style="margin-top:1rem;">79 outils, du vibe coding à l'infrastructure. Filtre par catégorie, recherche libre, tri sur chaque colonne.</p>
 
   <div class="tools-controls reveal">
     <input class="search-box" type="text" id="search" placeholder="Rechercher un outil…">
     <button class="filter-btn active" data-cat="all">Tous</button>
+    <button class="filter-btn" data-cat="__fav">★ Favoris</button>
     <button class="filter-btn" data-cat="Vibe Coding">Vibe Coding</button>
     <button class="filter-btn" data-cat="Chat IA">Chat IA</button>
     <button class="filter-btn" data-cat="Coding IA">Coding IA</button>
@@ -70,7 +74,7 @@
     <button class="filter-btn" data-cat="No-Code">No-Code</button>
     <button class="filter-btn" data-cat="RAG / Recherche">RAG</button>
     <button class="filter-btn" data-cat="Infrastructure">Infra</button>
-    <div class="tools-count">Affichés : <span id="count">71</span></div>
+    <div class="tools-count">Affichés : <span id="count">79</span></div>
   </div>
 
   <div class="tools-table-wrap reveal">

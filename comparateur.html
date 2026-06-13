@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Comparateur d'outils IA — ClassAI</title>
+<meta name="description" content="Comparez 2 à 4 outils IA côte à côte sur tous les critères : modèle, prix, export, backend, hébergement, usage.">
+<link rel="canonical" href="https://theneoworld.vercel.app/comparateur.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClassAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Comparateur d'outils IA — ClassAI">
+<meta property="og:description" content="Comparez 2 à 4 outils IA côte à côte sur tous les critères : modèle, prix, export, backend, hébergement, usage.">
+<meta property="og:url" content="https://theneoworld.vercel.app/comparateur.html">
+<meta property="og:image" content="https://theneoworld.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Comparateur d'outils IA — ClassAI">
+<meta name="twitter:description" content="Comparez 2 à 4 outils IA côte à côte sur tous les critères : modèle, prix, export, backend, hébergement, usage.">
+<meta name="twitter:image" content="https://theneoworld.vercel.app/assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Syncopate:wght@400;700&family=Space+Mono:wght@400;700&family=Poiret+One&family=Didact+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">ClassAI</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="modeles.html">Modèles</a></li>
+    <li><a href="outils.html">Outils</a></li>
+    <li><a href="comparateur.html" class="active">Comparer</a></li>
+    <li><a href="actualites.html">Actualités</a></li>
+    <li><a href="lexique.html">Lexique</a></li>
+    <li><a href="apropos.html">À propos</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-search-btn" id="searchBtn" aria-label="Rechercher" title="Rechercher  ( / )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <div class="theme-switch" id="themeSwitch">
+      <button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" title="Changer de thème">
+        <span class="theme-dot"></span><span id="themeLabel">Thème</span><span class="theme-caret">▾</span>
+      </button>
+      <div class="theme-menu" id="themeMenu" role="menu"></div>
+    </div>
+    <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="tools-section page-header">
+  <div class="section-tag">Comparateur</div>
+  <h2 class="section-title reveal">Comparer les<br>outils <em>IA</em></h2>
+  <p class="page-intro reveal" style="margin-top:1rem;">Choisissez 2 à 4 outils pour les comparer ligne par ligne sur tous les critères.</p>
+
+  <div class="cmp-controls reveal">
+    <select class="cmp-add" id="cmpAdd"><option value="">+ Ajouter un outil…</option></select>
+    <div class="cmp-chips" id="cmpChips"></div>
+  </div>
+
+  <div class="cmp-empty" id="cmpEmpty">Ajoutez au moins deux outils pour lancer la comparaison.</div>
+  <div class="tools-table-wrap reveal" id="cmpWrap" style="display:none;margin-top:1.5rem;">
+    <table id="cmpTable"></table>
+  </div>
+</section>
+
+<footer>
+  <a class="footer-logo" href="index.html">ClassAI</a>
+  <div class="footer-note">
+    L'annuaire de l'intelligence artificielle — modèles, outils, actualités, lexique<br>
+    Données à jour — Juin 2026
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/annuaire.js"></script>
+</body>
+</html>

@@ -118,5 +118,29 @@
     "headline": "Comet : le navigateur devient agent",
     "body": "Perplexity généralise Comet : la barre d'URL est remplacée par une invite qui navigue, synthétise et agit à votre place. La bataille des navigateurs IA est lancée (Dia, Atlas…).",
     "tag": "Navigateur · Agent"
+  },
+  {
+    "featured": false,
+    "company": "Anthropic",
+    "date": "02 juin 2026",
+    "headline": "Claude Opus 4.8 : 1M de contexte par défaut",
+    "body": "La nouvelle version élargit la fenêtre à un million de tokens pour tous les forfaits payants et accélère le mode agentique, consolidant l'avance d'Anthropic sur les tâches de code longues.",
+    "tag": "Modèle · Contexte"
+  },
+  {
+    "featured": false,
+    "company": "Mistral AI",
+    "date": "22 mai 2026",
+    "headline": "Mistral Large 3, la carte de la souveraineté",
+    "body": "Le champion français sort un modèle open-weight compétitif avec les meilleurs fermés, hébergé en Europe — argument clé pour les administrations et entreprises soumises au RGPD.",
+    "tag": "Open Source · Europe"
+  },
+  {
+    "featured": false,
+    "company": "DeepSeek",
+    "date": "08 mai 2026",
+    "headline": "DeepSeek V3.2 casse les prix de l'API",
+    "body": "Le laboratoire chinois divise encore le coût au token tout en grimpant dans les classements de raisonnement, intensifiant la guerre des prix sur l'inférence.",
+    "tag": "Open Source · Prix"
   }
 ]

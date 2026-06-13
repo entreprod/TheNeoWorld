@@ -154,5 +154,61 @@
         "year": "multi"
       }
     ]
+  },
+  {
+    "name": "DeepSeek",
+    "maker": "DeepSeek (High-Flyer)",
+    "logo": "D",
+    "cls": "logo-deepseek",
+    "color": "#4d6bfe",
+    "desc": "Modèle chinois open-weight, redoutable en code et raisonnement pour un coût d'API minime.",
+    "badge": "V3.2",
+    "models": [
+      {
+        "name": "DeepSeek V2",
+        "year": "2024"
+      },
+      {
+        "name": "DeepSeek V3",
+        "year": "2024"
+      },
+      {
+        "name": "DeepSeek R1",
+        "year": "2025"
+      },
+      {
+        "name": "DeepSeek V3.2",
+        "year": "2026",
+        "current": true
+      }
+    ]
+  },
+  {
+    "name": "Mistral",
+    "maker": "Mistral AI (France)",
+    "logo": "M",
+    "cls": "logo-mistral",
+    "color": "#fa520f",
+    "desc": "Champion européen, open-weight et souverain. Le Chat est rapide et disponible en français.",
+    "badge": "Large 3",
+    "models": [
+      {
+        "name": "Mistral 7B",
+        "year": "2023"
+      },
+      {
+        "name": "Mixtral 8x7B",
+        "year": "2023"
+      },
+      {
+        "name": "Mistral Large 2",
+        "year": "2024"
+      },
+      {
+        "name": "Mistral Large 3",
+        "year": "2026",
+        "current": true
+      }
+    ]
   }
 ]

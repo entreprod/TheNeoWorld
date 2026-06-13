@@ -24,7 +24,8 @@
   <text x="90" y="320" font-size="118" font-weight="900" fill="#e8e4d9" letter-spacing="-2">Toute l'IA,</text>
   <text x="90" y="438" font-size="118" font-weight="900" font-style="italic" fill="#c9a84c" letter-spacing="-2">classée.</text>
 
-  <text x="92" y="520" font-size="33" fill="#7a7870" font-family="Arial, sans-serif">Modèles · Outils · Actualités · Lexique — l'annuaire de l'intelligence artificielle</text>
+  <text x="92" y="520" font-size="34" fill="#7a7870" font-family="Arial, sans-serif">Modèles · Outils · Actualités · Lexique</text>
+  <text x="92" y="556" font-size="22" fill="#5a5850" font-family="Arial, sans-serif">L'annuaire de l'intelligence artificielle</text>
 
   <text x="90" y="582" font-size="24" fill="#4a4840" letter-spacing="3" font-family="'Courier New', monospace">theneoworld.vercel.app</text>
 </svg>

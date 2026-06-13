@@ -91,10 +91,16 @@ async function initOutils() {
   const noRes = document.getElementById("no-results");
   let activeFilter = "all", searchVal = "", sortKey = null, sortDir = 1;
 
+  // favoris (persistés dans le navigateur)
+  const FAV_KEY = "classai-fav";
+  let favs = new Set();
+  try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch (e) {}
+  const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (e) {} };
+
   function render(data) {
     tbody.innerHTML = data.map(t => `
       <tr>
-        <td data-label="Outil"><a class="tool-name" href="${t.link}" target="_blank" rel="noopener noreferrer">${esc(t.name)} <span class="ext">↗</span></a></td>
+        <td data-label="Outil"><button class="fav-btn ${favs.has(t.name) ? "on" : ""}" data-fav="${esc(t.name)}" aria-label="Ajouter aux favoris" aria-pressed="${favs.has(t.name)}">★</button><a class="tool-name" href="${t.link}" target="_blank" rel="noopener noreferrer">${esc(t.name)} <span class="ext">↗</span></a></td>
         <td data-label="Catégorie"><span class="cat-badge ${CAT_COLORS[t.cat] || ""}">${esc(t.cat)}</span></td>
         <td data-label="Entreprise mère"><span class="parent-tag ${t.parent === "—" ? "none" : ""}">${esc(t.parent)}</span></td>
         <td data-label="Modèle IA"><span class="model-tag">${esc(t.model)}</span></td>
@@ -114,13 +120,28 @@ async function initOutils() {
   // compteur par catégorie sur chaque bouton de filtre
   document.querySelectorAll(".filter-btn").forEach(btn => {
     const cat = btn.dataset.cat;
-    const n = cat === "all" ? tools.length : tools.filter(t => t.cat === cat).length;
+    const n = cat === "all" ? tools.length : cat === "__fav" ? favs.size : tools.filter(t => t.cat === cat).length;
     btn.insertAdjacentHTML("beforeend", ` <span class="filter-count">${n}</span>`);
+  });
+
+  // étoile favoris (délégation : marche aussi sur les lignes re-rendues)
+  tbody.addEventListener("click", e => {
+    const b = e.target.closest(".fav-btn");
+    if (!b) return;
+    const name = b.dataset.fav;
+    if (favs.has(name)) favs.delete(name); else favs.add(name);
+    saveFavs();
+    b.classList.toggle("on", favs.has(name));
+    b.setAttribute("aria-pressed", favs.has(name));
+    const favCount = document.querySelector('.filter-btn[data-cat="__fav"] .filter-count');
+    if (favCount) favCount.textContent = favs.size;
+    if (activeFilter === "__fav") applyFilters();
   });
 
   function applyFilters() {
     let filtered = tools;
-    if (activeFilter !== "all") filtered = filtered.filter(t => t.cat === activeFilter);
+    if (activeFilter === "__fav") filtered = filtered.filter(t => favs.has(t.name));
+    else if (activeFilter !== "all") filtered = filtered.filter(t => t.cat === activeFilter);
     if (searchVal) filtered = filtered.filter(t =>
       t.name.toLowerCase().includes(searchVal) ||
       t.desc.toLowerCase().includes(searchVal) ||
@@ -282,9 +303,102 @@ async function initLexique() {
   }
 }
 
+/* ════════ COMPARATEUR ════════ */
+async function initComparateur() {
+  const addSel = document.getElementById("cmpAdd");
+  if (!addSel) return;
+  const chips = document.getElementById("cmpChips");
+  const wrap = document.getElementById("cmpWrap");
+  const table = document.getElementById("cmpTable");
+  const empty = document.getElementById("cmpEmpty");
+
+  let tools;
+  try { tools = await getJSON("data/outils.json"); }
+  catch (e) { if (empty) empty.textContent = `Données indisponibles (${esc(e.message)}).`; return; }
+
+  const byName = Object.fromEntries(tools.map(t => [t.name, t]));
+  const sorted = [...tools].sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  const MAX = 4;
+  let selected = [];
+
+  const CRIT = [
+    ["Catégorie", "cat"], ["Entreprise mère", "parent"], ["Modèle IA", "model"], ["Usage", "usage"],
+    ["Niveau", "level"], ["Gratuit", "free"], ["Prix payant", "price"], ["Export code", "export"],
+    ["Backend", "backend"], ["Hébergement", "hosting"], ["À quoi ça sert", "desc"],
+  ];
+  const PILL = new Set(["free", "export", "backend", "hosting"]);
+
+  function cell(t, key) {
+    const v = t[key];
+    if (key === "cat") return `<span class="cat-badge ${CAT_COLORS[v] || ""}">${esc(v)}</span>`;
+    if (key === "desc") return `<div class="desc-cell">${esc(v)}</div>`;
+    if (PILL.has(key)) return `<span class="pill ${pillClass(v)}">${esc(pillText(v))}</span>`;
+    if (key === "price" || key === "model") return `<span class="model-tag">${esc(v)}</span>`;
+    return esc(v);
+  }
+
+  function sync() {
+    const u = new URL(location);
+    if (selected.length) u.searchParams.set("tools", selected.join(",")); else u.searchParams.delete("tools");
+    history.replaceState(null, "", u);
+  }
+
+  function rebuild() {
+    addSel.innerHTML = `<option value="">+ Ajouter un outil…</option>` +
+      sorted.filter(t => !selected.includes(t.name))
+            .map(t => `<option value="${esc(t.name)}">${esc(t.name)} — ${esc(t.cat)}</option>`).join("");
+    addSel.disabled = selected.length >= MAX;
+
+    chips.innerHTML = selected.map(n =>
+      `<span class="cmp-chip">${esc(n)}<button data-rm="${esc(n)}" aria-label="Retirer ${esc(n)}">×</button></span>`).join("");
+
+    if (selected.length < 2) {
+      wrap.style.display = "none";
+      empty.style.display = "block";
+      empty.textContent = selected.length === 0
+        ? "Ajoutez au moins deux outils pour lancer la comparaison."
+        : "Ajoutez un deuxième outil pour comparer.";
+      return;
+    }
+    empty.style.display = "none";
+    wrap.style.display = "";
+    const cols = selected.map(n => byName[n]);
+    table.innerHTML = `
+      <thead><tr>
+        <th class="cmp-crit">Critère</th>
+        ${cols.map(t => `<th class="cmp-toolhead"><a href="${t.link}" target="_blank" rel="noopener noreferrer">${esc(t.name)} ↗</a></th>`).join("")}
+      </tr></thead>
+      <tbody>
+        ${CRIT.map(([label, key]) => `
+          <tr>
+            <td class="cmp-crit">${label}</td>
+            ${cols.map(t => `<td>${cell(t, key)}</td>`).join("")}
+          </tr>`).join("")}
+      </tbody>`;
+  }
+
+  addSel.addEventListener("change", () => {
+    const n = addSel.value;
+    if (n && !selected.includes(n) && selected.length < MAX) selected.push(n);
+    addSel.value = "";
+    rebuild(); sync();
+  });
+  chips.addEventListener("click", e => {
+    const b = e.target.closest("[data-rm]");
+    if (!b) return;
+    selected = selected.filter(n => n !== b.dataset.rm);
+    rebuild(); sync();
+  });
+
+  const pre = new URLSearchParams(location.search).get("tools");
+  if (pre) selected = pre.split(",").map(s => s.trim()).filter(n => byName[n]).slice(0, MAX);
+
+  rebuild();
+}
+
 /* ════════ INIT ════════ */
 async function initAnnuaire() {
-  await Promise.allSettled([initModeles(), initOutils(), initActualites(), initLexique()]);
+  await Promise.allSettled([initModeles(), initOutils(), initActualites(), initLexique(), initComparateur()]);
   // ré-observe pour animer le contenu injecté de façon asynchrone
   if (window.ClassAI && window.ClassAI.initReveal) window.ClassAI.initReveal();
 }
