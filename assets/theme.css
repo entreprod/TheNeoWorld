@@ -217,9 +217,9 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 6px;
-    width: 34px;
-    height: 34px;
+    gap: 5px;
+    width: 28px;
+    height: 28px;
     background: none;
     border: none;
     cursor: pointer;
@@ -228,7 +228,7 @@
   }
   .nav-burger span {
     display: block;
-    width: 24px;
+    width: 20px;
     height: 2px;
     flex: 0 0 2px;
     box-sizing: border-box;
@@ -236,9 +236,9 @@
     background: var(--gold);
     transition: transform 0.3s ease, opacity 0.2s ease;
   }
-  .nav-burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav-burger.open span:nth-child(2) { opacity: 0; }
-  .nav-burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
   /* ═══ HERO ═══ */
   .hero {
@@ -1008,7 +1008,7 @@
   body[data-theme="slate"] .footer-logo, body[data-theme="deco"] .footer-logo { color: var(--text); }
   .footer-tagline { font-family: var(--font-body); font-weight: 300; font-size: 0.95rem; color: var(--text-muted); }
   .footer-meta {
-    display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1.4rem;
+    display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0;
     font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em;
     text-transform: uppercase; color: var(--text-dim); line-height: 1.5;
   }
@@ -1212,14 +1212,14 @@
   /* bouton loupe dans la nav */
   .nav-search-btn {
     display: flex; align-items: center; justify-content: center;
-    width: 34px; height: 34px;
+    width: 28px; height: 28px;
     background: transparent; border: none; padding: 0;
     color: var(--gold); cursor: pointer;
     transition: color .2s, transform .12s;
   }
   .nav-search-btn:hover { color: var(--gold-light); }
   .nav-search-btn:active { transform: scale(.9); }
-  .nav-search-btn svg { width: 22px; height: 22px; }
+  .nav-search-btn svg { width: 18px; height: 18px; }
 
   /* overlay de recherche globale */
   .search-overlay {
