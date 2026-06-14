@@ -149,9 +149,11 @@
   }
   .nav-links {
     display: flex;
+    align-items: center;
     gap: 2.5rem;
     list-style: none;
   }
+  .nav-theme { display: flex; align-items: center; }
   .nav-links a {
     font-size: 0.8rem;
     letter-spacing: 0.12em;
@@ -1055,7 +1057,11 @@
       transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
     }
     .nav-links.open { transform: translateX(0); }
+    .nav-links { align-items: flex-start; }
     .nav-links a { font-size: 1rem; }
+    /* sélecteur de thème en haut à gauche du drawer */
+    .nav-theme { order: -1; width: 100%; margin-bottom: 1.3rem; padding-bottom: 1.3rem; border-bottom: 1px solid var(--border); }
+    .nav-theme .theme-menu { left: 0; right: auto; width: 210px; max-width: calc(78vw - 5.5rem); }
 
     .news-intro { grid-template-columns: 1fr; gap: 1.2rem; }
     .news-date-badge { text-align: left; }
@@ -1202,13 +1208,13 @@
   .nav-search-btn {
     display: flex; align-items: center; justify-content: center;
     width: 34px; height: 34px;
-    background: transparent; border: none;
-    color: var(--text-muted); cursor: pointer;
+    background: transparent; border: none; padding: 0;
+    color: var(--gold); cursor: pointer;
     transition: color .2s, transform .12s;
   }
-  .nav-search-btn:hover { color: var(--gold); }
+  .nav-search-btn:hover { color: var(--gold-light); }
   .nav-search-btn:active { transform: scale(.9); }
-  .nav-search-btn svg { width: 19px; height: 19px; }
+  .nav-search-btn svg { width: 22px; height: 22px; }
 
   /* overlay de recherche globale */
   .search-overlay {
