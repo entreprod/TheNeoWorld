@@ -140,11 +140,12 @@
     border-bottom: 1px solid var(--border);
   }
   .nav-logo {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0;
     color: var(--gold);
-    text-transform: uppercase;
+    text-transform: none;
   }
   .nav-links {
     display: flex;
@@ -1077,9 +1078,13 @@
   @media (max-width: 540px) {
     nav { padding: 1rem 1.4rem; }
     section { padding: 4rem 1.4rem; }
-    .hero { padding: 6.5rem 1.4rem 3rem; }
-    .hero-title { font-size: clamp(2.5rem, 12.5vw, 3.5rem); }
-    .hero-stats { gap: 1.8rem; }
+    .hero { padding: 7rem 1.4rem 3rem; justify-content: flex-start; }
+    .hero-eyebrow { font-size: .6rem; letter-spacing: .2em; margin-bottom: 1rem; }
+    .hero-title { font-size: clamp(2.2rem, 10vw, 3.2rem); white-space: normal; line-height: 1.08; letter-spacing: -0.01em; }
+    .hero-subtitle { margin-top: 1.4rem; font-size: 1rem; line-height: 1.6; }
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; margin-top: 2.4rem; }
+    .stat-num { font-size: 1.8rem; }
+    .hero-scroll { display: none; }
     .ia-cards { grid-template-columns: 1fr; }
     .lex-grid { grid-template-columns: 1fr; }
     .lex-item { padding: 1.8rem; }
@@ -1196,13 +1201,14 @@
   /* bouton loupe dans la nav */
   .nav-search-btn {
     display: flex; align-items: center; justify-content: center;
-    width: 36px; height: 36px; border-radius: 50%;
-    background: transparent; border: 1px solid var(--border-bright);
+    width: 34px; height: 34px;
+    background: transparent; border: none;
     color: var(--text-muted); cursor: pointer;
-    transition: color .2s, border-color .2s, box-shadow .2s;
+    transition: color .2s, transform .12s;
   }
-  .nav-search-btn:hover { color: var(--gold); border-color: var(--gold); box-shadow: 0 0 16px -6px var(--gold); }
-  .nav-search-btn svg { width: 16px; height: 16px; }
+  .nav-search-btn:hover { color: var(--gold); }
+  .nav-search-btn:active { transform: scale(.9); }
+  .nav-search-btn svg { width: 19px; height: 19px; }
 
   /* overlay de recherche globale */
   .search-overlay {
