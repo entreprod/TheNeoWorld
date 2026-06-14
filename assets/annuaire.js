@@ -566,7 +566,8 @@ async function initStats() {
     ["Accessible sans code", "No-code"],
     ["Low-code", "Low-code"],
     ["Pour développeurs", "Dev"],
-  ].map(([label, m]) => [label, tools.filter(t => (t.level || "").includes(m)).length]);
+  ].map(([label, m]) => [label, tools.filter(t => (t.level || "").includes(m)).length])
+    .sort((a, b) => b[1] - a[1]);
 
   const PAL = ["#c9a84c", "#4f8ef7", "#10b981", "#8b5cf6", "#f5a623", "#06b6d4", "#ff4d6d", "#e8c96a", "#a3e635", "#f472b6"];
   const ECO_PAL = { "Freemium": "#4f8ef7", "Gratuit": "#10b981", "Open source": "#a3e635", "Payant": "#f5a623" };
@@ -598,6 +599,21 @@ async function initStats() {
       </div></div>`;
   }
 
+  function stackbar(title, rows, color) {
+    const total = rows.reduce((s, r) => s + r[1], 0);
+    const seg = rows.map(row => {
+      const pct = (row[1] / total * 100).toFixed(2);
+      return `<span class="sb-seg" style="width:0;background:${color[row[0]]}" data-w="${pct}" title="${esc(row[0])} : ${row[1]}"></span>`;
+    }).join("");
+    const legend = rows.map(row => {
+      const pct = Math.round(row[1] / total * 100);
+      return `<li><span class="dot" style="background:${color[row[0]]}"></span><span class="lg-name">${esc(row[0])}</span><span class="lg-val">${row[1]} · ${pct}%</span></li>`;
+    }).join("");
+    return `<div class="stat-chart"><h3 class="stat-chart-title">${title}</h3>
+      <div class="stackbar">${seg}</div>
+      <ul class="donut-legend sb-legend">${legend}</ul></div>`;
+  }
+
   const bars = (title, rows, note) => {
     const max = Math.max(...rows.map(r => r[1]));
     const b = rows.map(([k, v]) => `<div class="stat-bar-row">
@@ -610,10 +626,10 @@ async function initStats() {
 
   grid.innerHTML =
     donut("Par catégorie", byCat, i => PAL[i % PAL.length]) +
-    donut("Par modèle économique", byEco, ECO_PAL) +
-    bars("Par niveau d'accès", byLevel, "Un outil peut compter dans plusieurs niveaux.");
+    stackbar("Par modèle économique", byEco, ECO_PAL) +
+    bars("Par niveau d'accès", byLevel);
 
-  requestAnimationFrame(() => grid.querySelectorAll(".stat-bar-fill").forEach(f => { f.style.width = f.dataset.w + "%"; }));
+  requestAnimationFrame(() => grid.querySelectorAll(".stat-bar-fill, .sb-seg").forEach(f => { f.style.width = f.dataset.w + "%"; }));
 }
 
 async function initAnnuaire() {
