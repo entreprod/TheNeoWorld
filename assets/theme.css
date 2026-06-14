@@ -1426,3 +1426,67 @@
     transition: transform .3s cubic-bezier(.22,1,.36,1); pointer-events: none; max-width: 86vw; text-align: center;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ═══════════════════════════════════════════════════════════
+     ASSISTANT — quiz de recommandation + résultats
+     ═══════════════════════════════════════════════════════════ */
+  .quiz {
+    max-width: 760px; margin: 2.5rem auto 0; padding: 2rem;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+  }
+  .quiz-step + .quiz-step { margin-top: 1.8rem; padding-top: 1.8rem; border-top: 1px solid var(--border); }
+  .quiz-q {
+    font-family: var(--font-mono); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--text); margin-bottom: 1rem;
+  }
+  .quiz-opts { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .quiz-opt {
+    font-family: var(--font-mono); font-size: .74rem; color: var(--text-muted);
+    background: transparent; border: 1px solid var(--border-bright); border-radius: 100px;
+    padding: .55rem .95rem; cursor: pointer; transition: color .2s, border-color .2s, background .2s, transform .12s;
+  }
+  .quiz-opt:hover { color: var(--gold); border-color: var(--gold); }
+  .quiz-opt:active { transform: scale(.96); }
+  .quiz-opt.on { color: var(--bg); background: var(--gold); border-color: var(--gold); }
+
+  .quiz-actions { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+  .quiz-go {
+    font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--bg); background: var(--gold); border: none; border-radius: 100px;
+    padding: .8rem 1.4rem; cursor: pointer; transition: opacity .2s, box-shadow .2s, transform .12s;
+  }
+  .quiz-go:hover:not(:disabled) { box-shadow: 0 0 22px -4px var(--gold); }
+  .quiz-go:active:not(:disabled) { transform: scale(.97); }
+  .quiz-go:disabled { opacity: .35; cursor: not-allowed; }
+  .quiz-reset {
+    font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--text-muted); background: none; border: none; cursor: pointer; transition: color .2s;
+  }
+  .quiz-reset:hover { color: var(--gold); }
+
+  .reco-results { max-width: 1100px; margin: 3rem auto 0; }
+  .reco-title { font-family: var(--font-display); font-size: 1.6rem; color: var(--text); margin-bottom: 1.5rem; text-align: center; }
+  .reco-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .reco-card {
+    display: flex; flex-direction: column; gap: .7rem; padding: 1.3rem;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .reco-card:hover { border-color: var(--border-bright); transform: translateY(-3px); box-shadow: 0 18px 40px -22px rgba(0,0,0,.5); }
+  .reco-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem; }
+  .reco-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text); }
+  .reco-name .ext { font-size: .7rem; color: var(--gold); }
+  .reco-badge {
+    flex-shrink: 0; font-family: var(--font-mono); font-size: .56rem; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--gold); background: var(--gold-dim); border-radius: 100px; padding: .25rem .6rem;
+  }
+  .reco-desc { font-size: .85rem; line-height: 1.5; color: var(--text-muted); flex: 1; }
+  .reco-meta { display: flex; flex-wrap: wrap; gap: .5rem; font-family: var(--font-mono); font-size: .6rem; color: var(--text-dim); }
+  .reco-meta span { border: 1px solid var(--border); border-radius: 6px; padding: .2rem .45rem; }
+  .reco-meta .reco-price { color: var(--gold); border-color: var(--border-bright); }
+  .reco-foot { text-align: center; margin-top: 1.8rem; font-size: .85rem; color: var(--text-muted); }
+  .reco-foot a { color: var(--gold); }
+  @media (max-width: 540px) {
+    .quiz { padding: 1.4rem; }
+    .reco-grid { grid-template-columns: 1fr; }
+  }

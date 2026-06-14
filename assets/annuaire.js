@@ -439,8 +439,114 @@ async function initComparateur() {
 }
 
 /* ════════ INIT ════════ */
+/* ════════ ASSISTANT (quel outil IA pour toi ?) ════════ */
+async function initAssistant() {
+  const mount = document.getElementById("quizMount");
+  if (!mount) return;
+  const results = document.getElementById("recoResults");
+  let tools;
+  try { tools = await getJSON("data/outils.json"); }
+  catch (e) { mount.innerHTML = '<p class="no-results" style="display:block">Données indisponibles.</p>'; return; }
+
+  const QUESTIONS = [
+    { key: "goal", label: "1 · Que veux-tu faire ?", opts: [
+      { v: "app",    label: "Créer une app ou un site", cats: ["Vibe Coding", "No-Code", "Déploiement"] },
+      { v: "code",   label: "Coder plus vite",          cats: ["Coding IA", "Infrastructure"] },
+      { v: "chat",   label: "Discuter avec une IA",     cats: ["Chat IA"] },
+      { v: "media",  label: "Images, vidéo, audio",     cats: ["Média / Créa"] },
+      { v: "search", label: "Chercher & résumer",       cats: ["RAG / Recherche"] },
+      { v: "auto",   label: "Automatiser & m'organiser", cats: ["Automatisation", "Productivité"] },
+    ] },
+    { key: "level", label: "2 · Ton niveau en code ?", opts: [
+      { v: "nocode", label: "Débutant — sans code",      match: "No-code" },
+      { v: "low",    label: "À l'aise — un peu de code", match: "Low-code" },
+      { v: "dev",    label: "Développeur",               match: "Dev" },
+      { v: "any",    label: "Peu importe",               match: null },
+    ] },
+    { key: "budget", label: "3 · Budget ?", opts: [
+      { v: "free", label: "Gratuit / freemium", free: true },
+      { v: "any",  label: "Peu importe",        free: false },
+    ] },
+  ];
+
+  const answers = {};
+  const isFree = t => (t.free || "").startsWith("Oui") || t.free === "Partiel";
+
+  function recommend() {
+    const g  = QUESTIONS[0].opts.find(o => o.v === answers.goal);
+    const lv = QUESTIONS[1].opts.find(o => o.v === answers.level);
+    const bg = QUESTIONS[2].opts.find(o => o.v === answers.budget);
+    return tools.map(t => {
+      let s = 0;
+      if (g && g.cats.includes(t.cat)) s += 4;
+      if (lv && lv.match && (t.level || "").includes(lv.match)) s += 2;
+      if (bg && bg.free) s += isFree(t) ? 2 : -4;
+      return { t, s };
+    }).filter(x => x.s > 0)
+      .sort((a, b) => b.s - a.s || a.t.name.localeCompare(b.t.name))
+      .slice(0, 6);
+  }
+
+  function renderResults(list) {
+    if (!list.length) {
+      results.innerHTML = '<p class="no-results" style="display:block">Aucun outil ne colle vraiment — élargis le budget ou le niveau, puis relance.</p>';
+      return;
+    }
+    const cards = list.map(({ t }) => {
+      const tag = t.free === "Non" ? esc(t.price || "Payant") : ((t.free || "").startsWith("Oui") ? "Gratuit" : "Freemium");
+      return `<a class="reco-card" href="${t.link}" target="_blank" rel="noopener noreferrer">
+        <div class="reco-card-top"><span class="reco-name">${esc(t.name)} <span class="ext">↗</span></span><span class="reco-badge">${esc(t.cat)}</span></div>
+        <p class="reco-desc">${esc(t.desc)}</p>
+        <div class="reco-meta"><span>${esc(t.usage)}</span><span>${esc(t.level)}</span><span class="reco-price">${tag}</span></div>
+      </a>`;
+    }).join("");
+    results.innerHTML = `<h3 class="reco-title">${list.length} outil${list.length > 1 ? "s" : ""} pour toi</h3>
+      <div class="reco-grid">${cards}</div>
+      <p class="reco-foot">Astuce : compare-les côte à côte dans le <a href="comparateur.html">comparateur</a>.</p>`;
+  }
+
+  mount.innerHTML = QUESTIONS.map(q => `
+    <div class="quiz-step">
+      <h3 class="quiz-q">${q.label}</h3>
+      <div class="quiz-opts" data-key="${q.key}">${q.opts.map(o => `<button class="quiz-opt" type="button" data-v="${o.v}">${esc(o.label)}</button>`).join("")}</div>
+    </div>`).join("") + `
+    <div class="quiz-actions">
+      <button class="quiz-go" type="button" id="quizGo" disabled>Voir mes recommandations →</button>
+      <button class="quiz-reset" type="button" id="quizReset" hidden>Recommencer</button>
+    </div>`;
+
+  const go = mount.querySelector("#quizGo");
+  const reset = mount.querySelector("#quizReset");
+
+  mount.querySelectorAll(".quiz-opts").forEach(grp => {
+    grp.addEventListener("click", e => {
+      const b = e.target.closest(".quiz-opt");
+      if (!b) return;
+      grp.querySelectorAll(".quiz-opt").forEach(x => x.classList.remove("on"));
+      b.classList.add("on");
+      answers[grp.dataset.key] = b.dataset.v;
+      go.disabled = Object.keys(answers).length < QUESTIONS.length;
+    });
+  });
+
+  go.addEventListener("click", () => {
+    renderResults(recommend());
+    reset.hidden = false;
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  reset.addEventListener("click", () => {
+    Object.keys(answers).forEach(k => delete answers[k]);
+    mount.querySelectorAll(".quiz-opt.on").forEach(x => x.classList.remove("on"));
+    go.disabled = true;
+    reset.hidden = true;
+    results.innerHTML = "";
+    mount.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
 async function initAnnuaire() {
-  await Promise.allSettled([initModeles(), initOutils(), initActualites(), initLexique(), initComparateur()]);
+  await Promise.allSettled([initModeles(), initOutils(), initActualites(), initLexique(), initComparateur(), initAssistant()]);
   // ré-observe pour animer le contenu injecté de façon asynchrone
   if (window.ClassAI && window.ClassAI.initReveal) window.ClassAI.initReveal();
 }
