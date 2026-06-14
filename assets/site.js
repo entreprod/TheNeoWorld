@@ -30,6 +30,9 @@ function applyTheme(id, persist = true) {
   if (persist) startThemeAnim();
   if (t.id === "or") document.body.removeAttribute("data-theme");
   else document.body.dataset.theme = t.id;
+  // barre du navigateur (theme-color) = couleur de fond du thème actif
+  const tcMeta = document.querySelector('meta[name="theme-color"]');
+  if (tcMeta) tcMeta.setAttribute("content", t.c1);
   if (persist) { try { localStorage.setItem("nw-theme", storeId); } catch (e) {} }
   const label = document.getElementById("themeLabel");
   if (label) label.textContent = storeId === "auto" ? "Auto" : t.name;

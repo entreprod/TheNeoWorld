@@ -12,7 +12,8 @@
     "export": "Partiel",
     "backend": "Oui",
     "hosting": "Oui",
-    "desc": "Génère une app full-stack depuis un prompt, BDD + auth inclus"
+    "desc": "Génère une app full-stack depuis un prompt, BDD + auth inclus",
+    "eco": "Freemium"
   },
   {
     "name": "Bolt.new",
@@ -27,7 +28,8 @@
     "export": "Oui",
     "backend": "Partiel",
     "hosting": "Oui",
-    "desc": "Vibe coding multi-framework avec IDE intégré et export libre"
+    "desc": "Vibe coding multi-framework avec IDE intégré et export libre",
+    "eco": "Freemium"
   },
   {
     "name": "Lovable",
@@ -42,7 +44,8 @@
     "export": "Oui",
     "backend": "Non (Supabase)",
     "hosting": "Oui",
-    "desc": "Génère du React production-ready avec sync GitHub natif"
+    "desc": "Génère du React production-ready avec sync GitHub natif",
+    "eco": "Freemium"
   },
   {
     "name": "v0.dev",
@@ -57,7 +60,8 @@
     "export": "Oui",
     "backend": "Non",
     "hosting": "Non",
-    "desc": "Génère des composants React/Next.js depuis un prompt"
+    "desc": "Génère des composants React/Next.js depuis un prompt",
+    "eco": "Freemium"
   },
   {
     "name": "Tempo Labs",
@@ -72,7 +76,8 @@
     "export": "Oui",
     "backend": "Non",
     "hosting": "Non",
-    "desc": "Vibe coding spécialisé React, focus design UI"
+    "desc": "Vibe coding spécialisé React, focus design UI",
+    "eco": "Freemium"
   },
   {
     "name": "Create.xyz",
@@ -87,7 +92,8 @@
     "export": "Partiel",
     "backend": "Partiel",
     "hosting": "Oui",
-    "desc": "Génère rapidement des apps web depuis un prompt"
+    "desc": "Génère rapidement des apps web depuis un prompt",
+    "eco": "Freemium"
   },
   {
     "name": "Hostinger Horizons",
@@ -102,7 +108,8 @@
     "export": "Non",
     "backend": "Oui",
     "hosting": "Oui",
-    "desc": "Prompt → app hébergée, tout-en-un pour débutants"
+    "desc": "Prompt → app hébergée, tout-en-un pour débutants",
+    "eco": "Payant"
   },
   {
     "name": "Replit",
@@ -117,7 +124,8 @@
     "export": "Oui",
     "backend": "Oui",
     "hosting": "Oui",
-    "desc": "Cloud IDE complet 50+ langages avec IA et déploiement intégré"
+    "desc": "Cloud IDE complet 50+ langages avec IA et déploiement intégré",
+    "eco": "Freemium"
   },
   {
     "name": "Cursor",
@@ -132,7 +140,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Éditeur VS Code forké avec IA agentique profondément intégrée"
+    "desc": "Éditeur VS Code forké avec IA agentique profondément intégrée",
+    "eco": "Freemium"
   },
   {
     "name": "Windsurf",
@@ -147,7 +156,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Éditeur IA agentique, anciennement Codeium"
+    "desc": "Éditeur IA agentique, anciennement Codeium",
+    "eco": "Freemium"
   },
   {
     "name": "GitHub Copilot",
@@ -162,7 +172,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Assistant IA dans VS Code et JetBrains, autocomplétion et chat"
+    "desc": "Assistant IA dans VS Code et JetBrains, autocomplétion et chat",
+    "eco": "Freemium"
   },
   {
     "name": "Aider",
@@ -177,7 +188,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Coding IA en ligne de commande, open-source"
+    "desc": "Coding IA en ligne de commande, open-source",
+    "eco": "Open source"
   },
   {
     "name": "Claude Code",
@@ -192,7 +204,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "CLI agentique d'Anthropic pour des tâches de code complexes"
+    "desc": "CLI agentique d'Anthropic pour des tâches de code complexes",
+    "eco": "Payant"
   },
   {
     "name": "Codex",
@@ -207,7 +220,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Agent de coding cloud d'OpenAI, tâches asynchrones en parallèle"
+    "desc": "Agent de coding cloud d'OpenAI, tâches asynchrones en parallèle",
+    "eco": "Payant"
   },
   {
     "name": "Tabnine",
@@ -222,7 +236,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Autocomplétion IA dans l'éditeur, orienté confidentialité"
+    "desc": "Autocomplétion IA dans l'éditeur, orienté confidentialité",
+    "eco": "Freemium"
   },
   {
     "name": "Codeium",
@@ -237,7 +252,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Assistant code IA 70+ langages, base de Windsurf"
+    "desc": "Assistant code IA 70+ langages, base de Windsurf",
+    "eco": "Freemium"
   },
   {
     "name": "ChatGPT",
@@ -252,7 +268,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Assistant IA généraliste le plus connu au monde"
+    "desc": "Assistant IA généraliste le plus connu au monde",
+    "eco": "Freemium"
   },
   {
     "name": "Claude Chat",
@@ -267,7 +284,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Assistant IA généraliste d'Anthropic, fort en raisonnement"
+    "desc": "Assistant IA généraliste d'Anthropic, fort en raisonnement",
+    "eco": "Freemium"
   },
   {
     "name": "Claude Cowork",
@@ -282,7 +300,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Outil desktop Anthropic pour automatiser fichiers et tâches"
+    "desc": "Outil desktop Anthropic pour automatiser fichiers et tâches",
+    "eco": "Payant"
   },
   {
     "name": "Gemini",
@@ -297,7 +316,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Assistant IA de Google, intégré à l'écosystème Workspace"
+    "desc": "Assistant IA de Google, intégré à l'écosystème Workspace",
+    "eco": "Freemium"
   },
   {
     "name": "Grok",
@@ -312,7 +332,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Assistant IA de xAI / Elon Musk, connecté à X en temps réel"
+    "desc": "Assistant IA de xAI / Elon Musk, connecté à X en temps réel",
+    "eco": "Freemium"
   },
   {
     "name": "Mistral (Le Chat)",
@@ -327,7 +348,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Assistant IA français, open-source et souverain"
+    "desc": "Assistant IA français, open-source et souverain",
+    "eco": "Freemium"
   },
   {
     "name": "DeepSeek",
@@ -342,7 +364,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Modèle chinois très performant en code et raisonnement"
+    "desc": "Modèle chinois très performant en code et raisonnement",
+    "eco": "Freemium"
   },
   {
     "name": "Meta AI",
@@ -357,7 +380,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Assistant IA de Meta, intégré WhatsApp / Instagram / Facebook"
+    "desc": "Assistant IA de Meta, intégré WhatsApp / Instagram / Facebook",
+    "eco": "Gratuit"
   },
   {
     "name": "Copilot (Microsoft)",
@@ -372,7 +396,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Assistant IA Microsoft, intégré Windows, Edge et Office 365"
+    "desc": "Assistant IA Microsoft, intégré Windows, Edge et Office 365",
+    "eco": "Freemium"
   },
   {
     "name": "Poe",
@@ -387,7 +412,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Agrégateur de modèles IA, accès à Claude / GPT / Llama etc."
+    "desc": "Agrégateur de modèles IA, accès à Claude / GPT / Llama etc.",
+    "eco": "Freemium"
   },
   {
     "name": "Midjourney",
@@ -402,7 +428,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Génération d'images IA haut de gamme, référence artistique et photoréalisme"
+    "desc": "Génération d'images IA haut de gamme, référence artistique et photoréalisme",
+    "eco": "Payant"
   },
   {
     "name": "Nano Banana",
@@ -417,7 +444,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Modèle d'image natif de Gemini, génération et édition conversationnelle"
+    "desc": "Modèle d'image natif de Gemini, génération et édition conversationnelle",
+    "eco": "Freemium"
   },
   {
     "name": "Higgsfield",
@@ -432,7 +460,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Génération vidéo/image agrégeant 15+ modèles (Sora 2, Veo 3.1, Kling 3.0)"
+    "desc": "Génération vidéo/image agrégeant 15+ modèles (Sora 2, Veo 3.1, Kling 3.0)",
+    "eco": "Freemium"
   },
   {
     "name": "Perplexity",
@@ -447,7 +476,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Moteur de recherche IA avec sources citées en temps réel"
+    "desc": "Moteur de recherche IA avec sources citées en temps réel",
+    "eco": "Freemium"
   },
   {
     "name": "NotebookLM",
@@ -462,7 +492,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Analyse et résumé de documents perso avec Gemini"
+    "desc": "Analyse et résumé de documents perso avec Gemini",
+    "eco": "Freemium"
   },
   {
     "name": "Notion AI",
@@ -477,7 +508,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "IA intégrée à Notion pour rédiger, résumer, organiser"
+    "desc": "IA intégrée à Notion pour rédiger, résumer, organiser",
+    "eco": "Freemium"
   },
   {
     "name": "Obsidian",
@@ -492,7 +524,8 @@
     "export": "Oui",
     "backend": "N/A",
     "hosting": "Local",
-    "desc": "Base de connaissances markdown locale, extensible avec plugins IA (Smart Connections, Copilot)"
+    "desc": "Base de connaissances markdown locale, extensible avec plugins IA (Smart Connections, Copilot)",
+    "eco": "Freemium"
   },
   {
     "name": "n8n",
@@ -507,7 +540,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Automatisation de workflows open-source, self-hostable"
+    "desc": "Automatisation de workflows open-source, self-hostable",
+    "eco": "Open source"
   },
   {
     "name": "Make",
@@ -522,7 +556,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Automatisation visuelle no-code, alternative à Zapier"
+    "desc": "Automatisation visuelle no-code, alternative à Zapier",
+    "eco": "Freemium"
   },
   {
     "name": "Zapier",
@@ -537,7 +572,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Automatisation no-code la plus connue, 6000+ intégrations"
+    "desc": "Automatisation no-code la plus connue, 6000+ intégrations",
+    "eco": "Freemium"
   },
   {
     "name": "Activepieces",
@@ -552,7 +588,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Alternative open-source à Zapier, self-hostable"
+    "desc": "Alternative open-source à Zapier, self-hostable",
+    "eco": "Open source"
   },
   {
     "name": "AutoGPT",
@@ -567,7 +604,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Agent IA autonome open-source qui s'auto-pilote pour des tâches"
+    "desc": "Agent IA autonome open-source qui s'auto-pilote pour des tâches",
+    "eco": "Open source"
   },
   {
     "name": "DeerFlow",
@@ -582,7 +620,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "SuperAgent open-source de ByteDance : recherche, code et création multi-agents (LangGraph)"
+    "desc": "SuperAgent open-source de ByteDance : recherche, code et création multi-agents (LangGraph)",
+    "eco": "Open source"
   },
   {
     "name": "Vercel",
@@ -597,7 +636,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "Oui",
-    "desc": "Déploiement de sites et apps Next.js depuis GitHub, CDN global"
+    "desc": "Déploiement de sites et apps Next.js depuis GitHub, CDN global",
+    "eco": "Freemium"
   },
   {
     "name": "Bubble",
@@ -612,7 +652,8 @@
     "export": "Non",
     "backend": "Oui",
     "hosting": "Oui",
-    "desc": "Créateur d'apps web no-code drag & drop, le plus puissant"
+    "desc": "Créateur d'apps web no-code drag & drop, le plus puissant",
+    "eco": "Freemium"
   },
   {
     "name": "Glide",
@@ -627,7 +668,8 @@
     "export": "Non",
     "backend": "Partiel",
     "hosting": "Oui",
-    "desc": "Crée des apps mobiles depuis Google Sheets / Airtable"
+    "desc": "Crée des apps mobiles depuis Google Sheets / Airtable",
+    "eco": "Freemium"
   },
   {
     "name": "Softr",
@@ -642,7 +684,8 @@
     "export": "Non",
     "backend": "Partiel",
     "hosting": "Oui",
-    "desc": "Crée des portails et apps web depuis Airtable ou Google Sheets"
+    "desc": "Crée des portails et apps web depuis Airtable ou Google Sheets",
+    "eco": "Freemium"
   },
   {
     "name": "Webflow",
@@ -657,7 +700,8 @@
     "export": "Partiel",
     "backend": "Non",
     "hosting": "Oui",
-    "desc": "Éditeur web visuel professionnel avec CMS et hébergement"
+    "desc": "Éditeur web visuel professionnel avec CMS et hébergement",
+    "eco": "Freemium"
   },
   {
     "name": "Framer",
@@ -672,7 +716,8 @@
     "export": "Partiel",
     "backend": "Non",
     "hosting": "Oui",
-    "desc": "Landing pages et sites avec animations IA, très esthétique"
+    "desc": "Landing pages et sites avec animations IA, très esthétique",
+    "eco": "Freemium"
   },
   {
     "name": "GitHub",
@@ -687,7 +732,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Plateforme de versioning Git et collaboration dev"
+    "desc": "Plateforme de versioning Git et collaboration dev",
+    "eco": "Freemium"
   },
   {
     "name": "Ollama",
@@ -702,7 +748,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "Local",
-    "desc": "Exécute des LLM open-source en local sur ta machine, simple et privé"
+    "desc": "Exécute des LLM open-source en local sur ta machine, simple et privé",
+    "eco": "Open source"
   },
   {
     "name": "LangChain",
@@ -717,7 +764,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Framework open-source pour construire des apps LLM et agents"
+    "desc": "Framework open-source pour construire des apps LLM et agents",
+    "eco": "Open source"
   },
   {
     "name": "Devin",
@@ -732,7 +780,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Ingénieur logiciel autonome cloud, exécute des tâches de 4 à 12 h sans supervision"
+    "desc": "Ingénieur logiciel autonome cloud, exécute des tâches de 4 à 12 h sans supervision",
+    "eco": "Freemium"
   },
   {
     "name": "Google Antigravity",
@@ -747,7 +796,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "IDE agentique de Google : multi-agents, contrôle navigateur et MCP, basé sur Gemini"
+    "desc": "IDE agentique de Google : multi-agents, contrôle navigateur et MCP, basé sur Gemini",
+    "eco": "Gratuit"
   },
   {
     "name": "Cline",
@@ -762,7 +812,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Extension VS Code open-source agentique : multi-fichiers, terminal, MCP, modèles locaux"
+    "desc": "Extension VS Code open-source agentique : multi-fichiers, terminal, MCP, modèles locaux",
+    "eco": "Open source"
   },
   {
     "name": "Kiro",
@@ -777,7 +828,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "IDE agentique d'AWS orienté « spec-driven » : planifie avant de coder"
+    "desc": "IDE agentique d'AWS orienté « spec-driven » : planifie avant de coder",
+    "eco": "Freemium"
   },
   {
     "name": "Qwen (Tongyi)",
@@ -792,7 +844,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Famille de modèles d'Alibaba, forte en multilingue et open-weight"
+    "desc": "Famille de modèles d'Alibaba, forte en multilingue et open-weight",
+    "eco": "Gratuit"
   },
   {
     "name": "Kimi",
@@ -807,7 +860,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Assistant de Moonshot AI, premier open-weight à dominer SWE-Bench Pro"
+    "desc": "Assistant de Moonshot AI, premier open-weight à dominer SWE-Bench Pro",
+    "eco": "Gratuit"
   },
   {
     "name": "MiniMax",
@@ -822,7 +876,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Modèle chinois open-weight performant en agentique et code"
+    "desc": "Modèle chinois open-weight performant en agentique et code",
+    "eco": "Gratuit"
   },
   {
     "name": "Manus",
@@ -837,7 +892,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Agent généraliste : ouvre un navigateur virtuel, clique, tape et vérifie en autonomie"
+    "desc": "Agent généraliste : ouvre un navigateur virtuel, clique, tape et vérifie en autonomie",
+    "eco": "Payant"
   },
   {
     "name": "Genspark",
@@ -852,7 +908,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Super-agent qui produit des « Sparkpages », slides, tableurs et automatise le navigateur"
+    "desc": "Super-agent qui produit des « Sparkpages », slides, tableurs et automatise le navigateur",
+    "eco": "Freemium"
   },
   {
     "name": "Runway",
@@ -867,7 +924,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Studio vidéo IA de référence pour les créateurs et le cinéma"
+    "desc": "Studio vidéo IA de référence pour les créateurs et le cinéma",
+    "eco": "Freemium"
   },
   {
     "name": "Kling AI",
@@ -882,7 +940,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Vidéo IA réputée pour ses personnages humains photoréalistes et mouvements naturels"
+    "desc": "Vidéo IA réputée pour ses personnages humains photoréalistes et mouvements naturels",
+    "eco": "Freemium"
   },
   {
     "name": "Pika",
@@ -897,7 +956,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Génération vidéo très rapide, clips rendus en moins de 2 minutes"
+    "desc": "Génération vidéo très rapide, clips rendus en moins de 2 minutes",
+    "eco": "Freemium"
   },
   {
     "name": "Luma Dream Machine",
@@ -912,7 +972,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Vidéo IA avec rendu HDR et mode relaxé illimité sur les forfaits hauts"
+    "desc": "Vidéo IA avec rendu HDR et mode relaxé illimité sur les forfaits hauts",
+    "eco": "Freemium"
   },
   {
     "name": "Sora",
@@ -927,7 +988,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Modèle vidéo d'OpenAI, désormais accessible via ChatGPT"
+    "desc": "Modèle vidéo d'OpenAI, désormais accessible via ChatGPT",
+    "eco": "Payant"
   },
   {
     "name": "ElevenLabs",
@@ -942,7 +1004,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Référence de la synthèse vocale réaliste, + musique sur données licenciées"
+    "desc": "Référence de la synthèse vocale réaliste, + musique sur données licenciées",
+    "eco": "Freemium"
   },
   {
     "name": "Suno",
@@ -957,7 +1020,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Génère des chansons complètes (voix + instrus) depuis un simple prompt"
+    "desc": "Génère des chansons complètes (voix + instrus) depuis un simple prompt",
+    "eco": "Freemium"
   },
   {
     "name": "Krea",
@@ -972,7 +1036,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Interface unifiée regroupant 64+ modèles d'image et de vidéo"
+    "desc": "Interface unifiée regroupant 64+ modèles d'image et de vidéo",
+    "eco": "Freemium"
   },
   {
     "name": "Ideogram",
@@ -987,7 +1052,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Génération d'images IA excellente pour le texte et la typographie"
+    "desc": "Génération d'images IA excellente pour le texte et la typographie",
+    "eco": "Freemium"
   },
   {
     "name": "Napkin AI",
@@ -1002,7 +1068,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Transforme du texte en diagrammes et visuels pro pour docs et slides"
+    "desc": "Transforme du texte en diagrammes et visuels pro pour docs et slides",
+    "eco": "Freemium"
   },
   {
     "name": "Gamma",
@@ -1017,7 +1084,8 @@
     "export": "Partiel",
     "backend": "Non",
     "hosting": "Oui",
-    "desc": "Génère présentations, docs et sites depuis un prompt, avec agent de design"
+    "desc": "Génère présentations, docs et sites depuis un prompt, avec agent de design",
+    "eco": "Freemium"
   },
   {
     "name": "Granola",
@@ -1032,7 +1100,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Prend des notes de réunion en arrière-plan, sans bot visible dans l'appel"
+    "desc": "Prend des notes de réunion en arrière-plan, sans bot visible dans l'appel",
+    "eco": "Freemium"
   },
   {
     "name": "Perplexity Comet",
@@ -1047,7 +1116,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Navigateur IA de Perplexity : la barre d'URL devient une invite qui agit pour vous"
+    "desc": "Navigateur IA de Perplexity : la barre d'URL devient une invite qui agit pour vous",
+    "eco": "Freemium"
   },
   {
     "name": "Dia",
@@ -1062,7 +1132,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Navigateur IA-first de l'équipe Arc, avec des « Skills » personnalisables"
+    "desc": "Navigateur IA-first de l'équipe Arc, avec des « Skills » personnalisables",
+    "eco": "Freemium"
   },
   {
     "name": "Trae",
@@ -1077,7 +1148,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "IDE IA gratuit de ByteDance avec agent intégré et modèles haut de gamme"
+    "desc": "IDE IA gratuit de ByteDance avec agent intégré et modèles haut de gamme",
+    "eco": "Gratuit"
   },
   {
     "name": "Stitch",
@@ -1092,7 +1164,8 @@
     "export": "Partiel",
     "backend": "Non",
     "hosting": "Non",
-    "desc": "Génère des interfaces et du front depuis un prompt, export Figma/HTML"
+    "desc": "Génère des interfaces et du front depuis un prompt, export Figma/HTML",
+    "eco": "Gratuit"
   },
   {
     "name": "Lindy",
@@ -1107,7 +1180,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Assistants IA qui automatisent e-mails, réunions et workflows métier"
+    "desc": "Assistants IA qui automatisent e-mails, réunions et workflows métier",
+    "eco": "Freemium"
   },
   {
     "name": "Gumloop",
@@ -1122,7 +1196,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Automatisation visuelle orientée IA, nodes LLM et scraping intégrés"
+    "desc": "Automatisation visuelle orientée IA, nodes LLM et scraping intégrés",
+    "eco": "Freemium"
   },
   {
     "name": "HeyGen",
@@ -1137,7 +1212,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Avatars vidéo IA réalistes et doublage multilingue automatique"
+    "desc": "Avatars vidéo IA réalistes et doublage multilingue automatique",
+    "eco": "Freemium"
   },
   {
     "name": "Descript",
@@ -1152,7 +1228,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Édition audio/vidéo en éditant le texte de la transcription, voix IA"
+    "desc": "Édition audio/vidéo en éditant le texte de la transcription, voix IA",
+    "eco": "Freemium"
   },
   {
     "name": "Wispr Flow",
@@ -1167,7 +1244,8 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Dictée vocale IA fluide dans toutes les apps, ponctuation automatique"
+    "desc": "Dictée vocale IA fluide dans toutes les apps, ponctuation automatique",
+    "eco": "Freemium"
   },
   {
     "name": "Abacus AI",
@@ -1182,6 +1260,7 @@
     "export": "N/A",
     "backend": "N/A",
     "hosting": "N/A",
-    "desc": "Super-assistant agrégeant les meilleurs modèles + agents, à bas prix"
+    "desc": "Super-assistant agrégeant les meilleurs modèles + agents, à bas prix",
+    "eco": "Freemium"
   }
 ]
