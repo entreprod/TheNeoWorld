@@ -4,7 +4,7 @@
     "company": "OpenAI",
     "date": "05 mai 2026",
     "headline": "GPT-5.5 : l'IA devient un agent proactif",
-    "body": "GPT-5.5 Instant devient le modèle par défaut de ChatGPT. Plus qu'un générateur de texte, il exécute des tâches complexes avec un minimum d'instructions — ce qu'OpenAI appelle une « compute-powered economy ». Avec plus de 4 millions d'utilisateurs hebdomadaires sur Codex, OpenAI se positionne en leader du développement logiciel agentique.",
+    "body": "GPT-5.5 Instant devient le modèle par défaut de ChatGPT. Plus qu'un générateur de texte, il exécute des tâches complexes avec un minimum d'instructions, ce qu'OpenAI appelle une « compute-powered economy ». Avec plus de 4 millions d'utilisateurs hebdomadaires sur Codex, OpenAI se positionne en leader du développement logiciel agentique.",
     "tag": "Agent · Code · LLM"
   },
   {
@@ -19,8 +19,8 @@
     "featured": false,
     "company": "Anthropic",
     "date": "22 avr. 2026",
-    "headline": "Claude Opus 4.7 — Standard coding",
-    "body": "Le modèle de référence du développement logiciel avec un Elo code Arena de 1 561 — premier à franchir les 1 500 pts.",
+    "headline": "Claude Opus 4.7 : standard coding",
+    "body": "Le modèle de référence du développement logiciel avec un Elo code Arena de 1 561, premier à franchir les 1 500 pts.",
     "tag": "Code · Agents"
   },
   {
@@ -35,7 +35,7 @@
     "featured": false,
     "company": "Meta",
     "date": "10 avr. 2026",
-    "headline": "Muse Spark — HealthBench #1",
+    "headline": "Muse Spark : HealthBench #1",
     "body": "Premier modèle propriétaire (non open-weight) de Meta. Score de 42,8 % sur HealthBench, classé #1 mondial en santé.",
     "tag": "Santé · Vision"
   },
@@ -43,7 +43,7 @@
     "featured": false,
     "company": "ByteDance",
     "date": "28 mars 2026",
-    "headline": "DeerFlow 2.0 — SuperAgent open source",
+    "headline": "DeerFlow 2.0 : SuperAgent open source",
     "body": "Le framework multi-agents passe en harness « long-horizon » : recherche, code et création sur des tâches de plusieurs heures, sandboxes et mémoire inclus. Licence MIT, basé sur LangGraph.",
     "tag": "Open Source · Agents"
   },
@@ -51,7 +51,7 @@
     "featured": false,
     "company": "Z.ai",
     "date": "12 mars 2026",
-    "headline": "GLM-5.1 — Open source sans Nvidia",
+    "headline": "GLM-5.1 : open source sans Nvidia",
     "body": "744 milliards de paramètres entraînés sur puces Huawei Ascend. Meilleur Elo open source jamais enregistré (1471). Licence MIT.",
     "tag": "Open Source"
   },
@@ -76,7 +76,7 @@
     "company": "Anthropic",
     "date": "18 févr. 2026",
     "headline": "Claude Cowork automatise le desktop",
-    "body": "Un outil desktop qui laisse Claude manipuler fichiers et tâches locales en autonomie — l'agentique sort du terminal pour le grand public.",
+    "body": "Un outil desktop qui laisse Claude manipuler fichiers et tâches locales en autonomie : l'agentique sort du terminal pour le grand public.",
     "tag": "Agent · Desktop"
   },
   {
@@ -99,7 +99,7 @@
     "featured": false,
     "company": "ElevenLabs",
     "date": "14 avr. 2026",
-    "headline": "Eleven Music — musique IA « clean »",
+    "headline": "Eleven Music : musique IA « clean »",
     "body": "Lancement d'une app de musique entraînée sur des données licenciées, avec droits commerciaux clairs et une marketplace pour monétiser les morceaux générés.",
     "tag": "Audio · Créa"
   },
@@ -132,7 +132,7 @@
     "company": "Mistral AI",
     "date": "22 mai 2026",
     "headline": "Mistral Large 3, la carte de la souveraineté",
-    "body": "Le champion français sort un modèle open-weight compétitif avec les meilleurs fermés, hébergé en Europe — argument clé pour les administrations et entreprises soumises au RGPD.",
+    "body": "Le champion français sort un modèle open-weight compétitif avec les meilleurs fermés, hébergé en Europe, argument clé pour les administrations et entreprises soumises au RGPD.",
     "tag": "Open Source · Europe"
   },
   {

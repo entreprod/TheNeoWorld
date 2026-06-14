@@ -7,17 +7,17 @@
   {
     "cat": "Modèle éco.",
     "term": "SaaS",
-    "def": "Software as a Service — logiciel hébergé dans le cloud et facturé par abonnement, sans installation. La quasi-totalité des outils IA grand public sont des SaaS (ChatGPT, Cursor…)."
+    "def": "Software as a Service : logiciel hébergé dans le cloud et facturé par abonnement, sans installation. La quasi-totalité des outils IA grand public sont des SaaS (ChatGPT, Cursor…)."
   },
   {
     "cat": "Modèle éco.",
     "term": "PaaS",
-    "def": "Platform as a Service — plateforme cloud fournissant l'environnement complet pour développer et déployer une app sans gérer les serveurs. Ex : Vercel, Replit."
+    "def": "Platform as a Service : plateforme cloud fournissant l'environnement complet pour développer et déployer une app sans gérer les serveurs. Ex : Vercel, Replit."
   },
   {
     "cat": "Architecture",
     "term": "LLM",
-    "def": "Large Language Model — modèle de langage massif entraîné sur des milliards de textes. La base de tout assistant IA conversationnel. Ex : GPT-5.5, Claude Opus 4.7."
+    "def": "Large Language Model : modèle de langage massif entraîné sur des milliards de textes. La base de tout assistant IA conversationnel. Ex : GPT-5.5, Claude Opus 4.7."
   },
   {
     "cat": "Architecture",
@@ -77,12 +77,12 @@
   {
     "cat": "Entraînement",
     "term": "RLHF",
-    "def": "Reinforcement Learning from Human Feedback — technique d'alignement où des annotateurs humains notent les réponses du modèle pour le rendre plus utile et moins dangereux."
+    "def": "Reinforcement Learning from Human Feedback : technique d'alignement où des annotateurs humains notent les réponses du modèle pour le rendre plus utile et moins dangereux."
   },
   {
     "cat": "Inférence",
     "term": "RAG",
-    "def": "Retrieval-Augmented Generation — injection de documents externes dans le contexte du modèle à chaque requête. Permet d'utiliser des données récentes sans réentraîner le modèle."
+    "def": "Retrieval-Augmented Generation : injection de documents externes dans le contexte du modèle à chaque requête. Permet d'utiliser des données récentes sans réentraîner le modèle."
   },
   {
     "cat": "Inférence",
@@ -102,7 +102,7 @@
   {
     "cat": "Agent",
     "term": "MCP",
-    "def": "Model Context Protocol — standard ouvert d'Anthropic permettant aux agents IA de se connecter à n'importe quel outil ou service externe via une interface unifiée."
+    "def": "Model Context Protocol : standard ouvert d'Anthropic permettant aux agents IA de se connecter à n'importe quel outil ou service externe via une interface unifiée."
   },
   {
     "cat": "Agent",
@@ -122,7 +122,7 @@
   {
     "cat": "Architecture",
     "term": "Mixture of Experts",
-    "def": "MoE — architecture où seules certaines sous-parties (« experts ») du modèle s'activent par token. Permet d'augmenter la capacité sans faire exploser le coût de calcul. Au cœur des modèles 2026."
+    "def": "MoE : architecture où seules certaines sous-parties (« experts ») du modèle s'activent par token. Permet d'augmenter la capacité sans faire exploser le coût de calcul. Au cœur des modèles 2026."
   },
   {
     "cat": "Optimisation",
@@ -132,7 +132,7 @@
   {
     "cat": "Entraînement",
     "term": "LoRA",
-    "def": "Low-Rank Adaptation — ajoute de petits adaptateurs entraînables « par-dessus » un modèle gelé. Bien moins coûteux qu'un fine-tuning complet pour spécialiser un modèle."
+    "def": "Low-Rank Adaptation : ajoute de petits adaptateurs entraînables « par-dessus » un modèle gelé. Bien moins coûteux qu'un fine-tuning complet pour spécialiser un modèle."
   },
   {
     "cat": "Optimisation",
@@ -142,7 +142,7 @@
   {
     "cat": "Sécurité",
     "term": "Guardrails",
-    "def": "Garde-fous — règles et filtres qui empêchent un modèle de produire du contenu dangereux, privé ou protégé par le droit d'auteur. Indispensables en production."
+    "def": "Garde-fous : règles et filtres qui empêchent un modèle de produire du contenu dangereux, privé ou protégé par le droit d'auteur. Indispensables en production."
   },
   {
     "cat": "IA",

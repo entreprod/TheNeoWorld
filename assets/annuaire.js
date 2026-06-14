@@ -36,7 +36,7 @@ async function initModeles() {
       </div>` : ""}
       <button class="ia-models-btn" type="button">Voir les modèles ▾</button>
       <div class="ia-popover">
-        <h4>${esc(ia.name)} — versions</h4>
+        <h4>Versions de ${esc(ia.name)}</h4>
         ${ia.models.map(m => `
           <div class="ia-pop-row${m.current ? " current" : ""}">
             <span class="ia-pop-name">${esc(m.name)}</span>
@@ -111,7 +111,7 @@ async function initOutils() {
       <tr>
         <td data-label="Outil"><button class="fav-btn ${favs.has(t.name) ? "on" : ""}" data-fav="${esc(t.name)}" aria-label="Ajouter aux favoris" aria-pressed="${favs.has(t.name)}">★</button><a class="tool-name" href="${t.link}" target="_blank" rel="noopener noreferrer">${esc(t.name)} <span class="ext">↗</span></a><button class="cmp-btn ${cmpSel.has(t.name) ? "on" : ""}" data-cmp="${esc(t.name)}" aria-label="Ajouter au comparateur" aria-pressed="${cmpSel.has(t.name)}" title="Comparer">⇄</button></td>
         <td data-label="Catégorie"><span class="cat-badge ${CAT_COLORS[t.cat] || ""}">${esc(t.cat)}</span></td>
-        <td data-label="Entreprise mère"><span class="parent-tag ${t.parent === "—" ? "none" : ""}">${esc(t.parent)}</span></td>
+        <td data-label="Entreprise mère"><span class="parent-tag ${t.parent === "Indépendant" ? "none" : ""}">${esc(t.parent)}</span></td>
         <td data-label="Modèle IA"><span class="model-tag">${esc(t.model)}</span></td>
         <td data-label="Usage"><span class="level-badge">${esc(t.usage)}</span></td>
         <td data-label="Niveau"><span class="level-badge">${esc(t.level)}</span></td>
@@ -388,7 +388,7 @@ async function initComparateur() {
   function rebuild() {
     addSel.innerHTML = `<option value="">+ Ajouter un outil…</option>` +
       sorted.filter(t => !selected.includes(t.name))
-            .map(t => `<option value="${esc(t.name)}">${esc(t.name)} — ${esc(t.cat)}</option>`).join("");
+            .map(t => `<option value="${esc(t.name)}">${esc(t.name)} · ${esc(t.cat)}</option>`).join("");
     addSel.disabled = selected.length >= MAX;
 
     chips.innerHTML = selected.map(n =>
@@ -458,8 +458,8 @@ async function initAssistant() {
       { v: "auto",   label: "Automatiser & m'organiser", cats: ["Automatisation", "Productivité"] },
     ] },
     { key: "level", label: "2 · Ton niveau en code ?", opts: [
-      { v: "nocode", label: "Débutant — sans code",      match: "No-code" },
-      { v: "low",    label: "À l'aise — un peu de code", match: "Low-code" },
+      { v: "nocode", label: "Débutant (sans code)",      match: "No-code" },
+      { v: "low",    label: "À l'aise (un peu de code)", match: "Low-code" },
       { v: "dev",    label: "Développeur",               match: "Dev" },
       { v: "any",    label: "Peu importe",               match: null },
     ] },
@@ -489,7 +489,7 @@ async function initAssistant() {
 
   function renderResults(list) {
     if (!list.length) {
-      results.innerHTML = '<p class="no-results" style="display:block">Aucun outil ne colle vraiment — élargis le budget ou le niveau, puis relance.</p>';
+      results.innerHTML = '<p class="no-results" style="display:block">Aucun outil ne colle vraiment. Élargis le budget ou le niveau, puis relance.</p>';
       return;
     }
     const cards = list.map(({ t }) => {
