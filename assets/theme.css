@@ -1504,3 +1504,8 @@
   .stat-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 100px; transition: width .9s cubic-bezier(.22,1,.36,1); }
   .stat-bar-val { font-family: var(--font-mono); font-size: .7rem; color: var(--text); min-width: 1.6rem; text-align: right; }
   @media (prefers-reduced-motion: reduce) { .stat-bar-fill { transition: none; } }
+
+  /* ═══ marque (étincelle) dans le logo nav + footer ═══ */
+  .nav-logo, .footer-logo { display: inline-flex; align-items: center; gap: .5rem; }
+  .brand-mark { width: 18px; height: 18px; flex-shrink: 0; display: block; }
+  .footer-logo .brand-mark { width: 20px; height: 20px; }
