@@ -29,6 +29,11 @@ async function initModeles() {
       <div class="ia-maker">${esc(ia.maker)}</div>
       <p class="ia-desc">${esc(ia.desc)}</p>
       <span class="ia-badge">${esc(ia.badge)}</span>
+      ${ia.stats ? `<div class="ia-stats">
+        <div><b>${esc(ia.stats.elo)}</b><span>Elo</span></div>
+        <div><b>${esc(ia.stats.swe)}</b><span>SWE-bench</span></div>
+        <div><b>${esc(ia.stats.ctx)}</b><span>Contexte</span></div>
+      </div>` : ""}
       <button class="ia-models-btn" type="button">Voir les modèles ▾</button>
       <div class="ia-popover">
         <h4>${esc(ia.name)} — versions</h4>
@@ -97,10 +102,14 @@ async function initOutils() {
   try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch (e) {}
   const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (e) {} };
 
+  // sélection express pour le comparateur
+  const cmpSel = new Set();
+  const CMP_MAX = 4;
+
   function render(data) {
     tbody.innerHTML = data.map(t => `
       <tr>
-        <td data-label="Outil"><button class="fav-btn ${favs.has(t.name) ? "on" : ""}" data-fav="${esc(t.name)}" aria-label="Ajouter aux favoris" aria-pressed="${favs.has(t.name)}">★</button><a class="tool-name" href="${t.link}" target="_blank" rel="noopener noreferrer">${esc(t.name)} <span class="ext">↗</span></a></td>
+        <td data-label="Outil"><button class="fav-btn ${favs.has(t.name) ? "on" : ""}" data-fav="${esc(t.name)}" aria-label="Ajouter aux favoris" aria-pressed="${favs.has(t.name)}">★</button><a class="tool-name" href="${t.link}" target="_blank" rel="noopener noreferrer">${esc(t.name)} <span class="ext">↗</span></a><button class="cmp-btn ${cmpSel.has(t.name) ? "on" : ""}" data-cmp="${esc(t.name)}" aria-label="Ajouter au comparateur" aria-pressed="${cmpSel.has(t.name)}" title="Comparer">⇄</button></td>
         <td data-label="Catégorie"><span class="cat-badge ${CAT_COLORS[t.cat] || ""}">${esc(t.cat)}</span></td>
         <td data-label="Entreprise mère"><span class="parent-tag ${t.parent === "—" ? "none" : ""}">${esc(t.parent)}</span></td>
         <td data-label="Modèle IA"><span class="model-tag">${esc(t.model)}</span></td>
@@ -136,6 +145,39 @@ async function initOutils() {
     const favCount = document.querySelector('.filter-btn[data-cat="__fav"] .filter-count');
     if (favCount) favCount.textContent = favs.size;
     if (activeFilter === "__fav") applyFilters();
+  });
+
+  // barre flottante « comparer » alimentée depuis le tableau
+  const bar = document.createElement("div");
+  bar.className = "cmp-bar";
+  bar.innerHTML = `<span class="cnt"></span><a class="cmp-go" href="#">Comparer →</a><button class="cmp-clear" aria-label="Vider la sélection">✕</button>`;
+  document.body.appendChild(bar);
+  const barCnt = bar.querySelector(".cnt");
+  const barGo = bar.querySelector(".cmp-go");
+
+  function updateBar() {
+    if (!cmpSel.size) { bar.classList.remove("show"); return; }
+    bar.classList.add("show");
+    const s = cmpSel.size > 1 ? "s" : "";
+    barCnt.innerHTML = `<b>${cmpSel.size}</b> outil${s} sélectionné${s}`;
+    if (cmpSel.size >= 2) { barGo.classList.remove("disabled"); barGo.href = `comparateur.html?tools=${encodeURIComponent([...cmpSel].join(","))}`; }
+    else { barGo.classList.add("disabled"); barGo.href = "#"; }
+  }
+
+  tbody.addEventListener("click", e => {
+    const b = e.target.closest(".cmp-btn");
+    if (!b) return;
+    const name = b.dataset.cmp;
+    if (cmpSel.has(name)) cmpSel.delete(name);
+    else { if (cmpSel.size >= CMP_MAX) return; cmpSel.add(name); }
+    b.classList.toggle("on", cmpSel.has(name));
+    b.setAttribute("aria-pressed", cmpSel.has(name));
+    updateBar();
+  });
+  bar.querySelector(".cmp-clear").addEventListener("click", () => {
+    cmpSel.clear();
+    tbody.querySelectorAll(".cmp-btn.on").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+    updateBar();
   });
 
   function applyFilters() {

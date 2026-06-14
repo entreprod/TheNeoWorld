@@ -1366,3 +1366,63 @@
   /* logos des modèles ajoutés */
   .logo-deepseek { background: rgba(77,107,254,0.12); color: #4d6bfe; }
   .logo-mistral  { background: rgba(250,82,15,0.12);  color: #fa520f; }
+
+  /* ═══════════════════════════════════════════════════════════
+     AJOUTS ClassAI — benchmarks modèles + comparer depuis le tableau
+     ═══════════════════════════════════════════════════════════ */
+
+  /* mini-stats sur les cartes modèles */
+  .ia-stats { display: flex; gap: 1rem; margin-top: .1rem; }
+  .ia-stats > div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .ia-stats b { font-family: var(--font-display); font-size: .98rem; font-weight: 700; line-height: 1; color: var(--ia-color, var(--gold)); }
+  .ia-stats span { font-family: var(--font-mono); font-size: .5rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
+
+  /* bouton « ajouter au comparateur » dans le tableau */
+  .cmp-btn {
+    background: none; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+    color: var(--text-dim); font-size: .8rem; line-height: 1; padding: .15rem .35rem; margin-left: .5rem; vertical-align: middle;
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .cmp-btn:hover { color: var(--gold); border-color: var(--gold); }
+  .cmp-btn.on { color: var(--gold); border-color: var(--gold); background: var(--gold-dim); }
+
+  /* barre flottante de comparaison */
+  .cmp-bar {
+    position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%) translateY(160%); z-index: 250;
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--bg-card); border: 1px solid var(--border-bright); border-radius: 100px;
+    padding: .55rem .6rem .55rem 1.2rem; box-shadow: 0 20px 50px -18px rgba(0,0,0,.6);
+    transition: transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .cmp-bar.show { transform: translateX(-50%) translateY(0); }
+  .cmp-bar .cnt { font-family: var(--font-mono); font-size: .72rem; color: var(--text-muted); white-space: nowrap; }
+  .cmp-bar .cnt b { color: var(--gold); }
+  .cmp-bar a.cmp-go {
+    font-family: var(--font-mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+    color: var(--bg); background: var(--gold); padding: .55rem .95rem; border-radius: 100px; transition: opacity .2s, box-shadow .2s;
+  }
+  .cmp-bar a.cmp-go:hover { box-shadow: 0 0 18px -4px var(--gold); }
+  .cmp-bar a.cmp-go.disabled { opacity: .4; pointer-events: none; }
+  .cmp-bar .cmp-clear {
+    background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem;
+    width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background .2s, color .2s;
+  }
+  .cmp-bar .cmp-clear:hover { background: var(--row-hover); color: var(--text); }
+  @media (max-width: 540px) {
+    .cmp-bar { left: 1rem; right: 1rem; transform: translateY(160%); gap: .6rem; padding-left: 1rem; }
+    .cmp-bar.show { transform: translateY(0); }
+    .cmp-bar .cnt { font-size: .66rem; }
+  }
+
+  /* swatch du thème Auto (moitié sombre / moitié clair) */
+  .theme-opt[data-id="auto"] .sw { background: linear-gradient(90deg, #080a0f 50%, #F8FAFC 50%) !important; }
+
+  /* toast (lien copié) */
+  .toast {
+    position: fixed; left: 50%; bottom: 1.6rem; transform: translateX(-50%) translateY(160%); z-index: 400;
+    background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text);
+    font-family: var(--font-mono); font-size: .72rem; letter-spacing: .04em;
+    padding: .7rem 1.1rem; border-radius: 100px; box-shadow: 0 16px 40px -16px rgba(0,0,0,.6);
+    transition: transform .3s cubic-bezier(.22,1,.36,1); pointer-events: none; max-width: 86vw; text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }

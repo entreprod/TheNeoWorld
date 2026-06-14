@@ -6,11 +6,15 @@
 
 /* ════════ THÈMES ════════ */
 const THEMES = [
+  { id: "auto",     name: "Auto",     sub: "Selon le système", c1: "#080a0f", c2: "#0EA5E9" },
   { id: "or",       name: "Or",       sub: "Sombre · chic", c1: "#080a0f", c2: "#c9a84c" },
   { id: "slate",    name: "Slate",    sub: "Clair · pro",   c1: "#F8FAFC", c2: "#0369A1" },
   { id: "deco",     name: "Pink",     sub: "Clair · pop",   c1: "#FAFAFA", c2: "#EC4899" },
   { id: "terminal", name: "Terminal", sub: "Sombre · tech", c1: "#060A06", c2: "#22C55E" },
 ];
+
+const _darkMql = window.matchMedia("(prefers-color-scheme: dark)");
+const resolveAuto = () => (_darkMql.matches ? "or" : "slate");
 
 let _animTimer;
 function startThemeAnim() {
@@ -20,14 +24,16 @@ function startThemeAnim() {
 }
 
 function applyTheme(id, persist = true) {
-  const t = THEMES.find(x => x.id === id) || THEMES[0];
+  const storeId = id;                                    // ce qu'on retient (peut être "auto")
+  const concreteId = id === "auto" ? resolveAuto() : id; // le thème réellement appliqué
+  const t = THEMES.find(x => x.id === concreteId) || THEMES[1];
   if (persist) startThemeAnim();
   if (t.id === "or") document.body.removeAttribute("data-theme");
   else document.body.dataset.theme = t.id;
-  if (persist) { try { localStorage.setItem("nw-theme", t.id); } catch (e) {} }
+  if (persist) { try { localStorage.setItem("nw-theme", storeId); } catch (e) {} }
   const label = document.getElementById("themeLabel");
-  if (label) label.textContent = t.name;
-  document.querySelectorAll(".theme-opt").forEach(o => o.classList.toggle("active", o.dataset.id === t.id));
+  if (label) label.textContent = storeId === "auto" ? "Auto" : t.name;
+  document.querySelectorAll(".theme-opt").forEach(o => o.classList.toggle("active", o.dataset.id === storeId));
   paintBg();
   // informe une éventuelle page parente (galerie d'aperçus)
   try { if (window.parent !== window) window.parent.postMessage({ nwTheme: t.id }, "*"); } catch (e) {}
@@ -73,7 +79,13 @@ function initTheme() {
   const params = new URLSearchParams(location.search);
   let initial = params.get("theme");
   if (!initial) { try { initial = localStorage.getItem("nw-theme"); } catch (e) {} }
-  applyTheme(initial || "or", false);
+  applyTheme(initial || "auto", false);
+
+  // si le thème est en mode « Auto », suit les changements clair/sombre du système
+  _darkMql.addEventListener("change", () => {
+    let cur; try { cur = localStorage.getItem("nw-theme"); } catch (e) {}
+    if ((cur || "auto") === "auto") applyTheme("auto", false);
+  });
 
   if (params.get("embed") === "1") document.body.classList.add("embed");
 }
@@ -282,11 +294,42 @@ function initSearch() {
   });
 }
 
+/* ════════ PARTAGE ════════ */
+function initShare() {
+  const btn = document.getElementById("shareBtn");
+  if (!btn) return;
+
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  document.body.appendChild(toast);
+  let tt;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(tt);
+    tt = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  btn.addEventListener("click", async () => {
+    const url = location.href;
+    const title = document.title;
+    if (navigator.share) {
+      try { await navigator.share({ title, url }); } catch (e) {}
+    } else if (navigator.clipboard) {
+      try { await navigator.clipboard.writeText(url); showToast("Lien copié dans le presse-papier"); }
+      catch (e) { showToast(url); }
+    } else {
+      showToast(url);
+    }
+  });
+}
+
 /* ════════ INIT UI ════════ */
 function initSite() {
   initTheme();
   initNav();
   initSearch();
+  initShare();
   initCursor();
   initReveal();
 }

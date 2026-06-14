@@ -29,7 +29,12 @@
         "year": "2026",
         "current": true
       }
-    ]
+    ],
+    "stats": {
+      "elo": "1500",
+      "swe": "72%",
+      "ctx": "400k"
+    }
   },
   {
     "name": "Claude",
@@ -37,8 +42,8 @@
     "logo": "C",
     "cls": "logo-claude",
     "color": "#f59e0b",
-    "desc": "Axé sécurité et contexte long. #1 en code avec Claude Opus 4.7. Excellent en français.",
-    "badge": "Opus 4.7",
+    "desc": "Axé sécurité et contexte long. #1 en code avec Claude Opus 4.8. Excellent en français.",
+    "badge": "Opus 4.8",
     "models": [
       {
         "name": "Claude 3",
@@ -62,10 +67,19 @@
       },
       {
         "name": "Claude Opus 4.7",
+        "year": "2026"
+      },
+      {
+        "name": "Claude Opus 4.8",
         "year": "2026",
         "current": true
       }
-    ]
+    ],
+    "stats": {
+      "elo": "1561",
+      "swe": "78%",
+      "ctx": "1M"
+    }
   },
   {
     "name": "Grok",
@@ -93,7 +107,12 @@
         "year": "2025",
         "current": true
       }
-    ]
+    ],
+    "stats": {
+      "elo": "1512",
+      "swe": "68%",
+      "ctx": "256k"
+    }
   },
   {
     "name": "Gemini",
@@ -125,7 +144,12 @@
         "year": "2026",
         "current": true
       }
-    ]
+    ],
+    "stats": {
+      "elo": "1540",
+      "swe": "71%",
+      "ctx": "2M"
+    }
   },
   {
     "name": "Perplexity",
@@ -153,7 +177,12 @@
         "name": "+ Claude / GPT / Gemini",
         "year": "multi"
       }
-    ]
+    ],
+    "stats": {
+      "elo": "—",
+      "swe": "—",
+      "ctx": "200k"
+    }
   },
   {
     "name": "DeepSeek",
@@ -181,7 +210,12 @@
         "year": "2026",
         "current": true
       }
-    ]
+    ],
+    "stats": {
+      "elo": "1471",
+      "swe": "70%",
+      "ctx": "164k"
+    }
   },
   {
     "name": "Mistral",
@@ -209,6 +243,11 @@
         "year": "2026",
         "current": true
       }
-    ]
+    ],
+    "stats": {
+      "elo": "1440",
+      "swe": "62%",
+      "ctx": "256k"
+    }
   }
 ]
