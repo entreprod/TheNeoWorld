@@ -1392,9 +1392,10 @@
     display: flex; align-items: center; gap: 1rem;
     background: var(--bg-card); border: 1px solid var(--border-bright); border-radius: 100px;
     padding: .55rem .6rem .55rem 1.2rem; box-shadow: 0 20px 50px -18px rgba(0,0,0,.6);
-    transition: transform .3s cubic-bezier(.22,1,.36,1);
+    transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .3s, visibility .3s;
+    opacity: 0; visibility: hidden; pointer-events: none;
   }
-  .cmp-bar.show { transform: translateX(-50%) translateY(0); }
+  .cmp-bar.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; pointer-events: auto; }
   .cmp-bar .cnt { font-family: var(--font-mono); font-size: .72rem; color: var(--text-muted); white-space: nowrap; }
   .cmp-bar .cnt b { color: var(--gold); }
   .cmp-bar a.cmp-go {
@@ -1423,9 +1424,10 @@
     background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text);
     font-family: var(--font-mono); font-size: .72rem; letter-spacing: .04em;
     padding: .7rem 1.1rem; border-radius: 100px; box-shadow: 0 16px 40px -16px rgba(0,0,0,.6);
-    transition: transform .3s cubic-bezier(.22,1,.36,1); pointer-events: none; max-width: 86vw; text-align: center;
+    transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .3s, visibility .3s; pointer-events: none; max-width: 86vw; text-align: center;
+    opacity: 0; visibility: hidden;
   }
-  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
 
   /* ═══════════════════════════════════════════════════════════
      ASSISTANT — quiz de recommandation + résultats
