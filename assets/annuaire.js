@@ -545,8 +545,38 @@ async function initAssistant() {
   });
 }
 
+/* ════════ STATISTIQUES (panorama chiffré, accueil) ════════ */
+async function initStats() {
+  const grid = document.getElementById("statsGrid");
+  if (!grid) return;
+  let tools;
+  try { tools = await getJSON("data/outils.json"); } catch (e) { return; }
+
+  const tally = fn => {
+    const m = {};
+    tools.forEach(t => { const k = fn(t); if (k) m[k] = (m[k] || 0) + 1; });
+    return Object.entries(m).sort((a, b) => b[1] - a[1]);
+  };
+  const byCat = tally(t => t.cat);
+  const byFree = tally(t => (t.free || "").startsWith("Oui") ? "Gratuit / open-source" : t.free === "Partiel" ? "Freemium" : "Payant");
+  const byLevel = tally(t => (t.level || "").includes("No-code") ? "Sans code" : (t.level || "").includes("Low-code") ? "Low-code" : "Développeur");
+
+  const chart = (title, rows) => {
+    const max = Math.max(...rows.map(r => r[1]));
+    const bars = rows.map(([k, v]) => `<div class="stat-bar-row">
+        <span class="stat-bar-label">${esc(k)}</span>
+        <span class="stat-bar-track"><span class="stat-bar-fill" style="width:0" data-w="${(v / max * 100).toFixed(1)}"></span></span>
+        <span class="stat-bar-val">${v}</span>
+      </div>`).join("");
+    return `<div class="stat-chart"><h3 class="stat-chart-title">${title}</h3><div class="stat-bars">${bars}</div></div>`;
+  };
+
+  grid.innerHTML = chart("Par catégorie", byCat) + chart("Par modèle économique", byFree) + chart("Par niveau requis", byLevel);
+  requestAnimationFrame(() => grid.querySelectorAll(".stat-bar-fill").forEach(f => { f.style.width = f.dataset.w + "%"; }));
+}
+
 async function initAnnuaire() {
-  await Promise.allSettled([initModeles(), initOutils(), initActualites(), initLexique(), initComparateur(), initAssistant()]);
+  await Promise.allSettled([initModeles(), initOutils(), initActualites(), initLexique(), initComparateur(), initAssistant(), initStats()]);
   // ré-observe pour animer le contenu injecté de façon asynchrone
   if (window.ClassAI && window.ClassAI.initReveal) window.ClassAI.initReveal();
 }
