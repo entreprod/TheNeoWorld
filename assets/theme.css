@@ -1494,7 +1494,7 @@
   /* ═══════════════════════════════════════════════════════════
      PANORAMA — mini-graphiques en barres (accueil)
      ═══════════════════════════════════════════════════════════ */
-  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; margin-top: 3rem; }
   .stat-chart { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem; }
   .stat-chart-title { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.3rem; }
   .stat-bars { display: flex; flex-direction: column; gap: .75rem; }
