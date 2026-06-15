@@ -595,91 +595,36 @@ async function initAssistant() {
   });
 }
 
-/* ════════ STATISTIQUES (panorama chiffré, accueil) ════════ */
+/* ════════ STATISTIQUES (panorama chiffré, accueil) — chiffres réels ════════ */
 async function initStats() {
   const grid = document.getElementById("statsGrid");
   if (!grid) return;
-  let tools;
-  try { tools = await getJSON("data/outils.json"); } catch (e) { return; }
+  let d;
+  try { d = await getJSON("data/panorama.json"); } catch (e) { return; }
 
-  const tally = fn => {
-    const m = {};
-    tools.forEach(t => { const k = fn(t); if (k) m[k] = (m[k] || 0) + 1; });
-    return Object.entries(m).sort((a, b) => b[1] - a[1]);
-  };
-
-  const byCat = tally(t => t.cat);
-  const ecoOrder = ["Freemium", "Gratuit", "Open source", "Payant"];
-  const byEco = tally(t => t.eco || "Freemium").sort((a, b) => ecoOrder.indexOf(a[0]) - ecoOrder.indexOf(b[0]));
-  // niveau d'accès : un outil peut compter dans plusieurs (No-code ET Dev, etc.)
-  const byLevel = [
-    ["Accessible sans code", "No-code"],
-    ["Low-code", "Low-code"],
-    ["Pour développeurs", "Dev"],
-  ].map(([label, m]) => [label, tools.filter(t => (t.level || "").includes(m)).length])
-    .sort((a, b) => b[1] - a[1]);
-
-  const PAL = ["#c9a84c", "#4f8ef7", "#10b981", "#8b5cf6", "#f5a623", "#06b6d4", "#ff4d6d", "#e8c96a", "#a3e635", "#f472b6"];
-  const ECO_PAL = { "Freemium": "#4f8ef7", "Gratuit": "#10b981", "Open source": "#a3e635", "Payant": "#f5a623" };
-
-  function donut(title, rows, color) {
-    const total = rows.reduce((s, r) => s + r[1], 0);
-    const C = 2 * Math.PI * 52;
-    let off = 0;
-    const seg = rows.map((row, i) => {
-      const len = row[1] / total * C;
-      const col = typeof color === "function" ? color(i) : color[row[0]];
-      const s = `<circle cx="70" cy="70" r="52" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="butt" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)"/>`;
-      off += len; return s;
-    }).join("");
-    const legend = rows.map((row, i) => {
-      const col = typeof color === "function" ? color(i) : color[row[0]];
-      const pct = Math.round(row[1] / total * 100);
-      return `<li><span class="dot" style="background:${col}"></span><span class="lg-name">${esc(row[0])}</span><span class="lg-val">${row[1]} · ${pct}%</span></li>`;
-    }).join("");
-    return `<div class="stat-chart"><h3 class="stat-chart-title">${title}</h3>
-      <div class="donut-wrap">
-        <svg class="donut" viewBox="0 0 140 140" aria-hidden="true">
-          <circle cx="70" cy="70" r="52" fill="none" stroke="var(--row-hover)" stroke-width="18"/>
-          ${seg}
-          <text x="70" y="66" text-anchor="middle" class="donut-total">${total}</text>
-          <text x="70" y="84" text-anchor="middle" class="donut-cap">outils</text>
-        </svg>
-        <ul class="donut-legend">${legend}</ul>
-      </div></div>`;
-  }
-
-  function stackbar(title, rows, color) {
-    const total = rows.reduce((s, r) => s + r[1], 0);
-    const seg = rows.map(row => {
-      const pct = (row[1] / total * 100).toFixed(2);
-      return `<span class="sb-seg" style="width:0;background:${color[row[0]]}" data-w="${pct}" title="${esc(row[0])} : ${row[1]}"></span>`;
-    }).join("");
-    const legend = rows.map(row => {
-      const pct = Math.round(row[1] / total * 100);
-      return `<li><span class="dot" style="background:${color[row[0]]}"></span><span class="lg-name">${esc(row[0])}</span><span class="lg-val">${row[1]} · ${pct}%</span></li>`;
-    }).join("");
-    return `<div class="stat-chart"><h3 class="stat-chart-title">${title}</h3>
-      <div class="stackbar">${seg}</div>
-      <ul class="donut-legend sb-legend">${legend}</ul></div>`;
-  }
-
-  const bars = (title, rows, note) => {
+  const barchart = (title, rows, note) => {
     const max = Math.max(...rows.map(r => r[1]));
-    const b = rows.map(([k, v]) => `<div class="stat-bar-row">
-        <span class="stat-bar-label">${esc(k)}</span>
-        <span class="stat-bar-track"><span class="stat-bar-fill" style="width:0" data-w="${(v / max * 100).toFixed(1)}"></span></span>
-        <span class="stat-bar-val">${v}</span>
+    const b = rows.map(([label, val, disp]) => `<div class="stat-bar-row">
+        <span class="stat-bar-label">${esc(label)}</span>
+        <span class="stat-bar-track"><span class="stat-bar-fill" style="width:0" data-w="${(val / max * 100).toFixed(1)}"></span></span>
+        <span class="stat-bar-val">${esc(disp)}</span>
       </div>`).join("");
     return `<div class="stat-chart"><h3 class="stat-chart-title">${title}</h3><div class="stat-bars">${b}</div>${note ? `<p class="stat-note">${note}</p>` : ""}</div>`;
   };
 
-  grid.innerHTML =
-    donut("Par catégorie", byCat, i => PAL[i % PAL.length]) +
-    stackbar("Par modèle économique", byEco, ECO_PAL) +
-    bars("Par niveau d'accès", byLevel);
+  const kpiCard = (title, items) => `<div class="stat-chart"><h3 class="stat-chart-title">${title}</h3>
+    <div class="kpi-grid">${items.map(([num, label]) => `<div class="kpi"><span class="kpi-num">${esc(num)}</span><span class="kpi-label">${esc(label)}</span></div>`).join("")}</div></div>`;
 
-  requestAnimationFrame(() => grid.querySelectorAll(".stat-bar-fill, .sb-seg").forEach(f => { f.style.width = f.dataset.w + "%"; }));
+  grid.innerHTML =
+    barchart("Classement des modèles", d.ranking, "Score Artificial Analysis « Intelligence Index » (plus haut = plus capable).") +
+    barchart("Prix de l'API", d.price, "$ par million de tokens en sortie — plus la barre est courte, moins c'est cher.") +
+    barchart("Contexte maximum", d.context, "Tokens pris en compte d'un seul coup.") +
+    kpiCard("Adoption & marché", d.kpis);
+
+  const src = document.getElementById("statsSource");
+  if (src) src.textContent = `Sources : ${d.source} — ${d.updated}.`;
+
+  requestAnimationFrame(() => grid.querySelectorAll(".stat-bar-fill").forEach(f => { f.style.width = f.dataset.w + "%"; }));
 }
 
 async function initAnnuaire() {

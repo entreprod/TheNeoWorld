@@ -1,0 +1,28 @@
+{
+  "updated": "juin 2026",
+  "source": "Artificial Analysis, pages officielles des fournisseurs, OpenAI",
+  "ranking": [
+    ["Claude Opus 4.8", 61.4, "61,4"],
+    ["GPT-5.5", 60.2, "60,2"],
+    ["Gemini 3.1 Pro", 57, "57"],
+    ["Grok 4.3", 53, "53"]
+  ],
+  "price": [
+    ["Grok 4.3", 2.5, "2,5 $"],
+    ["Gemini 3.1 Pro", 12, "12 $"],
+    ["Claude Opus 4.8", 25, "25 $"],
+    ["GPT-5.5", 30, "30 $"]
+  ],
+  "context": [
+    ["Gemini 3.1 Pro", 2000000, "2 M"],
+    ["GPT-5.5", 1000000, "1 M"],
+    ["Claude Opus 4.8", 1000000, "1 M"],
+    ["Grok 4.3", 1000000, "1 M"]
+  ],
+  "kpis": [
+    ["900 M", "utilisateurs hebdomadaires de ChatGPT"],
+    ["1 Md+", "utilisateurs mensuels de l'app ChatGPT"],
+    ["≈ 83 Md$", "marché de l'IA générative en 2026"],
+    ["25 Md$", "revenus annualisés d'OpenAI"]
+  ]
+}
