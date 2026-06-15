@@ -1571,3 +1571,15 @@
   .kpi-num { font-family: var(--font-display); font-size: 1.9rem; font-weight: 400; color: var(--gold); line-height: 1; }
   .kpi-label { font-size: .72rem; color: var(--text-muted); line-height: 1.35; }
   .stats-source { text-align: center; margin-top: 2rem; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .08em; color: var(--text-dim); }
+
+  /* ═══ Timeline verticale (histoire de l'IA) ═══ */
+  .timeline { position: relative; max-width: 720px; margin-top: 3.5rem; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--gold), var(--border)); }
+  .tl-item { position: relative; padding-left: 2.6rem; padding-bottom: 2.2rem; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg-2); border: 2px solid var(--gold); transition: box-shadow .3s; }
+  .tl-item:hover .tl-dot { box-shadow: 0 0 0 5px var(--gold-dim); }
+  .tl-year { display: block; font-family: var(--font-mono); font-size: .8rem; letter-spacing: .1em; color: var(--gold); margin-bottom: .35rem; }
+  .tl-title { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; color: var(--text); margin-bottom: .35rem; line-height: 1.25; }
+  .tl-desc { font-size: .9rem; color: var(--text-muted); line-height: 1.6; }
+  @media (max-width: 540px) { .tl-item { padding-left: 2.2rem; } .tl-title { font-size: 1.08rem; } }

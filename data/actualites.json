@@ -1,6 +1,54 @@
 [
   {
     "featured": true,
+    "company": "Anthropic",
+    "date": "juin 2026",
+    "headline": "Claude Opus 4.8 reprend la tête",
+    "body": "Claude Opus 4.8 passe en tête de l'« Intelligence Index » d'Artificial Analysis à 61,4, devant GPT-5.5 (60,2). Contexte d'un million de tokens et meilleur niveau en code, à égalité avec GPT-5.5.",
+    "tag": "LLM · Code · Benchmark"
+  },
+  {
+    "featured": false,
+    "company": "OpenAI",
+    "date": "juin 2026",
+    "headline": "ChatGPT dépasse le milliard d'utilisateurs",
+    "body": "ChatGPT atteint 900 millions d'utilisateurs hebdomadaires et franchit le milliard d'utilisateurs mensuels sur son application — l'app la plus rapide de l'histoire à ce cap. Revenus annualisés estimés à 25 milliards de dollars.",
+    "tag": "Adoption · OpenAI"
+  },
+  {
+    "featured": false,
+    "company": "xAI",
+    "date": "avril 2026",
+    "headline": "Grok 4.3, le frontier model le moins cher",
+    "body": "xAI sort Grok 4.3 : 1,25 $ / 2,5 $ par million de tokens (entrée/sortie) et un contexte d'un million de tokens. Le modèle de pointe le plus abordable face à GPT-5.5 et Claude Opus.",
+    "tag": "LLM · Prix"
+  },
+  {
+    "featured": false,
+    "company": "OpenAI",
+    "date": "avril 2026",
+    "headline": "GPT-5.5 réduit les hallucinations de 60 %",
+    "body": "Lancé le 23 avril 2026, GPT-5.5 réduit de 60 % les hallucinations par rapport à GPT-5.4 et excelle en écriture créative. Disponible gratuitement dans ChatGPT et via l'API.",
+    "tag": "LLM · Fiabilité"
+  },
+  {
+    "featured": false,
+    "company": "Google",
+    "date": "février 2026",
+    "headline": "Gemini 3.1 Pro pousse le contexte à 2 M",
+    "body": "Gemini 3.1 Pro dépasse deux millions de tokens de contexte — le plus large du marché — et domine sur le raisonnement et l'analyse de données.",
+    "tag": "LLM · Contexte"
+  },
+  {
+    "featured": false,
+    "company": "Écosystème",
+    "date": "juin 2026",
+    "headline": "Une nouvelle vague de modèles arrive",
+    "body": "Trois modèles sont imminents : GPT-5.6, Gemini 3.5 Pro et Claude Mythos. La cadence des sorties s'accélère, portée par les modèles de raisonnement et les agents.",
+    "tag": "À venir"
+  },
+  {
+    "featured": false,
     "company": "OpenAI",
     "date": "05 mai 2026",
     "headline": "GPT-5.5 : l'IA devient un agent proactif",

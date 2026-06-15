@@ -627,8 +627,25 @@ async function initStats() {
   requestAnimationFrame(() => grid.querySelectorAll(".stat-bar-fill").forEach(f => { f.style.width = f.dataset.w + "%"; }));
 }
 
+/* ════════ TIMELINE (histoire de l'IA, page actualités) ════════ */
+async function initTimeline() {
+  const wrap = document.getElementById("timeline");
+  if (!wrap) return;
+  let data;
+  try { data = await getJSON("data/timeline.json"); } catch (e) { return; }
+  wrap.innerHTML = data.map(e => `
+    <div class="tl-item reveal">
+      <span class="tl-dot"></span>
+      <span class="tl-year">${esc(e.year)}</span>
+      <div class="tl-card">
+        <h4 class="tl-title">${esc(e.title)}</h4>
+        <p class="tl-desc">${esc(e.desc)}</p>
+      </div>
+    </div>`).join("");
+}
+
 async function initAnnuaire() {
-  await Promise.allSettled([initModeles(), initOutils(), initActualites(), initLexique(), initComparateur(), initAssistant(), initStats()]);
+  await Promise.allSettled([initModeles(), initOutils(), initActualites(), initLexique(), initComparateur(), initAssistant(), initStats(), initTimeline()]);
   // ré-observe pour animer le contenu injecté de façon asynchrone
   if (window.ClassAI && window.ClassAI.initReveal) window.ClassAI.initReveal();
 }

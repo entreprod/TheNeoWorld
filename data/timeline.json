@@ -1,0 +1,112 @@
+[
+  {
+    "year": "2026",
+    "title": "La course aux « frontier models »",
+    "desc": "Opus 4.8, GPT-5.5, Gemini 3.1 Pro et Grok 4.3 se disputent la tête ; les agents autonomes arrivent dans le grand public."
+  },
+  {
+    "year": "2025",
+    "title": "L'année des agents",
+    "desc": "Explosion du « vibe coding » et des agents ; les modèles de raisonnement se généralisent."
+  },
+  {
+    "year": "2024",
+    "title": "Multimodalité temps réel",
+    "desc": "GPT-4o parle, voit et entend en direct ; o1 introduit le raisonnement par calcul à l'inférence."
+  },
+  {
+    "year": "2023",
+    "title": "L'IA générative grand public",
+    "desc": "GPT-4 ; vague d'outils ; l'open-weight décolle (Llama 2, Mistral)."
+  },
+  {
+    "year": "2022",
+    "title": "ChatGPT change tout",
+    "desc": "Lancé en novembre, ChatGPT atteint 100 M d'utilisateurs en deux mois. Stable Diffusion et DALL·E 2 démocratisent l'image."
+  },
+  {
+    "year": "2021",
+    "title": "Modèles de fondation",
+    "desc": "GitHub Copilot et DALL·E ; Stanford popularise le terme « foundation models »."
+  },
+  {
+    "year": "2020",
+    "title": "GPT-3",
+    "desc": "175 milliards de paramètres : l'apprentissage « few-shot » impressionne et lance l'ère des très grands modèles."
+  },
+  {
+    "year": "2018",
+    "title": "Pré-entraînement & transfert",
+    "desc": "BERT (Google) et GPT-1 (OpenAI) imposent le pré-entraînement suivi d'un ajustement."
+  },
+  {
+    "year": "2017",
+    "title": "Naissance du Transformer",
+    "desc": "L'article « Attention Is All You Need » introduit l'architecture qui sous-tend tous les LLM actuels."
+  },
+  {
+    "year": "2016",
+    "title": "AlphaGo",
+    "desc": "Le programme de DeepMind bat le champion de Go Lee Sedol, étape symbolique majeure."
+  },
+  {
+    "year": "2014",
+    "title": "GANs",
+    "desc": "Ian Goodfellow invente les réseaux antagonistes génératifs ; essor du séquence-à-séquence."
+  },
+  {
+    "year": "2012",
+    "title": "AlexNet : le « big bang »",
+    "desc": "La victoire d'AlexNet sur ImageNet impose le deep learning et relance tout le domaine."
+  },
+  {
+    "year": "2011",
+    "title": "Watson & Siri",
+    "desc": "IBM Watson gagne à Jeopardy! ; Apple lance Siri : l'IA entre dans le quotidien."
+  },
+  {
+    "year": "2006",
+    "title": "Renaissance du deep learning",
+    "desc": "Geoffrey Hinton relance les réseaux profonds (deep belief networks)."
+  },
+  {
+    "year": "1997",
+    "title": "Deep Blue",
+    "desc": "L'ordinateur d'IBM bat le champion du monde d'échecs Garry Kasparov."
+  },
+  {
+    "year": "1986",
+    "title": "Rétropropagation",
+    "desc": "Rumelhart, Hinton et Williams popularisent l'algorithme qui rend l'entraînement des réseaux possible."
+  },
+  {
+    "year": "1969",
+    "title": "Premier « hiver de l'IA »",
+    "desc": "Le livre « Perceptrons » de Minsky et Papert refroidit la recherche sur les réseaux."
+  },
+  {
+    "year": "1966",
+    "title": "ELIZA",
+    "desc": "Joseph Weizenbaum crée le premier agent conversationnel."
+  },
+  {
+    "year": "1958",
+    "title": "Le perceptron",
+    "desc": "Frank Rosenblatt construit le premier neurone artificiel entraînable."
+  },
+  {
+    "year": "1956",
+    "title": "Naissance de l'« IA »",
+    "desc": "La conférence de Dartmouth fonde le domaine et invente le terme « intelligence artificielle »."
+  },
+  {
+    "year": "1950",
+    "title": "Le test de Turing",
+    "desc": "Alan Turing publie « Computing Machinery and Intelligence » : une machine peut-elle penser ?"
+  },
+  {
+    "year": "1943",
+    "title": "Le neurone formel",
+    "desc": "McCulloch et Pitts proposent le premier modèle mathématique du neurone — la racine de tout."
+  }
+]
