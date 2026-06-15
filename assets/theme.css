@@ -1007,7 +1007,7 @@
   .footer-col a:hover { color: var(--gold); }
   .footer-bottom {
     max-width: 1200px; margin: 2.6rem auto 0; padding-top: 1.8rem; border-top: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; justify-content: center;
+    display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; justify-content: flex-start;
     font-family: var(--font-mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim);
   }
   .footer-bottom strong { color: var(--gold); font-weight: 400; }
@@ -1089,9 +1089,9 @@
   @media (max-width: 540px) {
     body > nav { padding: 1rem 1.4rem; }
     section { padding: 4rem 1.4rem; }
-    .footer-top { grid-template-columns: 1fr; gap: 1.8rem; text-align: center; }
-    .footer-brand { align-items: center; }
-    .footer-col ul { align-items: center; }
+    .footer-top { grid-template-columns: 1fr; gap: 1.8rem; text-align: left; }
+    .footer-brand { align-items: flex-start; }
+    .footer-col ul { align-items: flex-start; }
     .hero { padding: 7rem 1.4rem 3rem; justify-content: center; }
     .hero-eyebrow { font-size: .6rem; letter-spacing: .2em; margin-bottom: 1rem; }
     .hero-title { font-size: clamp(2.2rem, 10vw, 3.2rem); white-space: normal; line-height: 1.08; letter-spacing: -0.01em; }
