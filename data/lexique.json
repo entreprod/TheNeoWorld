@@ -1,177 +1,565 @@
 [
   {
-    "cat": "Pratique",
-    "term": "Vibe Coding",
-    "def": "Méthode de développement où l'on décrit en langage naturel ce que l'on veut, et où l'IA génère l'app complète. On guide « au feeling », on itère par prompts. Ex : Lovable, Bolt.new, v0."
+    "term": "Agent IA",
+    "cats": [
+      "Agents",
+      "Concepts"
+    ],
+    "def": "IA augmentée d'autonomie, d'outils et d'une boucle de raisonnement : elle planifie, agit, observe et se corrige jusqu'à atteindre un objectif."
   },
   {
-    "cat": "Modèle éco.",
-    "term": "SaaS",
-    "def": "Software as a Service : logiciel hébergé dans le cloud et facturé par abonnement, sans installation. La quasi-totalité des outils IA grand public sont des SaaS (ChatGPT, Cursor…)."
-  },
-  {
-    "cat": "Modèle éco.",
-    "term": "PaaS",
-    "def": "Platform as a Service : plateforme cloud fournissant l'environnement complet pour développer et déployer une app sans gérer les serveurs. Ex : Vercel, Replit."
-  },
-  {
-    "cat": "Architecture",
-    "term": "LLM",
-    "def": "Large Language Model : modèle de langage massif entraîné sur des milliards de textes. La base de tout assistant IA conversationnel. Ex : GPT-5.5, Claude Opus 4.7."
-  },
-  {
-    "cat": "Architecture",
-    "term": "Transformer",
-    "def": "Architecture neuronale introduite en 2017, fondement de tous les LLMs modernes. Le mécanisme d'attention lui permet de comprendre le contexte d'un texte entier simultanément."
-  },
-  {
-    "cat": "Données",
-    "term": "Token",
-    "def": "Unité élémentaire de traitement d'un LLM. Environ 3/4 d'un mot en français. Le contexte d'un modèle se mesure en nombre de tokens (ex : 200k, 1M tokens)."
-  },
-  {
-    "cat": "Process",
-    "term": "Automatisation",
-    "def": "Enchaînement de tâches exécutées sans intervention humaine, souvent déclenché par un événement. Les outils IA d'automatisation orchestrent apps et agents. Ex : n8n, Make, Zapier."
-  },
-  {
-    "cat": "Process",
-    "term": "Workflow",
-    "def": "Suite ordonnée d'étapes reliant déclencheurs, conditions et actions. Dans l'IA, on assemble visuellement des « nodes » pour faire collaborer modèles, APIs et données."
-  },
-  {
-    "cat": "Build",
-    "term": "No-Code / Low-Code",
-    "def": "Créer des apps sans écrire (no-code) ou avec un minimum (low-code) de code, via interfaces visuelles. Démocratise le dev. Ex : Bubble, Webflow, Glide."
-  },
-  {
-    "cat": "Ops",
-    "term": "Déploiement",
-    "def": "Mise en ligne d'une application pour la rendre accessible aux utilisateurs. Les plateformes modernes déploient en continu depuis Git, avec CDN global. Ex : Vercel, Netlify."
-  },
-  {
-    "cat": "Ops",
-    "term": "Infrastructure",
-    "def": "Ensemble des serveurs, réseaux et services qui font tourner une app. L'« infra IA » inclut GPU, bases vectorielles et frameworks d'agents. Ex : Ollama, LangChain."
-  },
-  {
-    "cat": "Décentralisé",
-    "term": "Blockchain",
-    "def": "Registre distribué et infalsifiable répartissant les données sur de nombreux nœuds. Croise l'IA pour la provenance des modèles, le calcul décentralisé et les agents on-chain."
-  },
-  {
-    "cat": "Décentralisé",
-    "term": "Token (crypto)",
-    "def": "Unité de valeur numérique émise sur une blockchain. À ne pas confondre avec le « token » des LLMs : ici c'est un actif servant à payer, voter ou accéder à un réseau."
-  },
-  {
-    "cat": "Mémoire",
-    "term": "Context Window",
-    "def": "Quantité maximale d'information qu'un modèle peut traiter en une fois. Plus la fenêtre est grande (ex : 1M tokens), plus le modèle peut analyser de documents simultanément."
-  },
-  {
-    "cat": "Entraînement",
-    "term": "Fine-tuning",
-    "def": "Réentraînement ciblé d'un modèle sur un corpus spécifique pour le spécialiser dans un domaine (médecine, droit, code…) sans repartir de zéro."
-  },
-  {
-    "cat": "Entraînement",
-    "term": "RLHF",
-    "def": "Reinforcement Learning from Human Feedback : technique d'alignement où des annotateurs humains notent les réponses du modèle pour le rendre plus utile et moins dangereux."
-  },
-  {
-    "cat": "Inférence",
-    "term": "RAG",
-    "def": "Retrieval-Augmented Generation : injection de documents externes dans le contexte du modèle à chaque requête. Permet d'utiliser des données récentes sans réentraîner le modèle."
-  },
-  {
-    "cat": "Inférence",
-    "term": "Hallucination",
-    "def": "Réponse fausse générée avec confiance par le modèle. L'IA invente des faits plausibles mais inexacts. Problème majeur que les nouvelles générations cherchent à réduire."
-  },
-  {
-    "cat": "Prompting",
-    "term": "System Prompt",
-    "def": "Instructions fondamentales envoyées au modèle avant la conversation, définissant son rôle, son ton et ses contraintes. Invisible pour l'utilisateur final."
-  },
-  {
-    "cat": "Agent",
-    "term": "Chain of Thought",
-    "def": "Technique de raisonnement étape par étape (CoT) qui améliore la précision sur les problèmes complexes. Le modèle « pense à voix haute » avant de répondre."
-  },
-  {
-    "cat": "Agent",
-    "term": "MCP",
-    "def": "Model Context Protocol : standard ouvert d'Anthropic permettant aux agents IA de se connecter à n'importe quel outil ou service externe via une interface unifiée."
-  },
-  {
-    "cat": "Agent",
     "term": "Agentic Loop",
-    "def": "Boucle de raisonnement d'un agent : planification → action → observation → correction → nouvelle action. Le cycle continue jusqu'à complétion de la tâche."
+    "cats": [
+      "Agents"
+    ],
+    "def": "Boucle « plan → action → observation → correction » que répète un agent jusqu'à résoudre une tâche complexe."
   },
   {
-    "cat": "Évaluation",
-    "term": "Benchmark",
-    "def": "Test standardisé mesurant les capacités d'un modèle. En 2026 : Arena Elo (votes humains), SWE-bench Pro (code), ARC-AGI-2 (raisonnement), HealthBench (médecine)."
+    "term": "AGI",
+    "cats": [
+      "Concepts"
+    ],
+    "def": "Intelligence artificielle générale : une IA hypothétique aussi polyvalente que l'humain sur l'ensemble des tâches cognitives."
   },
   {
-    "cat": "IA",
-    "term": "Multimodal",
-    "def": "Capacité d'un modèle à traiter plusieurs types d'entrées simultanément : texte, image, audio, vidéo. La nouvelle génération de modèles est nativement multimodale."
+    "term": "Alignement",
+    "cats": [
+      "Sécurité",
+      "Concepts"
+    ],
+    "def": "Ensemble des techniques visant à faire en sorte qu'un modèle agisse selon les intentions et valeurs humaines."
   },
   {
-    "cat": "Architecture",
-    "term": "Mixture of Experts",
-    "def": "MoE : architecture où seules certaines sous-parties (« experts ») du modèle s'activent par token. Permet d'augmenter la capacité sans faire exploser le coût de calcul. Au cœur des modèles 2026."
+    "term": "API",
+    "cats": [
+      "Produit",
+      "Infrastructure"
+    ],
+    "def": "Interface permettant à un logiciel d'appeler un modèle IA à distance (ex. envoyer un prompt, recevoir une réponse) et facturée au token."
   },
   {
-    "cat": "Optimisation",
-    "term": "Quantification",
-    "def": "Réduction de la précision numérique des poids d'un modèle (ex : 16 → 4 bits) pour le faire tourner plus vite et moins cher, au prix d'une légère perte de qualité. Clé pour l'exécution locale."
+    "term": "Apprentissage automatique",
+    "cats": [
+      "Concepts",
+      "Architecture"
+    ],
+    "def": "Machine Learning : apprendre des régularités à partir de données plutôt que de programmer des règles à la main."
   },
   {
-    "cat": "Entraînement",
-    "term": "LoRA",
-    "def": "Low-Rank Adaptation : ajoute de petits adaptateurs entraînables « par-dessus » un modèle gelé. Bien moins coûteux qu'un fine-tuning complet pour spécialiser un modèle."
+    "term": "Apprentissage profond",
+    "cats": [
+      "Architecture",
+      "Concepts"
+    ],
+    "def": "Deep Learning : apprentissage automatique fondé sur des réseaux de neurones à nombreuses couches."
   },
   {
-    "cat": "Optimisation",
-    "term": "Distillation",
-    "def": "Compresser le comportement d'un grand modèle dans un plus petit pour réduire coût et latence tout en gardant une performance acceptable. Ex : versions « mini » et « flash »."
+    "term": "Attention",
+    "cats": [
+      "Architecture"
+    ],
+    "def": "Mécanisme qui laisse le modèle pondérer l'importance de chaque token vis-à-vis des autres. Cœur du Transformer."
   },
   {
-    "cat": "Sécurité",
-    "term": "Guardrails",
-    "def": "Garde-fous : règles et filtres qui empêchent un modèle de produire du contenu dangereux, privé ou protégé par le droit d'auteur. Indispensables en production."
+    "term": "Automatisation",
+    "cats": [
+      "Produit"
+    ],
+    "def": "Enchaînement de tâches déclenché et exécuté sans intervention humaine (ex. n8n, Zapier, Make)."
   },
   {
-    "cat": "IA",
-    "term": "Modèle de raisonnement",
-    "def": "Modèle entraîné à « réfléchir » plus longtemps avant de répondre (calcul au moment de l'inférence). Améliore math, code et logique. Ex : o-series, DeepSeek-R1, modèles « thinking »."
+    "term": "Backpropagation",
+    "cats": [
+      "Entraînement"
+    ],
+    "def": "Rétropropagation : algorithme qui ajuste les poids du réseau en propageant l'erreur de la sortie vers l'entrée."
   },
   {
-    "cat": "Inférence",
-    "term": "Test-time compute",
-    "def": "Allouer davantage de calcul au moment de la réponse (et non de l'entraînement) pour résoudre des problèmes plus durs. Fondement des modèles de raisonnement de 2025-2026."
-  },
-  {
-    "cat": "Données",
     "term": "Base vectorielle",
-    "def": "Base de données stockant des embeddings pour retrouver l'information par similarité sémantique. Brique centrale du RAG. Ex : Pinecone, Weaviate, pgvector."
+    "cats": [
+      "Données & RAG",
+      "Infrastructure"
+    ],
+    "def": "Base de données qui stocke des embeddings et retrouve les contenus par similarité sémantique. Pilier du RAG (ex. Pinecone, pgvector)."
   },
   {
-    "cat": "Architecture",
+    "term": "Benchmark",
+    "cats": [
+      "Concepts"
+    ],
+    "def": "Test standardisé pour mesurer et comparer les modèles (ex. MMLU, SWE-bench, Arena Elo)."
+  },
+  {
+    "term": "Biais",
+    "cats": [
+      "Sécurité"
+    ],
+    "def": "Distorsions héritées des données d'entraînement qui se répercutent dans les réponses du modèle."
+  },
+  {
+    "term": "Chain of Thought",
+    "cats": [
+      "Prompt",
+      "Inférence"
+    ],
+    "def": "Chaîne de pensée : inciter le modèle à raisonner étape par étape pour améliorer la fiabilité sur les tâches complexes."
+  },
+  {
+    "term": "Chatbot",
+    "cats": [
+      "Produit"
+    ],
+    "def": "Interface conversationnelle qui répond en langage naturel, adossée à un modèle de langage."
+  },
+  {
+    "term": "Computer Use",
+    "cats": [
+      "Agents"
+    ],
+    "def": "Capacité d'un agent à piloter un ordinateur (souris, clavier, écran) comme le ferait un humain."
+  },
+  {
+    "term": "Context Window",
+    "cats": [
+      "Données & RAG",
+      "Architecture"
+    ],
+    "def": "Fenêtre de contexte : quantité de texte (en tokens) que le modèle peut prendre en compte d'un coup. De quelques milliers à plusieurs millions."
+  },
+  {
+    "term": "Dataset",
+    "cats": [
+      "Entraînement",
+      "Données & RAG"
+    ],
+    "def": "Jeu de données utilisé pour entraîner ou évaluer un modèle."
+  },
+  {
+    "term": "Déploiement",
+    "cats": [
+      "Produit",
+      "Infrastructure"
+    ],
+    "def": "Mise en ligne d'une application ou d'un modèle pour le rendre accessible (ex. Vercel, conteneurs)."
+  },
+  {
     "term": "Diffusion",
-    "def": "Modèle génératif qui part d'un bruit aléatoire et le « débruite » pas à pas jusqu'à former une image, une vidéo ou un son. Moteur de Midjourney, Sora, Stable Diffusion."
+    "cats": [
+      "Multimodal",
+      "Architecture"
+    ],
+    "def": "Architecture générative qui part de bruit aléatoire et le « débruite » progressivement pour créer image, vidéo ou audio."
   },
   {
-    "cat": "Licence",
+    "term": "Distillation",
+    "cats": [
+      "Entraînement"
+    ],
+    "def": "Entraîner un petit modèle (élève) à imiter un grand modèle (professeur) pour réduire taille et coût."
+  },
+  {
+    "term": "Données synthétiques",
+    "cats": [
+      "Entraînement"
+    ],
+    "def": "Données générées artificiellement (souvent par une IA) pour entraîner ou compléter un jeu d'entraînement."
+  },
+  {
+    "term": "Embedding",
+    "cats": [
+      "Données & RAG",
+      "Architecture"
+    ],
+    "def": "Plongement : représentation d'un texte (ou image) en vecteur de nombres capturant son sens, pour la recherche par similarité."
+  },
+  {
+    "term": "Embeddings vectoriels",
+    "cats": [
+      "Données & RAG"
+    ],
+    "def": "Voir Embedding : vecteurs denses servant à comparer des contenus par proximité de sens."
+  },
+  {
+    "term": "Encodeur / Décodeur",
+    "cats": [
+      "Architecture"
+    ],
+    "def": "Deux briques du Transformer : l'encodeur comprend l'entrée, le décodeur génère la sortie token par token."
+  },
+  {
+    "term": "Few-shot / Zero-shot",
+    "cats": [
+      "Prompt"
+    ],
+    "def": "Donner quelques exemples (few-shot) ou aucun (zero-shot) dans le prompt pour guider la réponse du modèle."
+  },
+  {
+    "term": "Fine-tuning",
+    "cats": [
+      "Entraînement"
+    ],
+    "def": "Ajustement fin : ré-entraîner un modèle pré-entraîné sur des données spécifiques pour le spécialiser."
+  },
+  {
+    "term": "Fonction de perte",
+    "cats": [
+      "Entraînement"
+    ],
+    "def": "Loss : mesure de l'écart entre la prédiction du modèle et la vérité, minimisée pendant l'entraînement."
+  },
+  {
+    "term": "Function Calling",
+    "cats": [
+      "Agents"
+    ],
+    "def": "Appel de fonction : capacité du modèle à renvoyer un appel d'outil structuré (JSON) pour déclencher du code externe."
+  },
+  {
+    "term": "GAN",
+    "cats": [
+      "Architecture",
+      "Multimodal"
+    ],
+    "def": "Generative Adversarial Network : deux réseaux (générateur et discriminateur) qui s'affrontent pour produire des données réalistes."
+  },
+  {
+    "term": "GPU",
+    "cats": [
+      "Infrastructure"
+    ],
+    "def": "Processeur graphique massivement parallèle, matériel de base pour entraîner et faire tourner les modèles (ex. Nvidia)."
+  },
+  {
+    "term": "Guardrails",
+    "cats": [
+      "Sécurité"
+    ],
+    "def": "Garde-fous : règles et filtres qui empêchent un modèle de produire du contenu dangereux, privé ou illégal."
+  },
+  {
+    "term": "Hallucination",
+    "cats": [
+      "Sécurité"
+    ],
+    "def": "Réponse fausse mais formulée avec assurance par un modèle, faute d'information fiable."
+  },
+  {
+    "term": "Inférence",
+    "cats": [
+      "Inférence",
+      "Infrastructure"
+    ],
+    "def": "Phase d'utilisation du modèle (génération des réponses), par opposition à l'entraînement."
+  },
+  {
+    "term": "Infrastructure",
+    "cats": [
+      "Infrastructure"
+    ],
+    "def": "Couche matérielle et logicielle (GPU, serveurs, orchestration) qui fait tourner les modèles à grande échelle."
+  },
+  {
+    "term": "Jailbreak",
+    "cats": [
+      "Sécurité"
+    ],
+    "def": "Prompt conçu pour contourner les garde-fous d'un modèle et lui faire produire ce qu'il devrait refuser."
+  },
+  {
+    "term": "Knowledge cutoff",
+    "cats": [
+      "Concepts"
+    ],
+    "def": "Date de connaissance : limite temporelle des données d'entraînement, au-delà de laquelle le modèle ignore les faits récents."
+  },
+  {
+    "term": "Latence",
+    "cats": [
+      "Inférence",
+      "Infrastructure"
+    ],
+    "def": "Temps de réponse entre l'envoi du prompt et la réception de la sortie."
+  },
+  {
+    "term": "LLM",
+    "cats": [
+      "Architecture",
+      "Concepts"
+    ],
+    "def": "Large Language Model : modèle de langage massif entraîné sur des milliards de textes. Base de tout assistant IA conversationnel."
+  },
+  {
+    "term": "LoRA",
+    "cats": [
+      "Entraînement"
+    ],
+    "def": "Low-Rank Adaptation : ajoute de petits adaptateurs entraînables sur un modèle gelé, bien moins coûteux qu'un fine-tuning complet."
+  },
+  {
+    "term": "MCP",
+    "cats": [
+      "Agents"
+    ],
+    "def": "Model Context Protocol : standard ouvert (Anthropic) pour connecter les agents IA à n'importe quel outil ou service externe."
+  },
+  {
+    "term": "Mixture of Experts",
+    "cats": [
+      "Architecture"
+    ],
+    "def": "MoE : architecture où seules certaines sous-parties (« experts ») s'activent par token, augmentant la capacité sans exploser le coût."
+  },
+  {
+    "term": "Modèle de fondation",
+    "cats": [
+      "Architecture",
+      "Concepts"
+    ],
+    "def": "Foundation model : grand modèle pré-entraîné généraliste, réutilisable pour de multiples tâches en aval."
+  },
+  {
+    "term": "Modèle de raisonnement",
+    "cats": [
+      "Architecture",
+      "Inférence"
+    ],
+    "def": "Modèle qui « réfléchit » avant de répondre en générant une chaîne de raisonnement interne (ex. o-series, R1)."
+  },
+  {
+    "term": "Multimodal",
+    "cats": [
+      "Multimodal"
+    ],
+    "def": "Modèle capable de traiter plusieurs types d'entrées/sorties : texte, image, audio, vidéo."
+  },
+  {
+    "term": "NLP",
+    "cats": [
+      "Concepts"
+    ],
+    "def": "Traitement automatique du langage naturel : champ de l'IA dédié à la compréhension et la génération de langage."
+  },
+  {
+    "term": "No-Code / Low-Code",
+    "cats": [
+      "Produit"
+    ],
+    "def": "Construire des applications sans écrire de code (no-code) ou avec un minimum (low-code), via des interfaces visuelles."
+  },
+  {
+    "term": "Open source",
+    "cats": [
+      "Concepts",
+      "Produit"
+    ],
+    "def": "Logiciel dont le code (et parfois les poids) est librement consultable, modifiable et réutilisable."
+  },
+  {
     "term": "Open-weight",
-    "def": "Modèle dont les poids sont librement téléchargeables et exécutables (mais pas forcément les données d'entraînement). Ex : Llama, Mistral, DeepSeek, Qwen, Kimi, GLM."
+    "cats": [
+      "Concepts"
+    ],
+    "def": "Modèle dont les poids sont publiquement téléchargeables (ex. Llama, Mistral, DeepSeek), parfois sous licence ouverte."
   },
   {
-    "cat": "Pratique",
+    "term": "Overfitting",
+    "cats": [
+      "Entraînement"
+    ],
+    "def": "Surapprentissage : le modèle mémorise les données d'entraînement au lieu de généraliser, et échoue sur du nouveau."
+  },
+  {
+    "term": "PaaS",
+    "cats": [
+      "Produit",
+      "Infrastructure"
+    ],
+    "def": "Platform as a Service : plateforme cloud fournissant l'environnement complet pour développer et déployer sans gérer les serveurs."
+  },
+  {
+    "term": "Paramètres",
+    "cats": [
+      "Architecture",
+      "Entraînement"
+    ],
+    "def": "Poids du réseau (weights) ajustés à l'entraînement ; leur nombre (en milliards) indique grossièrement la taille du modèle."
+  },
+  {
+    "term": "Perceptron",
+    "cats": [
+      "Architecture"
+    ],
+    "def": "Premier neurone artificiel (Rosenblatt, 1958), brique élémentaire des réseaux de neurones."
+  },
+  {
+    "term": "Pré-entraînement",
+    "cats": [
+      "Entraînement"
+    ],
+    "def": "Phase initiale où le modèle apprend le langage sur d'énormes corpus, avant tout réglage spécialisé."
+  },
+  {
     "term": "Prompt Engineering",
-    "def": "Art de formuler les instructions pour obtenir les meilleures réponses d'un modèle : rôle, contexte, exemples, format de sortie. Complété en 2026 par le « context engineering »."
+    "cats": [
+      "Prompt"
+    ],
+    "def": "Art de formuler des instructions efficaces pour obtenir la meilleure réponse d'un modèle."
+  },
+  {
+    "term": "Prompt Injection",
+    "cats": [
+      "Sécurité",
+      "Prompt"
+    ],
+    "def": "Attaque où un contenu malveillant glissé dans l'entrée détourne les instructions de l'agent."
+  },
+  {
+    "term": "Quantification",
+    "cats": [
+      "Entraînement",
+      "Inférence"
+    ],
+    "def": "Réduire la précision numérique des poids (ex. 16→4 bits) pour alléger le modèle et l'exécuter sur du matériel modeste."
+  },
+  {
+    "term": "RAG",
+    "cats": [
+      "Données & RAG",
+      "Agents"
+    ],
+    "def": "Retrieval-Augmented Generation : injecter des documents externes dans le contexte à chaque requête pour des réponses à jour et sourcées."
+  },
+  {
+    "term": "Raisonnement",
+    "cats": [
+      "Inférence",
+      "Concepts"
+    ],
+    "def": "Capacité d'un modèle à enchaîner des étapes logiques pour résoudre un problème, plutôt que de répondre d'un trait."
+  },
+  {
+    "term": "ReAct",
+    "cats": [
+      "Agents",
+      "Prompt"
+    ],
+    "def": "Reasoning + Acting : schéma où le modèle alterne raisonnement et actions (appels d'outils) pour accomplir une tâche."
+  },
+  {
+    "term": "Réseau de neurones",
+    "cats": [
+      "Architecture"
+    ],
+    "def": "Modèle composé de couches de neurones artificiels connectés, qui apprend en ajustant leurs poids."
+  },
+  {
+    "term": "RLHF",
+    "cats": [
+      "Entraînement",
+      "Sécurité"
+    ],
+    "def": "Reinforcement Learning from Human Feedback : alignement où des humains notent les réponses pour rendre le modèle plus utile et sûr."
+  },
+  {
+    "term": "SaaS",
+    "cats": [
+      "Produit"
+    ],
+    "def": "Software as a Service : logiciel hébergé dans le cloud et facturé par abonnement, sans installation."
+  },
+  {
+    "term": "Scaling laws",
+    "cats": [
+      "Concepts",
+      "Entraînement"
+    ],
+    "def": "Lois d'échelle : relations empiriques montrant que plus de données, de paramètres et de calcul améliorent les performances."
+  },
+  {
+    "term": "Superintelligence",
+    "cats": [
+      "Concepts"
+    ],
+    "def": "ASI : IA hypothétique surpassant l'humain dans tous les domaines, au-delà de l'AGI."
+  },
+  {
+    "term": "System Prompt",
+    "cats": [
+      "Prompt"
+    ],
+    "def": "Instruction de cadrage, invisible pour l'utilisateur, qui définit le rôle, le ton et les règles du modèle."
+  },
+  {
+    "term": "Température",
+    "cats": [
+      "Inférence",
+      "Prompt"
+    ],
+    "def": "Réglage de l'aléatoire à la génération : basse = réponses sûres et déterministes, haute = plus créatives et variées."
+  },
+  {
+    "term": "Test de Turing",
+    "cats": [
+      "Concepts"
+    ],
+    "def": "Test proposé par Alan Turing (1950) : une machine le réussit si un humain ne peut la distinguer d'un autre humain en conversation."
+  },
+  {
+    "term": "Test-time compute",
+    "cats": [
+      "Inférence"
+    ],
+    "def": "Calcul supplémentaire dépensé au moment de répondre (réflexion prolongée) pour améliorer la qualité sur les tâches dures."
+  },
+  {
+    "term": "Token",
+    "cats": [
+      "Données & RAG",
+      "Inférence"
+    ],
+    "def": "Unité de texte (mot ou fragment) que le modèle lit et génère. La facturation et le contexte se mesurent en tokens."
+  },
+  {
+    "term": "Tokenizer",
+    "cats": [
+      "Données & RAG",
+      "Architecture"
+    ],
+    "def": "Tokeniseur : composant qui découpe le texte en tokens et les reconvertit en texte."
+  },
+  {
+    "term": "Tool use",
+    "cats": [
+      "Agents"
+    ],
+    "def": "Utilisation d'outils : capacité d'un modèle à appeler des fonctions, API ou logiciels externes pour agir."
+  },
+  {
+    "term": "Transformer",
+    "cats": [
+      "Architecture"
+    ],
+    "def": "Architecture de réseau (2017, « Attention Is All You Need ») fondée sur l'attention, à la base de la quasi-totalité des LLM."
+  },
+  {
+    "term": "Vibe Coding",
+    "cats": [
+      "Produit"
+    ],
+    "def": "Développer en décrivant en langage naturel ce que l'on veut, l'IA générant l'app ; on guide « au feeling » et on itère par prompts."
+  },
+  {
+    "term": "Vision par ordinateur",
+    "cats": [
+      "Multimodal"
+    ],
+    "def": "Domaine de l'IA qui analyse et interprète images et vidéos (détection, reconnaissance, segmentation)."
+  },
+  {
+    "term": "Workflow",
+    "cats": [
+      "Produit"
+    ],
+    "def": "Suite d'étapes automatisées reliant plusieurs outils ou modèles pour accomplir un processus de bout en bout."
   }
 ]

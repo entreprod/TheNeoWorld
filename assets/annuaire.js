@@ -321,15 +321,48 @@ async function initLexique() {
   try { data = await getJSON("data/lexique.json"); }
   catch (e) { grid.innerHTML = `<p class="page-intro" style="padding:2rem">Données indisponibles (${esc(e.message)}).</p>`; return; }
 
-  grid.innerHTML = data.map(l => `
-    <div class="lex-item" data-term="${esc(l.term.toLowerCase())}">
-      <div class="lex-cat">${esc(l.cat)}</div>
-      <div class="lex-term">${esc(l.term)}</div>
-      <p class="lex-def">${esc(l.def)}</p>
-    </div>`).join("");
-
+  const controls = document.getElementById("lexControls");
   const countEl = document.getElementById("lexCount");
-  if (countEl) countEl.textContent = data.length;
+  const noRes = document.getElementById("lex-no-results");
+  const CATS = [...new Set(data.flatMap(l => l.cats || [l.cat]))].sort((a, b) => a.localeCompare(b, "fr"));
+  let activeCat = "all", sortDir = 1;
+
+  if (controls) {
+    controls.innerHTML =
+      `<button class="filter-btn active" data-cat="all">Tous <span class="filter-count">${data.length}</span></button>` +
+      CATS.map(c => `<button class="filter-btn" data-cat="${esc(c)}">${esc(c)} <span class="filter-count">${data.filter(l => (l.cats || [l.cat]).includes(c)).length}</span></button>`).join("") +
+      `<button class="lex-sort" id="lexSort" type="button" title="Inverser le tri">A → Z</button>`;
+  }
+
+  function render() {
+    let list = data.filter(l => activeCat === "all" || (l.cats || [l.cat]).includes(activeCat));
+    list = list.slice().sort((a, b) => sortDir * a.term.localeCompare(b.term, "fr", { sensitivity: "base" }));
+    grid.innerHTML = list.map(l => `
+      <div class="lex-item" data-term="${esc(l.term.toLowerCase())}">
+        <div class="lex-cats">${(l.cats || [l.cat]).map(c => `<span class="lex-badge">${esc(c)}</span>`).join("")}</div>
+        <div class="lex-term">${esc(l.term)}</div>
+        <p class="lex-def">${esc(l.def)}</p>
+      </div>`).join("");
+    if (countEl) countEl.textContent = list.length;
+    if (noRes) noRes.style.display = list.length ? "none" : "block";
+  }
+
+  render();
+
+  if (controls) {
+    controls.addEventListener("click", e => {
+      const f = e.target.closest(".filter-btn");
+      if (f) {
+        controls.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+        f.classList.add("active");
+        activeCat = f.dataset.cat;
+        render();
+        return;
+      }
+      const s = e.target.closest(".lex-sort");
+      if (s) { sortDir = -sortDir; s.textContent = sortDir === 1 ? "A → Z" : "Z → A"; render(); }
+    });
+  }
 
   // ancrage depuis la recherche globale (lexique.html?term=…)
   const term = new URLSearchParams(location.search).get("term");
@@ -467,6 +500,19 @@ async function initAssistant() {
       { v: "free", label: "Gratuit / freemium", free: true },
       { v: "any",  label: "Peu importe",        free: false },
     ] },
+    { key: "licence", label: "4 · Préférence de licence ?", opts: [
+      { v: "oss", label: "Open source / auto-hébergeable" },
+      { v: "any", label: "Peu importe" },
+    ] },
+    { key: "code", label: "5 · Récupérer le code produit ?", opts: [
+      { v: "oui", label: "Oui, pouvoir exporter le code" },
+      { v: "any", label: "Peu importe" },
+    ] },
+    { key: "team", label: "6 · Usage ?", opts: [
+      { v: "solo", label: "Perso / solo" },
+      { v: "pro",  label: "Pro / en équipe" },
+      { v: "any",  label: "Peu importe" },
+    ] },
   ];
 
   const answers = {};
@@ -481,6 +527,10 @@ async function initAssistant() {
       if (g && g.cats.includes(t.cat)) s += 4;
       if (lv && lv.match && (t.level || "").includes(lv.match)) s += 2;
       if (bg && bg.free) s += isFree(t) ? 2 : -4;
+      if (answers.licence === "oss") s += t.eco === "Open source" ? 3 : 0;
+      if (answers.code === "oui") s += t.export === "Oui" ? 2 : t.export === "Partiel" ? 1 : 0;
+      if (answers.team === "pro") s += (t.backend === "Oui" || t.hosting === "Oui") ? 2 : 0;
+      if (answers.team === "solo") s += isFree(t) ? 1 : 0;
       return { t, s };
     }).filter(x => x.s > 0)
       .sort((a, b) => b.s - a.s || a.t.name.localeCompare(b.t.name))
