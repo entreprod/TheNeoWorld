@@ -618,19 +618,21 @@
 
   .vs-traits { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
   .vs-traits li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
+    position: relative;
+    padding-left: 1.5rem;
     font-size: 0.88rem;
     color: var(--text-muted);
-    line-height: 1.5;
+    line-height: 1.55;
   }
   .vs-traits li::before {
     content: '—';
+    position: absolute;
+    left: 0;
+    top: 0;
     color: var(--gold);
-    flex-shrink: 0;
     font-family: var(--font-mono);
   }
+  .vs-traits strong { color: var(--text); font-weight: 600; }
 
   .vs-verdict {
     margin-top: 5rem;
@@ -663,12 +665,12 @@
 
   .ia-card {
     background: var(--bg-card);
-    padding: 2.5rem 1.6rem 2rem;
+    padding: 1.5rem 1.4rem 1.4rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 1rem;
+    align-items: stretch;
+    text-align: left;
+    gap: .85rem;
     transition: transform 0.3s, box-shadow 0.3s;
     position: relative;
     overflow: visible;
@@ -681,30 +683,33 @@
     box-shadow: 0 18px 40px -20px var(--ia-color, rgba(201,168,76,0.4));
   }
 
+  .ia-head { display: flex; align-items: center; gap: .8rem; }
+  .ia-id { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .ia-logo {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.8rem;
+    font-size: 1.35rem;
     font-weight: 900;
     font-family: var(--font-display);
     flex-shrink: 0;
     border: 1.5px solid var(--ia-color, var(--gold));
   }
 
-  .ia-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
+  .ia-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.1; }
   .ia-maker {
     font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.15em;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
     color: var(--text-dim);
     text-transform: uppercase;
   }
-  .ia-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+  .ia-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; flex: 1; }
 
+  .ia-foot { display: flex; flex-direction: column; gap: .7rem; align-items: flex-start; margin-top: auto; }
   .ia-badge {
     font-family: var(--font-mono);
     font-size: 0.6rem;
@@ -716,9 +721,10 @@
     border-radius: 2px;
   }
 
-  /* bouton + popover modèles */
+  /* bouton + liste des modèles (déroulée en place, sous le bouton) */
   .ia-models-btn {
-    margin-top: 0.4rem;
+    width: 100%;
+    margin-top: 0.2rem;
     font-family: var(--font-mono);
     font-size: 0.6rem;
     letter-spacing: 0.1em;
@@ -726,51 +732,29 @@
     color: var(--text-muted);
     background: transparent;
     border: 1px dashed var(--border-bright);
-    border-radius: 20px;
-    padding: 0.35rem 0.9rem;
+    border-radius: 8px;
+    padding: 0.5rem 0.9rem;
     cursor: pointer;
-    transition: color 0.2s, border-color 0.2s;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
   }
   .ia-models-btn:hover { color: var(--ia-color, var(--gold)); border-color: var(--ia-color, var(--gold)); }
+  .ia-card.pop-open .ia-models-btn { background: var(--row-hover); border-style: solid; color: var(--ia-color, var(--gold)); border-color: var(--ia-color, var(--gold)); }
 
   .ia-popover {
-    position: absolute;
-    bottom: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%) translateY(8px);
-    width: 240px;
-    background: var(--popover-bg);
-    border: 1px solid var(--ia-color, var(--border-bright));
-    border-radius: 6px;
-    padding: 1rem 1.1rem;
-    box-shadow: 0 20px 45px -15px rgba(0,0,0,0.8);
+    max-height: 0;
     opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
-    z-index: 30;
+    overflow: hidden;
     text-align: left;
+    transition: max-height 0.35s ease, opacity 0.25s ease;
   }
-  .ia-card.pop-open .ia-popover {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-  }
-  .ia-popover::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border: 7px solid transparent;
-    border-top-color: var(--ia-color, var(--border-bright));
-  }
+  .ia-card.pop-open .ia-popover { max-height: 440px; opacity: 1; }
   .ia-popover h4 {
     font-family: var(--font-mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.18em;
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ia-color, var(--gold));
-    margin-bottom: 0.7rem;
+    margin: 0.9rem 0 0.5rem;
   }
   .ia-pop-row {
     display: flex;
@@ -1392,9 +1376,9 @@
      ═══════════════════════════════════════════════════════════ */
 
   /* mini-stats sur les cartes modèles */
-  .ia-stats { display: flex; gap: 1rem; margin-top: .1rem; }
-  .ia-stats > div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .ia-stats b { font-family: var(--font-display); font-size: .98rem; font-weight: 700; line-height: 1; color: var(--ia-color, var(--gold)); }
+  .ia-stats { display: flex; gap: 1.3rem; margin-top: 0; }
+  .ia-stats > div { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .ia-stats b { font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1; color: var(--ia-color, var(--gold)); }
   .ia-stats span { font-family: var(--font-mono); font-size: .5rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
 
   /* bouton « ajouter au comparateur » dans le tableau */

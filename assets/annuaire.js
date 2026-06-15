@@ -24,16 +24,22 @@ async function initModeles() {
 
   wrap.innerHTML = data.map(ia => `
     <div class="ia-card" style="--ia-color:${ia.color}">
-      <div class="ia-logo ${ia.cls}">${esc(ia.logo)}</div>
-      <div class="ia-name">${esc(ia.name)}</div>
-      <div class="ia-maker">${esc(ia.maker)}</div>
+      <div class="ia-head">
+        <div class="ia-logo ${ia.cls}">${esc(ia.logo)}</div>
+        <div class="ia-id">
+          <div class="ia-name">${esc(ia.name)}</div>
+          <div class="ia-maker">${esc(ia.maker)}</div>
+        </div>
+      </div>
       <p class="ia-desc">${esc(ia.desc)}</p>
-      <span class="ia-badge">${esc(ia.badge)}</span>
-      ${ia.stats ? `<div class="ia-stats">
-        <div><b>${esc(ia.stats.elo)}</b><span>Elo</span></div>
-        <div><b>${esc(ia.stats.swe)}</b><span>SWE-bench</span></div>
-        <div><b>${esc(ia.stats.ctx)}</b><span>Contexte</span></div>
-      </div>` : ""}
+      <div class="ia-foot">
+        <span class="ia-badge">${esc(ia.badge)}</span>
+        ${ia.stats ? `<div class="ia-stats">
+          <div><b>${esc(ia.stats.elo)}</b><span>Elo</span></div>
+          <div><b>${esc(ia.stats.swe)}</b><span>SWE-bench</span></div>
+          <div><b>${esc(ia.stats.ctx)}</b><span>Contexte</span></div>
+        </div>` : ""}
+      </div>
       <button class="ia-models-btn" type="button">Voir les modèles ▾</button>
       <div class="ia-popover">
         <h4>Versions de ${esc(ia.name)}</h4>
