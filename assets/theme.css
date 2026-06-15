@@ -991,7 +991,7 @@
   .footer-col a:hover { color: var(--gold); }
   .footer-bottom {
     max-width: 1200px; margin: 2.6rem auto 0; padding-top: 1.8rem; border-top: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; justify-content: flex-start;
+    display: flex; flex-direction: column; gap: .4rem; align-items: flex-start;
     font-family: var(--font-mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim);
   }
   .footer-bottom strong { color: var(--gold); font-weight: 400; }
