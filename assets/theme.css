@@ -1033,7 +1033,7 @@
 
   /* ═══ RESPONSIVE ═══ */
   @media (max-width: 1024px) {
-    nav { padding: 1.2rem 2rem; }
+    body > nav { padding: 1.2rem 2rem; }
     section { padding: 5rem 2rem; }
     .hero { padding: 7rem 2rem 4rem; }
     .ia-cards { grid-template-columns: repeat(3, 1fr); }
@@ -1087,7 +1087,7 @@
   }
 
   @media (max-width: 540px) {
-    nav { padding: 1rem 1.4rem; }
+    body > nav { padding: 1rem 1.4rem; }
     section { padding: 4rem 1.4rem; }
     .footer-top { grid-template-columns: 1fr; gap: 1.8rem; text-align: center; }
     .footer-brand { align-items: center; }
@@ -1319,7 +1319,7 @@
   /* zones sûres (encoche / coins arrondis) — uniquement en mobile */
   @media (max-width: 860px) {
     @supports (padding: max(0px)) {
-      nav {
+      body > nav {
         padding-top: max(1rem, env(safe-area-inset-top));
         padding-left: max(1.4rem, env(safe-area-inset-left));
         padding-right: max(1.4rem, env(safe-area-inset-right));
