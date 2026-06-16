@@ -5,7 +5,7 @@
     "logo": "C",
     "cls": "logo-claude",
     "color": "#f59e0b",
-    "desc": "Axé sécurité et contexte long. #1 en code avec Claude Opus 4.8. Excellent en français.",
+    "desc": "Axé sécurité et contexte long. #1 en code avec Claude Opus 4.8. Dernier-né : Claude Fable 5 (juin 2026), retiré peu après sa sortie. Excellent en français.",
     "badge": "Opus 4.8",
     "models": [
       {
@@ -36,6 +36,14 @@
         "name": "Claude Opus 4.8",
         "year": "2026",
         "current": true
+      },
+      {
+        "name": "Claude Fable 5",
+        "year": "2026"
+      },
+      {
+        "name": "Claude Mythos 5",
+        "year": "2026"
       }
     ],
     "stats": {

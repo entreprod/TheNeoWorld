@@ -1,112 +1,33 @@
 [
-  {
-    "year": "2026",
-    "title": "La course aux « frontier models »",
-    "desc": "Opus 4.8, GPT-5.5, Gemini 3.1 Pro et Grok 4.3 se disputent la tête ; les agents autonomes arrivent dans le grand public."
-  },
-  {
-    "year": "2025",
-    "title": "L'année des agents",
-    "desc": "Explosion du « vibe coding » et des agents ; les modèles de raisonnement se généralisent."
-  },
-  {
-    "year": "2024",
-    "title": "Multimodalité temps réel",
-    "desc": "GPT-4o parle, voit et entend en direct ; o1 introduit le raisonnement par calcul à l'inférence."
-  },
-  {
-    "year": "2023",
-    "title": "L'IA générative grand public",
-    "desc": "GPT-4 ; vague d'outils ; l'open-weight décolle (Llama 2, Mistral)."
-  },
-  {
-    "year": "2022",
-    "title": "ChatGPT change tout",
-    "desc": "Lancé en novembre, ChatGPT atteint 100 M d'utilisateurs en deux mois. Stable Diffusion et DALL·E 2 démocratisent l'image."
-  },
-  {
-    "year": "2021",
-    "title": "Modèles de fondation",
-    "desc": "GitHub Copilot et DALL·E ; Stanford popularise le terme « foundation models »."
-  },
-  {
-    "year": "2020",
-    "title": "GPT-3",
-    "desc": "175 milliards de paramètres : l'apprentissage « few-shot » impressionne et lance l'ère des très grands modèles."
-  },
-  {
-    "year": "2018",
-    "title": "Pré-entraînement & transfert",
-    "desc": "BERT (Google) et GPT-1 (OpenAI) imposent le pré-entraînement suivi d'un ajustement."
-  },
-  {
-    "year": "2017",
-    "title": "Naissance du Transformer",
-    "desc": "L'article « Attention Is All You Need » introduit l'architecture qui sous-tend tous les LLM actuels."
-  },
-  {
-    "year": "2016",
-    "title": "AlphaGo",
-    "desc": "Le programme de DeepMind bat le champion de Go Lee Sedol, étape symbolique majeure."
-  },
-  {
-    "year": "2014",
-    "title": "GANs",
-    "desc": "Ian Goodfellow invente les réseaux antagonistes génératifs ; essor du séquence-à-séquence."
-  },
-  {
-    "year": "2012",
-    "title": "AlexNet : le « big bang »",
-    "desc": "La victoire d'AlexNet sur ImageNet impose le deep learning et relance tout le domaine."
-  },
-  {
-    "year": "2011",
-    "title": "Watson & Siri",
-    "desc": "IBM Watson gagne à Jeopardy! ; Apple lance Siri : l'IA entre dans le quotidien."
-  },
-  {
-    "year": "2006",
-    "title": "Renaissance du deep learning",
-    "desc": "Geoffrey Hinton relance les réseaux profonds (deep belief networks)."
-  },
-  {
-    "year": "1997",
-    "title": "Deep Blue",
-    "desc": "L'ordinateur d'IBM bat le champion du monde d'échecs Garry Kasparov."
-  },
-  {
-    "year": "1986",
-    "title": "Rétropropagation",
-    "desc": "Rumelhart, Hinton et Williams popularisent l'algorithme qui rend l'entraînement des réseaux possible."
-  },
-  {
-    "year": "1969",
-    "title": "Premier « hiver de l'IA »",
-    "desc": "Le livre « Perceptrons » de Minsky et Papert refroidit la recherche sur les réseaux."
-  },
-  {
-    "year": "1966",
-    "title": "ELIZA",
-    "desc": "Joseph Weizenbaum crée le premier agent conversationnel."
-  },
-  {
-    "year": "1958",
-    "title": "Le perceptron",
-    "desc": "Frank Rosenblatt construit le premier neurone artificiel entraînable."
-  },
-  {
-    "year": "1956",
-    "title": "Naissance de l'« IA »",
-    "desc": "La conférence de Dartmouth fonde le domaine et invente le terme « intelligence artificielle »."
-  },
-  {
-    "year": "1950",
-    "title": "Le test de Turing",
-    "desc": "Alan Turing publie « Computing Machinery and Intelligence » : une machine peut-elle penser ?"
-  },
-  {
-    "year": "1943",
-    "title": "Le neurone formel",
-    "desc": "McCulloch et Pitts proposent le premier modèle mathématique du neurone — la racine de tout."
-  }
+  { "date": "Juin 2026", "title": "Claude Fable 5, puis suspendu", "desc": "Anthropic sort Claude Fable 5 (et Mythos 5), son modèle le plus puissant, retiré peu après sur directive d'export du gouvernement américain." },
+  { "date": "Avril 2026", "title": "GPT-5.5 & Grok 4.3", "desc": "Nouvelle vague de modèles : GPT-5.5 réduit les hallucinations de 60 %, Grok 4.3 devient le frontier model le moins cher." },
+  { "date": "Décembre 2025", "title": "Trump encadre l'IA au niveau fédéral", "desc": "Décret pour un cadre national de l'IA, qui défie les lois IA des États américains." },
+  { "date": "Novembre 2025", "title": "Vague de modèles de pointe", "desc": "GPT-5.1, Gemini 3 Pro et Claude Opus 4.5 sortent à quelques jours d'intervalle." },
+  { "date": "Août 2025", "title": "GPT-5", "desc": "OpenAI lance GPT-5, unifiant rapidité et raisonnement dans un seul modèle." },
+  { "date": "Janvier 2025", "title": "Le choc DeepSeek R1", "desc": "Le 20 janvier, DeepSeek publie R1, un modèle de raisonnement open-weight ultra-efficace : séisme boursier sur les valeurs de l'IA." },
+  { "date": "Janvier 2025", "title": "Projet Stargate — 500 Md$", "desc": "Trump annonce avec OpenAI un plan d'infrastructure IA de 500 milliards de dollars, et signe le décret « Removing Barriers to American Leadership in AI »." },
+  { "date": "Septembre 2024", "title": "Les modèles se mettent à raisonner", "desc": "OpenAI o1 « réfléchit » avant de répondre en dépensant du calcul à l'inférence." },
+  { "date": "Mai 2024", "title": "GPT-4o, multimodal temps réel", "desc": "ChatGPT voit, entend et parle en direct, voix et image comprises." },
+  { "date": "Octobre 2023", "title": "Premier grand décret sur l'IA", "desc": "L'administration Biden encadre la sûreté et la transparence de l'IA aux États-Unis." },
+  { "date": "Mars 2023", "title": "GPT-4", "desc": "Un bond de capacités qui fait exploser les usages professionnels et l'IA générative." },
+  { "date": "Janvier 2023", "title": "100 millions d'utilisateurs", "desc": "ChatGPT devient l'application grand public la plus rapide de l'histoire à ce cap." },
+  { "date": "Novembre 2022", "title": "ChatGPT : l'IA devient grand public", "desc": "Le 30 novembre, OpenAI lance ChatGPT (sur GPT-3.5). C'est LE moment où l'IA devient mondiale et médiatique." },
+  { "date": "Août 2022", "title": "Stable Diffusion & DALL·E 2", "desc": "La génération d'images par IA se démocratise auprès du grand public." },
+  { "date": "Juin 2021", "title": "GitHub Copilot", "desc": "L'IA se met à écrire du code aux côtés des développeurs." },
+  { "date": "Novembre 2020", "title": "AlphaFold 2", "desc": "DeepMind résout le repliement des protéines — avancée scientifique majeure, en pleine pandémie de Covid-19." },
+  { "date": "Juin 2020", "title": "GPT-3", "desc": "175 milliards de paramètres : l'apprentissage « few-shot » impressionne et lance la course aux très grands modèles, en plein confinement." },
+  { "date": "2018", "title": "Pré-entraînement & transfert", "desc": "BERT (Google) et GPT-1 (OpenAI) imposent le pré-entraînement suivi d'un ajustement." },
+  { "date": "Juin 2017", "title": "Naissance du Transformer", "desc": "L'article « Attention Is All You Need » introduit l'architecture qui sous-tend tous les LLM actuels." },
+  { "date": "Mars 2016", "title": "AlphaGo bat Lee Sedol", "desc": "Le programme de DeepMind remporte une victoire historique au jeu de Go." },
+  { "date": "2014", "title": "Les GANs", "desc": "Ian Goodfellow invente les réseaux antagonistes génératifs ; essor du séquence-à-séquence." },
+  { "date": "2012", "title": "AlexNet : le « big bang »", "desc": "La victoire d'AlexNet sur ImageNet impose le deep learning et relance tout le domaine." },
+  { "date": "2011", "title": "Watson & Siri", "desc": "IBM Watson gagne à Jeopardy! et Apple lance Siri : l'IA entre dans le quotidien." },
+  { "date": "2006", "title": "Renaissance du deep learning", "desc": "Geoffrey Hinton relance les réseaux de neurones profonds." },
+  { "date": "1997", "title": "Deep Blue", "desc": "L'ordinateur d'IBM bat le champion du monde d'échecs Garry Kasparov." },
+  { "date": "1986", "title": "Rétropropagation", "desc": "Rumelhart, Hinton et Williams popularisent l'algorithme qui rend l'entraînement des réseaux praticable." },
+  { "date": "1966", "title": "ELIZA", "desc": "Joseph Weizenbaum crée le premier agent conversationnel." },
+  { "date": "1958", "title": "Le perceptron", "desc": "Frank Rosenblatt construit le premier neurone artificiel entraînable." },
+  { "date": "Été 1956", "title": "Naissance de l'« intelligence artificielle »", "desc": "La conférence de Dartmouth fonde le domaine et invente le terme." },
+  { "date": "1950", "title": "Le test de Turing", "desc": "Alan Turing publie « Computing Machinery and Intelligence » : une machine peut-elle penser ?" },
+  { "date": "1943", "title": "Le neurone formel", "desc": "McCulloch et Pitts proposent le premier modèle mathématique du neurone — la racine de tout." }
 ]

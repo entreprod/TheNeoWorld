@@ -3,6 +3,14 @@
     "featured": true,
     "company": "Anthropic",
     "date": "juin 2026",
+    "headline": "Claude Fable 5 : sorti puis suspendu",
+    "body": "Anthropic dévoile Claude Fable 5 (et Claude Mythos 5), son modèle le plus puissant : pensée adaptative permanente, contexte d'un million de tokens, repli automatique sur Opus 4.8 pour les requêtes sensibles. Retiré peu après sa sortie sur directive d'export du gouvernement américain.",
+    "tag": "LLM · Sécurité · Régulation"
+  },
+  {
+    "featured": false,
+    "company": "Anthropic",
+    "date": "juin 2026",
     "headline": "Claude Opus 4.8 reprend la tête",
     "body": "Claude Opus 4.8 passe en tête de l'« Intelligence Index » d'Artificial Analysis à 61,4, devant GPT-5.5 (60,2). Contexte d'un million de tokens et meilleur niveau en code, à égalité avec GPT-5.5.",
     "tag": "LLM · Code · Benchmark"

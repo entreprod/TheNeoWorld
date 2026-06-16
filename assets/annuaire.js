@@ -642,7 +642,7 @@ async function initTimeline() {
   wrap.innerHTML = data.map(e => `
     <div class="tl-item reveal">
       <span class="tl-dot"></span>
-      <span class="tl-year">${esc(e.year)}</span>
+      <span class="tl-year">${esc(e.date || e.year)}</span>
       <div class="tl-card">
         <h4 class="tl-title">${esc(e.title)}</h4>
         <p class="tl-desc">${esc(e.desc)}</p>
