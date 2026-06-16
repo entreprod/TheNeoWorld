@@ -1,42 +1,5 @@
 [
   {
-    "name": "ChatGPT",
-    "maker": "OpenAI",
-    "logo": "G",
-    "cls": "logo-chatgpt",
-    "color": "#10b981",
-    "desc": "Assistant universel. Modèle GPT-5.5 Instant. Leader grand public : rédaction, code, analyse.",
-    "badge": "GPT-5.5",
-    "models": [
-      {
-        "name": "GPT-3.5",
-        "year": "2022"
-      },
-      {
-        "name": "GPT-4",
-        "year": "2023"
-      },
-      {
-        "name": "GPT-4o",
-        "year": "2024"
-      },
-      {
-        "name": "GPT-5",
-        "year": "2025"
-      },
-      {
-        "name": "GPT-5.5 Instant",
-        "year": "2026",
-        "current": true
-      }
-    ],
-    "stats": {
-      "elo": "1500",
-      "swe": "72%",
-      "ctx": "400k"
-    }
-  },
-  {
     "name": "Claude",
     "maker": "Anthropic",
     "logo": "C",
@@ -82,39 +45,6 @@
     }
   },
   {
-    "name": "Grok",
-    "maker": "xAI (Elon Musk)",
-    "logo": "X",
-    "cls": "logo-grok",
-    "color": "#4f8ef7",
-    "desc": "Accès temps réel à X. Architecture multi-agents collaboratifs, très large fenêtre de contexte.",
-    "badge": "Grok 4",
-    "models": [
-      {
-        "name": "Grok-1",
-        "year": "2023"
-      },
-      {
-        "name": "Grok-2",
-        "year": "2024"
-      },
-      {
-        "name": "Grok-3",
-        "year": "2025"
-      },
-      {
-        "name": "Grok 4",
-        "year": "2025",
-        "current": true
-      }
-    ],
-    "stats": {
-      "elo": "1512",
-      "swe": "68%",
-      "ctx": "256k"
-    }
-  },
-  {
     "name": "Gemini",
     "maker": "Google DeepMind",
     "logo": "G",
@@ -152,36 +82,73 @@
     }
   },
   {
-    "name": "Perplexity",
-    "maker": "Perplexity AI",
-    "logo": "P",
-    "cls": "logo-perplexity",
-    "color": "#06b6d4",
-    "desc": "Moteur de recherche IA. Réponses sourcées et vérifiables en temps réel. Idéal pour la veille.",
-    "badge": "Sonar Pro",
+    "name": "Grok",
+    "maker": "xAI (Elon Musk)",
+    "logo": "X",
+    "cls": "logo-grok",
+    "color": "#4f8ef7",
+    "desc": "Accès temps réel à X. Architecture multi-agents collaboratifs, très large fenêtre de contexte.",
+    "badge": "Grok 4",
     "models": [
       {
-        "name": "Sonar",
+        "name": "Grok-1",
+        "year": "2023"
+      },
+      {
+        "name": "Grok-2",
         "year": "2024"
       },
       {
-        "name": "Sonar Pro",
-        "year": "2025",
-        "current": true
-      },
-      {
-        "name": "Sonar Reasoning",
+        "name": "Grok-3",
         "year": "2025"
       },
       {
-        "name": "+ Claude / GPT / Gemini",
-        "year": "multi"
+        "name": "Grok 4",
+        "year": "2025",
+        "current": true
       }
     ],
     "stats": {
-      "elo": "n/d",
-      "swe": "n/d",
-      "ctx": "200k"
+      "elo": "1512",
+      "swe": "68%",
+      "ctx": "256k"
+    }
+  },
+  {
+    "name": "ChatGPT",
+    "maker": "OpenAI",
+    "logo": "G",
+    "cls": "logo-chatgpt",
+    "color": "#10b981",
+    "desc": "Assistant universel. Modèle GPT-5.5 Instant. Leader grand public : rédaction, code, analyse.",
+    "badge": "GPT-5.5",
+    "models": [
+      {
+        "name": "GPT-3.5",
+        "year": "2022"
+      },
+      {
+        "name": "GPT-4",
+        "year": "2023"
+      },
+      {
+        "name": "GPT-4o",
+        "year": "2024"
+      },
+      {
+        "name": "GPT-5",
+        "year": "2025"
+      },
+      {
+        "name": "GPT-5.5 Instant",
+        "year": "2026",
+        "current": true
+      }
+    ],
+    "stats": {
+      "elo": "1500",
+      "swe": "72%",
+      "ctx": "400k"
     }
   },
   {
@@ -248,6 +215,39 @@
       "elo": "1440",
       "swe": "62%",
       "ctx": "256k"
+    }
+  },
+  {
+    "name": "Perplexity",
+    "maker": "Perplexity AI",
+    "logo": "P",
+    "cls": "logo-perplexity",
+    "color": "#06b6d4",
+    "desc": "Moteur de recherche IA. Réponses sourcées et vérifiables en temps réel. Idéal pour la veille.",
+    "badge": "Sonar Pro",
+    "models": [
+      {
+        "name": "Sonar",
+        "year": "2024"
+      },
+      {
+        "name": "Sonar Pro",
+        "year": "2025",
+        "current": true
+      },
+      {
+        "name": "Sonar Reasoning",
+        "year": "2025"
+      },
+      {
+        "name": "+ Claude / GPT / Gemini",
+        "year": "multi"
+      }
+    ],
+    "stats": {
+      "elo": "n/d",
+      "swe": "n/d",
+      "ctx": "200k"
     }
   }
 ]
