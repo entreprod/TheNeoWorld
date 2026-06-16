@@ -9,6 +9,18 @@
     "badge": "Opus 4.8",
     "models": [
       {
+        "name": "Claude 1",
+        "year": "2023"
+      },
+      {
+        "name": "Claude 2",
+        "year": "2023"
+      },
+      {
+        "name": "Claude 2.1",
+        "year": "2023"
+      },
+      {
         "name": "Claude 3",
         "year": "2024"
       },
@@ -18,6 +30,10 @@
       },
       {
         "name": "Claude 3.7 Sonnet",
+        "year": "2025"
+      },
+      {
+        "name": "Claude 4 (Opus & Sonnet)",
         "year": "2025"
       },
       {
@@ -59,7 +75,7 @@
     "cls": "logo-gemini",
     "color": "#8b5cf6",
     "desc": "Intégré à Workspace (Docs, Gmail, Sheets). Multimodal natif, image via Nano Banana.",
-    "badge": "Gemini 3",
+    "badge": "Gemini 3.1 Pro",
     "models": [
       {
         "name": "Gemini 1.0",
@@ -78,7 +94,11 @@
         "year": "2025"
       },
       {
-        "name": "Gemini 3",
+        "name": "Gemini 3 Pro",
+        "year": "2025"
+      },
+      {
+        "name": "Gemini 3.1 Pro",
         "year": "2026",
         "current": true
       }
@@ -96,11 +116,15 @@
     "cls": "logo-grok",
     "color": "#4f8ef7",
     "desc": "Accès temps réel à X. Architecture multi-agents collaboratifs, très large fenêtre de contexte.",
-    "badge": "Grok 4",
+    "badge": "Grok 4.3",
     "models": [
       {
         "name": "Grok-1",
         "year": "2023"
+      },
+      {
+        "name": "Grok-1.5",
+        "year": "2024"
       },
       {
         "name": "Grok-2",
@@ -112,7 +136,15 @@
       },
       {
         "name": "Grok 4",
-        "year": "2025",
+        "year": "2025"
+      },
+      {
+        "name": "Grok 4.1",
+        "year": "2025"
+      },
+      {
+        "name": "Grok 4.3",
+        "year": "2026",
         "current": true
       }
     ],
@@ -132,6 +164,18 @@
     "badge": "GPT-5.5",
     "models": [
       {
+        "name": "GPT-1",
+        "year": "2018"
+      },
+      {
+        "name": "GPT-2",
+        "year": "2019"
+      },
+      {
+        "name": "GPT-3",
+        "year": "2020"
+      },
+      {
         "name": "GPT-3.5",
         "year": "2022"
       },
@@ -140,15 +184,43 @@
         "year": "2023"
       },
       {
+        "name": "GPT-4 Turbo",
+        "year": "2023"
+      },
+      {
         "name": "GPT-4o",
         "year": "2024"
+      },
+      {
+        "name": "o1",
+        "year": "2024"
+      },
+      {
+        "name": "o3",
+        "year": "2025"
+      },
+      {
+        "name": "GPT-4.5",
+        "year": "2025"
+      },
+      {
+        "name": "GPT-4.1",
+        "year": "2025"
       },
       {
         "name": "GPT-5",
         "year": "2025"
       },
       {
-        "name": "GPT-5.5 Instant",
+        "name": "GPT-5.1",
+        "year": "2025"
+      },
+      {
+        "name": "GPT-5.2",
+        "year": "2025"
+      },
+      {
+        "name": "GPT-5.5",
         "year": "2026",
         "current": true
       }
@@ -181,8 +253,12 @@
         "year": "2025"
       },
       {
+        "name": "DeepSeek V3.1",
+        "year": "2025"
+      },
+      {
         "name": "DeepSeek V3.2",
-        "year": "2026",
+        "year": "2025",
         "current": true
       }
     ],
@@ -210,8 +286,16 @@
         "year": "2023"
       },
       {
+        "name": "Mistral Large",
+        "year": "2024"
+      },
+      {
         "name": "Mistral Large 2",
         "year": "2024"
+      },
+      {
+        "name": "Mistral Medium 3",
+        "year": "2025"
       },
       {
         "name": "Mistral Large 3",
@@ -236,7 +320,7 @@
     "models": [
       {
         "name": "Sonar",
-        "year": "2024"
+        "year": "2025"
       },
       {
         "name": "Sonar Pro",
@@ -248,8 +332,12 @@
         "year": "2025"
       },
       {
-        "name": "+ Claude / GPT / Gemini",
-        "year": "multi"
+        "name": "Sonar Reasoning Pro",
+        "year": "2025"
+      },
+      {
+        "name": "Deep Research",
+        "year": "2025"
       }
     ],
     "stats": {
