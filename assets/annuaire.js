@@ -243,6 +243,19 @@ async function initOutils() {
   } else {
     render(tools);
   }
+
+  // bascule d'affichage Tableau / Cartes
+  const wrap = tbody.closest(".tools-table-wrap");
+  const vt = document.getElementById("viewToggle");
+  function setView(v) {
+    if (wrap) wrap.classList.toggle("cards-view", v === "cards");
+    if (vt) vt.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  }
+  setView(window.matchMedia("(max-width: 700px)").matches ? "cards" : "table");
+  if (vt) vt.addEventListener("click", e => {
+    const b = e.target.closest("button[data-view]");
+    if (b) setView(b.dataset.view);
+  });
 }
 
 /* ════════ ACTUALITÉS (carrousel) ════════ */
